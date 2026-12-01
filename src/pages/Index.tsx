@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { GraduationCap, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -9,7 +10,7 @@ import FeaturedGallery from "@/components/home/FeaturedGallery";
 import BookingPreview from "@/components/home/BookingPreview";
 import GallerySection from "@/components/GallerySection";
 import VideoReels from "@/components/home/VideoReels";
-import ContestBanner from "@/components/contest/ContestBanner";
+import PromoSection, { PromoBanner } from "@/components/PromoSection";
 import TrustBar from "@/components/home/TrustBar";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
@@ -67,11 +68,25 @@ const MentorshipTeaser = () => {
 
 const Index = () => {
   usePageMeta({ title: "Beatmaster DJ | Ottawa Wedding & Event DJ", description: "Ottawa DJ for weddings, corporate events, school functions, private parties and EDM nights — 500+ events, 15+ years, pro sound, lighting and MC. Check your date.", path: "/" });
+  const { hash } = useLocation();
+
+  // Navbar's Services / Add-Ons links target /#services and /#addons so
+  // they work from any route. Once home, scroll to the anchored section
+  // (deferred a frame so ScrollToTop's scroll-to-top on the route change
+  // does not override it).
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    const frame = requestAnimationFrame(() => el.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <ContestBanner />
+        <PromoBanner />
         <HeroSection />
         <TrustBar />
         <ServicesSection />
@@ -84,6 +99,8 @@ const Index = () => {
         <TestimonialsSection />
 
         <MentorshipTeaser />
+
+        <PromoSection />
 
         <ContactSection />
       </main>

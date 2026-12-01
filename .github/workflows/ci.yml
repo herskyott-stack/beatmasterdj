@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      # The lockfile drifts when Lovable edits package.json, so resolve fresh
+      # instead of `npm ci` (which refuses an out-of-sync lockfile).
+      - run: npm install --no-audit --no-fund --no-package-lock
       - name: Typecheck
         run: npx tsc --noEmit -p tsconfig.app.json
       - name: Build

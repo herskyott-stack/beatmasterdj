@@ -1,15 +1,9 @@
-import { Home, Menu, X, Music, ShieldCheck, ArrowRight, ChevronDown } from "lucide-react";
+import { Home, Menu, X, Music, ShieldCheck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { cn } from "@/lib/utils";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,25 +25,19 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  // `primary` links sit in the desktop bar; the rest go under "More" so the
-  // bar (and the Book Now button) fits on a laptop screen. Mobile shows all.
   const navLinks = [
     { href: "/", label: "Home", isRoute: true },
-    { href: "/#services", label: "Services", primary: true },
-    { href: "/book", label: "Packages", isRoute: true, primary: true },
-    { href: "/#addons", label: "Add-Ons", primary: true },
-    { href: "/production", label: "Production", isRoute: true, primary: true },
-    { href: "/mentorship", label: "Mentorship", isRoute: true, primary: true },
+    { href: "/#services", label: "Services", isRoute: true },
+    { href: "/book", label: "Packages", isRoute: true },
+    { href: "/#addons", label: "Add-Ons", isRoute: true },
+    { href: "/production", label: "Production", isRoute: true },
+    { href: "/mentorship", label: "Mentorship", isRoute: true },
     { href: "/academy", label: "Academy", isRoute: true },
-    { href: "/pricing-guide", label: "Pricing Guide", isRoute: true, primary: true },
-    { href: "/web-design", label: "Web Design", isRoute: true },
-    { href: "/giveaway", label: "Giveaway", isRoute: true },
-    { href: "/about", label: "About", isRoute: true, primary: true },
-    { href: "/auth", label: "Client Portal", isRoute: true },
+    { href: "/pricing-guide", label: "Pricing Guide", isRoute: true },
+    { href: "/about", label: "About", isRoute: true },
     { href: "/install", label: "Get App", isRoute: true },
-    { href: "/contact", label: "Contact", isRoute: true, primary: true },
+    { href: "/contact", label: "Contact", isRoute: true },
   ];
-  const moreLinks = navLinks.filter((l) => !l.primary && l.href !== "/");
 
   return (
     <>
@@ -57,11 +45,11 @@ const Navbar = () => {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           scrolled || isOpen
-            ? "bg-background/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]"
+            ? "bg-[#07110d]/75 backdrop-blur-[14px] backdrop-saturate-150 border-b border-white/[0.14] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/60 to-transparent border-b border-transparent"
         )}
       >
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 xl:px-6 2xl:max-w-[1680px] 2xl:px-10">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 md:gap-3 group shrink-0" onClick={() => setIsOpen(false)}>
@@ -74,13 +62,13 @@ const Navbar = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden xl:flex items-center gap-4">
-              {navLinks.filter((l) => l.primary).map((link) => (
+            <div className="hidden xl:flex flex-1 items-center justify-between gap-2 ml-10 2xl:gap-3 2xl:ml-12">
+              {navLinks.map((link) => (
                 link.isRoute ? (
                   <Link
                     key={link.href}
                     to={link.href}
-                    className="font-display text-xs uppercase tracking-[0.15em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200"
+                    className="font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
                   >
                     {link.label}
                   </Link>
@@ -88,30 +76,16 @@ const Navbar = () => {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="font-display text-xs uppercase tracking-[0.15em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200"
+                    className="font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
                   >
                     {link.label}
                   </a>
                 )
               ))}
-              <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-1 font-display text-xs uppercase tracking-[0.15em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200 outline-none">
-                  More <ChevronDown className="h-3.5 w-3.5" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-[180px]">
-                  {moreLinks.map((link) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                      <Link to={link.href} className="cursor-pointer">
-                        {link.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
               {isAdmin && (
                 <Link
                   to="/admin"
-                  className="flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.15em] whitespace-nowrap text-primary hover:text-primary/80 transition-colors duration-200"
+                  className="flex items-center gap-1.5 font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-primary hover:text-primary/80 transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
                 >
                   <ShieldCheck className="h-4 w-4" /> Admin
                 </Link>
