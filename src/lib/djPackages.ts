@@ -72,7 +72,8 @@ export type LeadLike = {
   phone?: string | null;
   message?: string | null;
   service_interest?: string | null;
-  metadata?: Record<string, unknown> | null;
+  /** Raw JSON from the leads table; read through `as Record<string, unknown>`. */
+  metadata?: unknown;
 };
 
 export type EmailDraftKey = "thankyou" | "confirmation" | "invoice" | "deposit" | "balance";

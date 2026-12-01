@@ -24,7 +24,7 @@ import {
   type EmailDraftKey,
   type LeadPricing,
 } from "@/lib/djPackages";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 type Lead = Database["public"]["Tables"]["leads"]["Row"];
 type Meta = Record<string, unknown>;
@@ -122,7 +122,7 @@ const LeadsEmailPipeline = () => {
       custom_total: customTotal.trim() === "" ? null : parseFloat(customTotal) || null,
       ...extra,
     };
-    const { error } = await supabase.from("leads").update({ metadata: md }).eq("id", selected.id);
+    const { error } = await supabase.from("leads").update({ metadata: md as Json }).eq("id", selected.id);
     setSaving(false);
     if (error) {
       toast({ title: "Save failed", description: error.message, variant: "destructive" });
