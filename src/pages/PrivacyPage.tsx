@@ -11,9 +11,9 @@ const PrivacyPage = () => {
         <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
         <p className="text-muted-foreground mb-8">Last updated: September 2026</p>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-zinc-300">
+        <div className="prose prose-invert max-w-none space-y-6 text-foreground">
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Who we are</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Who we are</h2>
             <p>
               Beatmaster DJ ("we", "us") is an Ottawa-based DJ and event entertainment
               business. This policy explains how we handle your information when you use
@@ -22,7 +22,7 @@ const PrivacyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Information we collect</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Information we collect</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>Contact details you share in our forms (name, email, phone, event details).</li>
               <li>Booking and payment details when you reserve our services.</li>
@@ -31,7 +31,7 @@ const PrivacyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">How we use it</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">How we use it</h2>
             <p>
               We use your information to respond to inquiries, prepare quotes, manage
               bookings, and send service-related updates. We do not sell your personal
@@ -40,7 +40,7 @@ const PrivacyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Marketing emails</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Marketing emails</h2>
             <p>
               If you opt in, we may send occasional offers or updates. Every marketing
               email includes an unsubscribe link, and you can opt out at any time by
@@ -49,7 +49,7 @@ const PrivacyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Your rights</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Your rights</h2>
             <p>
               Under Canadian privacy law (PIPEDA), you can ask to see, correct, or
               delete the personal information we hold about you. Email us at
@@ -58,9 +58,9 @@ const PrivacyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Contact</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Contact</h2>
             <p>
-              Questions about this policy? Email <span className="text-white">hersky.ott@gmail.com</span>.
+              Questions about this policy? Email <span className="text-foreground">hersky.ott@gmail.com</span>.
             </p>
           </section>
         </div>

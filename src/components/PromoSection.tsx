@@ -40,22 +40,22 @@ export const PromoBanner = () => {
   };
 
   return (
-    <section aria-label="Current promotions" className="bg-[#070708] pt-16 md:pt-20">
-      <div className="border-b border-amber-200/15 bg-gradient-to-r from-amber-300/[0.08] via-transparent to-amber-300/[0.08]">
-        <div className="container mx-auto flex h-10 max-h-10 items-center gap-2.5 px-4 text-[13px] leading-none">
-          <BadgePercent className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-          <p className="min-w-0 truncate">
-            <span className="font-display font-semibold tracking-wide text-amber-200">FIRST15</span>{" "}
-            <span className="text-white/70">15% off your first booking</span>
-            <span className="mx-2 text-white/25" aria-hidden="true">·</span>
-            <span className="font-display font-semibold tracking-wide text-amber-200">RETURN20</span>{" "}
-            <span className="text-white/70">20% off a return booking</span>
-            <span className="ml-2 hidden text-white/45 lg:inline">— deposits by Dec 31, 2026</span>
+    <section aria-label="Current promotions" className="bg-background pt-16 md:pt-[72px]">
+      <div className="border-b border-border bg-secondary">
+        <div className="container mx-auto flex min-h-12 items-center gap-2.5 px-4 py-1.5 text-sm leading-snug">
+          <BadgePercent className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <p className="min-w-0 text-foreground">
+            <span className="font-semibold tracking-wide text-foreground">FIRST15</span>{" "}
+            <span className="text-foreground">15% off your first booking</span>
+            <span className="mx-2 text-foreground/50" aria-hidden="true">·</span>
+            <span className="font-semibold tracking-wide text-foreground">RETURN20</span>{" "}
+            <span className="text-foreground">20% off a return booking</span>
+            <span className="ml-1 text-foreground">— on deposits made by Dec 31, 2026</span>
           </p>
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <a
               href="#promos"
-              className="hidden items-center font-display text-xs font-semibold uppercase tracking-wider text-amber-200 transition-colors hover:text-amber-100 sm:inline-flex"
+              className="hidden min-h-12 items-center text-sm font-semibold text-primary underline underline-offset-4 sm:inline-flex"
             >
               Details <ArrowRight className="ml-1 h-3.5 w-3.5" />
             </a>
@@ -63,7 +63,7 @@ export const PromoBanner = () => {
               type="button"
               onClick={dismiss}
               aria-label="Dismiss promotion"
-              className="-mr-1 rounded-full p-1 text-white/40 transition-colors hover:text-white"
+              className="-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-foreground/70 hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -94,13 +94,13 @@ const PromoSection = () => {
         className="mb-10 md:mb-12"
       />
       <div className="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-        <div className="rounded-3xl border border-amber-200/25 bg-card/60 backdrop-blur-[14px] backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.45)] p-6 md:p-7">
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-7">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-primary font-display mb-2">First event</p>
-              <p className="font-display text-3xl font-bold text-white leading-none">FIRST15</p>
+              <p className="eyebrow mb-2">First event</p>
+              <p className="font-display text-3xl font-semibold text-foreground leading-none">FIRST15</p>
             </div>
-            <span className="shrink-0 rounded-full border border-amber-200/30 bg-amber-300/10 px-3 py-1 font-display text-sm font-semibold text-amber-200">
+            <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-foreground">
               15% off
             </span>
           </div>
@@ -108,13 +108,13 @@ const PromoSection = () => {
             Booking Beatmaster DJ for the first time? Take 15% off your package price.
           </p>
         </div>
-        <div className="rounded-3xl border border-white/[0.14] bg-card/60 backdrop-blur-[14px] backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.45)] p-6 md:p-7">
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-7">
           <div className="flex items-start justify-between gap-4 mb-4">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-primary font-display mb-2">Second / returning event</p>
-              <p className="font-display text-3xl font-bold text-white leading-none">RETURN20</p>
+              <p className="eyebrow mb-2">Second / returning event</p>
+              <p className="font-display text-3xl font-semibold text-foreground leading-none">RETURN20</p>
             </div>
-            <span className="shrink-0 rounded-full border border-amber-200/30 bg-amber-300/10 px-3 py-1 font-display text-sm font-semibold text-amber-200">
+            <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-foreground">
               20% off
             </span>
           </div>

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { Play, Volume2 } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
-import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
 import reelKathleenTim from "@/assets/videos/reel-kathleen-tim.mp4";
 import reelKathleenTimPoster from "@/assets/videos/reel-kathleen-tim-poster.jpg";
@@ -56,8 +55,8 @@ const ReelCard = ({ reel }: { reel: (typeof REELS)[number] }) => {
   const [started, setStarted] = useState(false);
 
   return (
-    <article className="snap-center shrink-0 w-[80vw] max-w-[360px] sm:w-[340px] lg:w-auto lg:max-w-none">
-      <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+    <article>
+      <div className="relative rounded-2xl overflow-hidden border border-border bg-foreground">
         <video
           ref={videoRef}
           className="w-full aspect-[9/16] object-cover"
@@ -65,7 +64,7 @@ const ReelCard = ({ reel }: { reel: (typeof REELS)[number] }) => {
           poster={reel.poster}
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           loop
           onPlay={() => setStarted(true)}
           aria-label={reel.title}
@@ -77,44 +76,40 @@ const ReelCard = ({ reel }: { reel: (typeof REELS)[number] }) => {
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/40"
             aria-label={`Play ${reel.title} with sound`}
           >
-            <span className="w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+            <span className="w-14 h-14 rounded-full bg-primary flex items-center justify-center">
               <Play className="w-7 h-7 text-primary-foreground fill-current ml-1" />
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white bg-black/60 border border-white/20 rounded-full px-3 py-1.5">
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white bg-black/70 rounded-full px-3 py-1.5">
               <Volume2 className="w-3.5 h-3.5" /> Tap for sound
             </span>
           </button>
         )}
       </div>
       <div className="mt-3 px-1">
-        <p className="font-display font-semibold text-white text-sm">
+        <p className="font-semibold text-foreground">
           {reel.title}
         </p>
-        <p className="text-xs text-muted-foreground mt-0.5">{reel.caption}</p>
+        <p className="text-sm text-muted-foreground mt-0.5">{reel.caption}</p>
       </div>
     </article>
   );
 };
 
 const VideoReels = () => {
-  const ref = useRevealOnScroll<HTMLElement>();
-
   return (
     <section
-      ref={ref}
       id="videos"
       aria-label="Wedding videos"
-      className="py-20 md:py-28 relative overflow-hidden"
+      className="pb-16 md:pb-24"
     >
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-5 max-w-5xl">
         <SectionHeader
-          index="06"
           eyebrow="Watch"
           title="The dance floor doesn't lie"
-          sub="Real wedding moments, filmed live from the booth."
+          sub="Real wedding moments, filmed live from the booth. Nothing downloads until you tap play."
         />
 
-        <div className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {REELS.map((reel) => (
             <ReelCard key={reel.src} reel={reel} />
           ))}

@@ -7,11 +7,11 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-white/10 bg-card",
+        default: "border border-border bg-card",
         glass: "glass-v22 rounded-3xl",
         neon: "bg-card border border-primary/30",
         neonPink: "bg-card border border-secondary/30",
-        gradient: "bg-card border border-white/10",
+        gradient: "bg-card border border-border",
         featured: "bg-card border-2 border-primary/60 shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.35)]",
       },
     },

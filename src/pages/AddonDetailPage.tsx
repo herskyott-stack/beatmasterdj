@@ -103,7 +103,7 @@ const AddonDetailPage = () => {
               </h1>
               <p className="font-display text-2xl md:text-3xl font-bold text-primary">
                 {addon.priceDisplay}
-                <span className="ml-2 text-sm text-muted-foreground font-normal">+ 13% tax</span>
+                <span className="ml-2 text-sm text-muted-foreground font-normal">+ 13% HST</span>
               </p>
             </div>
           </div>
@@ -191,7 +191,7 @@ const AddonDetailPage = () => {
                 <AccordionItem
                   key={idx}
                   value={`item-${idx}`}
-                  className="border border-white/10 rounded-lg bg-card/50 px-4"
+                  className="border border-border rounded-lg bg-card/50 px-4"
                 >
                   <AccordionTrigger className="text-left font-display">
                     {item.q}

@@ -27,7 +27,7 @@ const InstallPage = () => {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-3 mb-6">
               <div className="w-16 h-16 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Music className="w-8 h-8 text-white" />
+                <Music className="w-8 h-8 text-foreground" />
               </div>
             </div>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">

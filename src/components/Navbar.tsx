@@ -1,9 +1,23 @@
-import { Home, Menu, X, Music, ShieldCheck, ArrowRight } from "lucide-react";
+import { Menu, X, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { cn } from "@/lib/utils";
+
+const navLinks = [
+  { href: "/packages/weddings", label: "Weddings" },
+  { href: "/#packages", label: "Packages" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/packages/corporate", label: "Corporate" },
+];
+
+const moreLinks = [
+  { href: "/about", label: "About Jake" },
+  { href: "/packages/private", label: "Private parties" },
+  { href: "/mentorship", label: "DJ mentorship" },
+  { href: "/contact", label: "Contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,13 +25,13 @@ const Navbar = () => {
   const { isAdmin } = useAdminCheck();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the full-screen menu is open
+  // Lock body scroll while the menu is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
@@ -25,93 +39,54 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const navLinks = [
-    { href: "/", label: "Home", isRoute: true },
-    { href: "/#services", label: "Services", isRoute: true },
-    { href: "/book", label: "Packages", isRoute: true },
-    { href: "/#addons", label: "Add-Ons", isRoute: true },
-    { href: "/production", label: "Production", isRoute: true },
-    { href: "/mentorship", label: "Mentorship", isRoute: true },
-    { href: "/academy", label: "Academy", isRoute: true },
-    { href: "/pricing-guide", label: "Pricing Guide", isRoute: true },
-    { href: "/about", label: "About", isRoute: true },
-    { href: "/install", label: "Get App", isRoute: true },
-    { href: "/contact", label: "Contact", isRoute: true },
-  ];
+  const close = () => setIsOpen(false);
 
   return (
     <>
       <nav
+        aria-label="Main"
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          scrolled || isOpen
-            ? "bg-[#07110d]/75 backdrop-blur-[14px] backdrop-saturate-150 border-b border-white/[0.14] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]"
-            : "bg-gradient-to-b from-black/60 to-transparent border-b border-transparent"
+          "fixed top-0 left-0 right-0 z-50 bg-background/95 transition-shadow duration-200",
+          scrolled || isOpen ? "border-b border-border shadow-sm" : "border-b border-transparent"
         )}
       >
-        <div className="container mx-auto px-4 xl:px-6 2xl:max-w-[1680px] 2xl:px-10">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 md:gap-3 group shrink-0" onClick={() => setIsOpen(false)}>
-              <div className="w-10 h-10 md:w-11 md:h-11 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-primary/40 transition-colors duration-300">
-                <Music className="w-5 h-5 md:w-6 md:h-6 text-primary" />
-              </div>
-              <span className="font-display text-lg xl:text-xl font-bold text-white whitespace-nowrap tracking-tight">
-                BEATMASTER DJ
+        <div className="container mx-auto px-4 xl:px-6">
+          <div className="flex items-center justify-between gap-3 h-16 md:h-[72px]">
+            <Link to="/" className="flex items-center min-h-[48px] shrink-0" onClick={close}>
+              <span className="font-display text-xl md:text-2xl font-semibold text-foreground whitespace-nowrap">
+                Beatmaster DJ
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden xl:flex flex-1 items-center justify-between gap-2 ml-10 2xl:gap-3 2xl:ml-12">
+            <div className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
-                link.isRoute ? (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    className="font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-muted-foreground hover:text-primary transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
-                  >
-                    {link.label}
-                  </a>
-                )
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="px-3 py-3 text-[0.9375rem] font-medium text-foreground/80 hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </Link>
               ))}
               {isAdmin && (
-                <Link
-                  to="/admin"
-                  className="flex items-center gap-1.5 font-display text-[10px] uppercase tracking-[0.04em] whitespace-nowrap text-primary hover:text-primary/80 transition-colors duration-200 2xl:text-[11.5px] 2xl:tracking-[0.08em]"
-                >
+                <Link to="/admin" className="flex items-center gap-1.5 px-3 py-3 text-sm text-primary">
                   <ShieldCheck className="h-4 w-4" /> Admin
                 </Link>
               )}
-              <Button variant="hero" size="default" asChild>
-                <Link to="/book">Book Now</Link>
-              </Button>
             </div>
 
-            {/* Mobile Buttons */}
-            <div className="xl:hidden flex items-center gap-3">
-              <Link
-                to="/"
-                className="flex items-center justify-center w-11 h-11 rounded-full bg-white/5 border border-white/10 hover:border-primary/40 transition-colors duration-200"
-                aria-label="Home"
-                onClick={() => setIsOpen(false)}
-              >
-                <Home className="w-4 h-4 text-primary" />
-              </Link>
+            <div className="flex items-center gap-2">
+              <Button variant="hero" className="h-12 px-4 sm:px-6" asChild>
+                <Link to="/book" onClick={close}>Check your date</Link>
+              </Button>
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="icon"
-                aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-label={isOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isOpen}
-                className="flex items-center justify-center w-11 h-11 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-200"
+                aria-controls="site-menu"
+                className="w-12 h-12"
                 onClick={() => setIsOpen(!isOpen)}
               >
                 {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -121,65 +96,34 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Full-screen mobile menu */}
       {isOpen && (
-        <div className="xl:hidden fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl animate-fade-in">
-          <div className="h-full overflow-y-auto pt-24 pb-10 px-6 flex flex-col">
-            <nav aria-label="Mobile" className="flex flex-col">
-              {navLinks.map((link, i) => (
-                <div
+        <div id="site-menu" className="fixed inset-0 z-40 bg-background">
+          <div className="h-full overflow-y-auto pt-20 pb-10 px-5 flex flex-col max-w-lg mx-auto">
+            <nav aria-label="Menu" className="flex flex-col">
+              {[...navLinks, ...moreLinks].map((link) => (
+                <Link
                   key={link.href}
-                  className="menu-link-in border-b border-white/5"
-                  style={{ animationDelay: `${0.05 + i * 0.035}s` }}
+                  to={link.href}
+                  onClick={close}
+                  className="menu-link-in flex items-center min-h-[52px] border-b border-border font-display text-2xl text-foreground"
                 >
-                  {link.isRoute ? (
-                    <Link
-                      to={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className="group flex items-center justify-between py-3.5"
-                    >
-                      <span className="font-display text-2xl font-bold text-white tracking-tight group-active:text-primary transition-colors">
-                        {link.label}
-                      </span>
-                      <ArrowRight className="w-5 h-5 text-primary opacity-0 -translate-x-2 group-active:opacity-100 group-active:translate-x-0 transition-all duration-300" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className="group flex items-center justify-between py-3.5"
-                    >
-                      <span className="font-display text-2xl font-bold text-white tracking-tight group-active:text-primary transition-colors">
-                        {link.label}
-                      </span>
-                      <ArrowRight className="w-5 h-5 text-primary opacity-0 -translate-x-2 group-active:opacity-100 group-active:translate-x-0 transition-all duration-300" />
-                    </a>
-                  )}
-                </div>
+                  {link.label}
+                </Link>
               ))}
               {isAdmin && (
-                <Link
-                  to="/admin"
-                  onClick={() => setIsOpen(false)}
-                  className="menu-link-in flex items-center gap-2 py-4 font-display text-sm uppercase tracking-[0.2em] text-primary"
-                  style={{ animationDelay: `${0.05 + navLinks.length * 0.035}s` }}
-                >
+                <Link to="/admin" onClick={close} className="flex items-center gap-2 min-h-[48px] text-primary">
                   <ShieldCheck className="h-4 w-4" /> Admin Portal
                 </Link>
               )}
             </nav>
-            <div
-              className="menu-link-in mt-auto pt-8"
-              style={{ animationDelay: `${0.1 + navLinks.length * 0.035}s` }}
-            >
+            <div className="mt-8 space-y-3">
               <Button variant="hero" size="lg" className="w-full" asChild>
-                <Link to="/book" onClick={() => setIsOpen(false)}>
-                  Book Now <ArrowRight className="w-4 h-4 ml-1" />
-                </Link>
+                <Link to="/book" onClick={close}>Check your date</Link>
               </Button>
-              <p className="text-center text-xs text-muted-foreground mt-5 tracking-wide">
-                Ottawa · 500+ events · 15+ years
-              </p>
+              <Button variant="outline" size="lg" className="w-full" asChild>
+                <a href="tel:+16138374488">Call 613-837-4488</a>
+              </Button>
+              <p className="text-center text-sm">Ottawa &amp; Gatineau · Bilingual EN/FR</p>
             </div>
           </div>
         </div>

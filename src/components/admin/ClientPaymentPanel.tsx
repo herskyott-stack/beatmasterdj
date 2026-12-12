@@ -257,7 +257,7 @@ const ClientPaymentPanel = ({ profileId, initial, onSaved }: Props) => {
           {history.length === 0 ? (
             <p className="text-sm text-muted-foreground">No payment changes recorded yet.</p>
           ) : (
-            <ol className="relative border-l border-white/10 pl-4 space-y-4">
+            <ol className="relative border-l border-border pl-4 space-y-4">
               {history.map((h) => (
                 <li key={h.id} className="text-sm">
                   <span className="absolute -left-1 w-2 h-2 rounded-full bg-primary mt-1.5" />

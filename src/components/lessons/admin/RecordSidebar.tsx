@@ -37,7 +37,7 @@ const RecordSidebar = ({ modules, activeLessonId, onPick }: Props) => {
         const isOpen = open[m.id] ?? false;
         const done = m.lessons.filter((l) => l.hasVideo).length;
         return (
-          <div key={m.id} className="rounded-md border border-white/10 bg-card/40">
+          <div key={m.id} className="rounded-md border border-border bg-card/40">
             <button
               type="button"
               onClick={() => setOpen((s) => ({ ...s, [m.id]: !isOpen }))}

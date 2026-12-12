@@ -15,9 +15,18 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+      },
+      // Small text never below 14px (xs was 12px).
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.25rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.4rem" }],
+        base: ["1.0625rem", { lineHeight: "1.65rem" }],
       },
       colors: {
+        gold: "hsl(var(--gold))",
+        blush: "hsl(var(--blush))",
+        sage: "hsl(var(--sage))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

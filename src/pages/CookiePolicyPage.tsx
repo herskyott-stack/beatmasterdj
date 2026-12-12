@@ -13,9 +13,9 @@ const CookiePolicyPage = () => {
         <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Cookie Policy</h1>
         <p className="text-muted-foreground mb-8">Last updated: October 2026</p>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-zinc-300">
+        <div className="prose prose-invert max-w-none space-y-6 text-foreground">
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">What cookies are</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">What cookies are</h2>
             <p>
               Cookies are small text files stored on your device when you visit a
               website. They help the site remember things like your booking
@@ -24,19 +24,19 @@ const CookiePolicyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Cookies we use</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Cookies we use</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong className="text-white">Strictly necessary</strong> — these keep the site working
+                <strong className="text-foreground">Strictly necessary</strong> — these keep the site working
                 and don&apos;t require consent: booking flow state, your cookie-consent
                 choice itself, and login session cookies for the client portal.
               </li>
               <li>
-                <strong className="text-white">Functional</strong> — payment providers may set cookies
+                <strong className="text-foreground">Functional</strong> — payment providers may set cookies
                 during checkout so your deposit can be processed securely.
               </li>
               <li>
-                <strong className="text-white">Analytics</strong> — if we use analytics tools to
+                <strong className="text-foreground">Analytics</strong> — if we use analytics tools to
                 understand how visitors use the site, they only load after you accept
                 them in the consent banner. No consent, no tracking cookies.
               </li>
@@ -44,7 +44,7 @@ const CookiePolicyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Managing cookies</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Managing cookies</h2>
             <p>
               When you first visit beatmasterdj.ca, a consent banner lets you accept
               or decline non-essential cookies. You can change your mind at any time
@@ -55,7 +55,7 @@ const CookiePolicyPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Contact</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Contact</h2>
             <p>
               Beatmaster DJ — Jake Hersky, Ottawa, Ontario, Canada. Email{" "}
               <a href="mailto:hersky.ott@gmail.com" className="text-primary hover:underline">

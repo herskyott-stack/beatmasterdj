@@ -363,7 +363,7 @@ const AdminDashboard = forwardRef<HTMLDivElement>((_, ref) => {
                     placeholder="Search by name, email, location..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-card/50 border-white/10"
+                    className="pl-10 bg-card/50 border-border"
                   />
                 </div>
               </div>
@@ -387,7 +387,7 @@ const AdminDashboard = forwardRef<HTMLDivElement>((_, ref) => {
                     placeholder="Search by name, email, location..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-card/50 border-white/10"
+                    className="pl-10 bg-card/50 border-border"
                   />
                 </div>
               </div>

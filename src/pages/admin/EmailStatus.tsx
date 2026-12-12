@@ -29,11 +29,11 @@ type LogRow = {
 
 const StatusPill = ({ ok }: { ok: boolean }) =>
   ok ? (
-    <Badge className="bg-green-600 hover:bg-green-600 text-white">
+    <Badge className="bg-green-600 hover:bg-green-600 text-foreground">
       <CheckCircle2 className="w-3 h-3 mr-1" /> Detected
     </Badge>
   ) : (
-    <Badge className="bg-red-600 hover:bg-red-600 text-white">
+    <Badge className="bg-red-600 hover:bg-red-600 text-foreground">
       <XCircle className="w-3 h-3 mr-1" /> Missing
     </Badge>
   );
@@ -265,7 +265,7 @@ export default function EmailStatus() {
                       key={(r.message_id ?? "") + r.created_at}
                       className="flex flex-col sm:flex-row sm:items-center gap-2 border rounded p-3 text-sm"
                     >
-                      <Badge className={`${color} hover:${color} text-white capitalize w-fit`}>
+                      <Badge className={`${color} hover:${color} text-foreground capitalize w-fit`}>
                         {r.status ?? "unknown"}
                       </Badge>
                       <div className="flex-1 min-w-0">

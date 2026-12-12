@@ -69,7 +69,7 @@ const PipelineBoard = ({ clients, canEdit, onStageChange, onOpenClient }: Props)
                 handleDrop(stage);
               }}
               className={`w-[260px] shrink-0 rounded-md border bg-card/40 backdrop-blur-2xl p-3 transition-colors ${
-                hoverStage === stage && canEdit ? "border-primary/60 bg-primary/5" : "border-white/10"
+                hoverStage === stage && canEdit ? "border-primary/60 bg-primary/5" : "border-border"
               }`}
             >
               <div className="flex items-center justify-between mb-3">

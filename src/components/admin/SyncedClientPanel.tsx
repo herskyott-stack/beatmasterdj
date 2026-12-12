@@ -314,7 +314,7 @@ const RowList = ({
       {rows.map((r) => (
         <div
           key={r.id}
-          className="p-3 bg-card/30 rounded-md border border-white/5"
+          className="p-3 bg-card/30 rounded-md border border-border"
         >
           {render(r)}
         </div>

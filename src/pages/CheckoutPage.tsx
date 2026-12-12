@@ -149,21 +149,21 @@ const CheckoutPage = () => {
                 </div>
                 <span className="font-display text-sm hidden sm:block">Add-ons</span>
               </div>
-              <div className="w-8 sm:w-12 h-px bg-white/20" />
+              <div className="w-8 sm:w-12 h-px bg-muted" />
               <div className={`flex items-center gap-2 ${step === "details" ? "text-primary" : "text-muted-foreground"}`}>
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step === "details" ? "bg-primary text-primary-foreground" : step === "contract" || step === "payment" ? "bg-primary/20 text-primary" : "bg-muted"}`}>
                   2
                 </div>
                 <span className="font-display text-sm hidden sm:block">Details</span>
               </div>
-              <div className="w-8 sm:w-12 h-px bg-white/20" />
+              <div className="w-8 sm:w-12 h-px bg-muted" />
               <div className={`flex items-center gap-2 ${step === "contract" ? "text-primary" : "text-muted-foreground"}`}>
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step === "contract" ? "bg-primary text-primary-foreground" : step === "payment" ? "bg-primary/20 text-primary" : "bg-muted"}`}>
                   3
                 </div>
                 <span className="font-display text-sm hidden sm:block">Contract</span>
               </div>
-              <div className="w-8 sm:w-12 h-px bg-white/20" />
+              <div className="w-8 sm:w-12 h-px bg-muted" />
               <div className={`flex items-center gap-2 ${step === "payment" ? "text-primary" : "text-muted-foreground"}`}>
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step === "payment" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
                   4
@@ -205,7 +205,7 @@ const CheckoutPage = () => {
                             value={eventDetails.firstName}
                             onChange={(e) => updateEventDetails({ firstName: e.target.value })}
                             placeholder="John"
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                         <div>
@@ -215,7 +215,7 @@ const CheckoutPage = () => {
                             value={eventDetails.lastName}
                             onChange={(e) => updateEventDetails({ lastName: e.target.value })}
                             placeholder="Doe"
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                       </div>
@@ -229,7 +229,7 @@ const CheckoutPage = () => {
                             value={eventDetails.email}
                             onChange={(e) => updateEventDetails({ email: e.target.value })}
                             placeholder="john@example.com"
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                         <div>
@@ -240,7 +240,7 @@ const CheckoutPage = () => {
                             value={eventDetails.phone}
                             onChange={(e) => updateEventDetails({ phone: e.target.value })}
                             placeholder="(613) 000-0000"
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                       </div>
@@ -253,7 +253,7 @@ const CheckoutPage = () => {
                             required
                             value={eventDetails.eventDate}
                             onChange={(e) => updateEventDetails({ eventDate: e.target.value })}
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                         <div>
@@ -262,7 +262,7 @@ const CheckoutPage = () => {
                             type="time"
                             value={eventDetails.eventTime}
                             onChange={(e) => updateEventDetails({ eventTime: e.target.value })}
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                       </div>
@@ -274,7 +274,7 @@ const CheckoutPage = () => {
                           value={eventDetails.eventLocation}
                           onChange={(e) => updateEventDetails({ eventLocation: e.target.value })}
                           placeholder="Venue name and address"
-                          className="bg-card/50 border-white/10"
+                          className="bg-card/50 border-border"
                         />
                       </div>
 
@@ -285,7 +285,7 @@ const CheckoutPage = () => {
                           onChange={(e) => updateEventDetails({ notes: e.target.value })}
                           placeholder="Any special requests, song preferences, or details about your event..."
                           rows={4}
-                          className="bg-card/50 border-white/10"
+                          className="bg-card/50 border-border"
                         />
                       </div>
 
@@ -308,7 +308,7 @@ const CheckoutPage = () => {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     {/* Contract Content */}
-                    <div className="bg-card/30 rounded-lg p-6 max-h-96 overflow-y-auto border border-white/10">
+                    <div className="bg-card/30 rounded-lg p-6 max-h-96 overflow-y-auto border border-border">
                       <h3 className="font-display text-lg font-bold mb-4 text-primary">BEATMASTER DJ SERVICES AGREEMENT</h3>
                       
                       <div className="space-y-4 text-sm text-muted-foreground">
@@ -374,7 +374,7 @@ const CheckoutPage = () => {
                         value={signature}
                         onChange={(e) => setSignature(e.target.value)}
                         placeholder="Type your full legal name"
-                        className="bg-card/50 border-white/10 font-serif text-lg italic"
+                        className="bg-card/50 border-border font-serif text-lg italic"
                       />
                       {signature && (
                         <p className="text-xs text-muted-foreground mt-2">
@@ -383,7 +383,7 @@ const CheckoutPage = () => {
                       )}
                     </div>
 
-                    <div className="flex gap-4 pt-4 border-t border-white/10">
+                    <div className="flex gap-4 pt-4 border-t border-border">
                       <Button variant="outline" onClick={() => setStep("details")} className="flex-1">
                         Back
                       </Button>
@@ -483,7 +483,7 @@ const CheckoutPage = () => {
                     </div>
 
 
-                    <Separator className="bg-white/10" />
+                    <Separator className="bg-muted" />
 
                     <div className="space-y-3">
                       <div className="flex justify-between">
@@ -496,7 +496,7 @@ const CheckoutPage = () => {
                           <span>${addon.price}</span>
                         </div>
                       ))}
-                      <Separator className="bg-white/10" />
+                      <Separator className="bg-muted" />
                       <div className="flex justify-between font-bold">
                         <span>Total</span>
                         <span>${total}</span>
@@ -563,7 +563,7 @@ const CheckoutPage = () => {
 
                   {addons.length > 0 && (
                     <>
-                      <Separator className="bg-white/10" />
+                      <Separator className="bg-muted" />
                       <div className="space-y-2">
                         <p className="text-sm font-medium">Add-ons</p>
                         {addons.map((addon) => (
@@ -576,7 +576,7 @@ const CheckoutPage = () => {
                     </>
                   )}
 
-                  <Separator className="bg-white/10" />
+                  <Separator className="bg-muted" />
 
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
@@ -587,7 +587,7 @@ const CheckoutPage = () => {
                       <span className="text-muted-foreground">HST (13%)</span>
                       <span>${tax.toFixed(2)}</span>
                     </div>
-                    <Separator className="bg-white/10" />
+                    <Separator className="bg-muted" />
                     <div className="flex justify-between font-bold">
                       <span>Total</span>
                       <span className="font-display">${total.toFixed(2)}</span>

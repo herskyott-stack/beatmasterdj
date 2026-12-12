@@ -7,7 +7,6 @@ import { CartProvider } from "@/contexts/CartContext";
 import { FXProvider } from "@/contexts/FXContext";
 import { useEffect, lazy, Suspense } from "react";
 import { initializeNativeFeatures } from "@/lib/native";
-import FXLayer from "@/components/fx/FXLayer";
 import Index from "./pages/Index";
 import BookingPage from "./pages/BookingPage";
 import NotFound from "./pages/NotFound";
@@ -136,7 +135,6 @@ function App() {
             <BrowserRouter>
               <ScrollToTop />
               <RouteMeta />
-              <FXLayer />
               <Suspense fallback={<PageFallback />}>
                 <Routes>
                   <Route path="/" element={<Index />} />

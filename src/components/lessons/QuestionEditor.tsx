@@ -211,7 +211,7 @@ const QuestionEditor = ({ lessonId }: { lessonId: string }) => {
                 </div>
                 <div className="space-y-2">
                   {(answers[q.id] || []).map((a) => (
-                    <div key={a.id} className="flex items-center gap-2 p-2 border border-white/10 rounded-md">
+                    <div key={a.id} className="flex items-center gap-2 p-2 border border-border rounded-md">
                       <Switch
                         checked={a.is_correct}
                         onCheckedChange={() => toggleCorrect(q.id, a.id, q.question_type)}

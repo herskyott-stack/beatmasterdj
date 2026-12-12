@@ -169,7 +169,7 @@ const ProductionPage = () => {
                 visuals for venues, promoters and other productions — backed by a decade on
                 Audioform and FMG crews.
               </p>
-              <p className="font-display text-2xl md:text-3xl font-bold text-white mb-1">
+              <p className="font-display text-2xl md:text-3xl font-bold text-foreground mb-1">
                 $950–$1,800 per day depending on scale
               </p>
               <p className="text-xs text-primary/90 mb-6">50% deposit secures your date</p>
@@ -194,9 +194,9 @@ const ProductionPage = () => {
 
         {/* CTA */}
         <section className="container mx-auto px-4">
-          <Card className="max-w-2xl mx-auto bg-card border-white/10">
+          <Card className="max-w-2xl mx-auto bg-card border-border">
             <CardContent className="p-8 text-center">
-              <h2 className="font-display text-2xl font-bold text-white tracking-tight mb-2">
+              <h2 className="font-display text-2xl font-bold text-foreground tracking-tight mb-2">
                 Planning Something Bigger?
               </h2>
               <p className="text-muted-foreground mb-6">

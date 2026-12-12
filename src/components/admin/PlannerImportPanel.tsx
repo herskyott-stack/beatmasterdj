@@ -243,7 +243,7 @@ const PlannerImportPanel = ({ onProfilesChanged, onPendingCountChange }: Props) 
             placeholder="Search planner clients..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10 bg-card/50 border-white/10"
+            className="pl-10 bg-card/50 border-border"
           />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -324,7 +324,7 @@ const PlannerImportPanel = ({ onProfilesChanged, onPendingCountChange }: Props) 
                       value={row.profile_id ?? undefined}
                       onValueChange={(v) => linkTo(row, v)}
                     >
-                      <SelectTrigger className="w-full sm:w-56 bg-card/50 border-white/10">
+                      <SelectTrigger className="w-full sm:w-56 bg-card/50 border-border">
                         <SelectValue placeholder="Link to existing client" />
                       </SelectTrigger>
                       <SelectContent>

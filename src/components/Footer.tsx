@@ -1,162 +1,89 @@
-import { Music, Instagram, Phone, Mail, MapPin, ArrowUp } from "lucide-react";
+import { Instagram, Phone, Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const Footer = () => {
-  return (
-    <footer className="relative border-t border-white/10 bg-card/40 overflow-hidden">
-      {/* faint top glow */}
-      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="container mx-auto px-4 py-14 md:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div>
-            <Link to="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-                <Music className="w-5 h-5 text-primary" />
-              </div>
-              <span className="font-display text-xl font-bold text-white">
-                BEATMASTER DJ
-              </span>
-            </Link>
-            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              Ottawa&rsquo;s high-energy DJ for weddings, corporate events, and EDM nights — pro sound, lighting and AV included.
-            </p>
-            <a
-              href="https://instagram.com/hersky.ott"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="inline-flex w-10 h-10 rounded-full bg-white/5 border border-white/10 items-center justify-center hover:border-primary/50 hover:text-primary text-muted-foreground transition-colors"
-            >
-              <Instagram className="w-4 h-4" />
-            </a>
-          </div>
+const linkCls = "inline-flex min-h-11 items-center text-[0.9375rem] text-muted-foreground hover:text-foreground underline-offset-4 hover:underline";
 
-          {/* Services */}
-          <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white mb-5">
-              Services
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { label: "Weddings", href: "/packages/weddings" },
-                { label: "Corporate Events", href: "/packages/corporate" },
-                { label: "EDM Events", href: "/packages/edm" },
-                { label: "Private Events", href: "/packages/private" },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+const COLUMNS = [
+  {
+    title: "Weddings & events",
+    links: [
+      { label: "Wedding packages", href: "/packages/weddings" },
+      { label: "Corporate events", href: "/packages/corporate" },
+      { label: "Private parties", href: "/packages/private" },
+      { label: "School events", href: "/packages/schools" },
+      { label: "Festival & Party Nights", href: "/packages/edm" },
+    ],
+  },
+  {
+    title: "Beatmaster DJ",
+    links: [
+      { label: "Check your date", href: "/book" },
+      { label: "About Jake", href: "/about" },
+      { label: "DJ mentorship", href: "/mentorship" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
 
-          {/* Company */}
-          <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white mb-5">
-              Company
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { label: "About", href: "/about" },
-                { label: "Pricing Guide", href: "/pricing-guide" },
-                { label: "Mentorship", href: "/mentorship" },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white mb-5">
-              Contact
-            </h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="tel:+16138374488"
-                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-primary shrink-0" />
-                  (613) 837-4488
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:hersky.ott@gmail.com"
-                  className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-primary shrink-0" />
-                  hersky.ott@gmail.com
-                </a>
-              </li>
-              <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <MapPin className="w-4 h-4 text-primary shrink-0" />
-                Ottawa, Ontario, Canada
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Ecosystem bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 text-center">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Part of the HERSKY ecosystem</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <a href="https://hersky.info" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">hersky.info — Hub</a>
-            <a href="https://hersky.info/shop" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">HERSKY Shop — Merch</a>
-            <a href="https://hersky.info" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">Website by Jake Hersky</a>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Beatmaster DJ. All rights reserved.
+const Footer = () => (
+  <footer id="site-footer" className="band-dark">
+    <div className="container mx-auto px-5 py-14 md:py-20 max-w-6xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <Link to="/" className="font-display text-2xl text-foreground">Beatmaster DJ</Link>
+          <p className="mt-3 text-[0.9375rem]">
+            Jake Hersky — the same DJ at every event, never a substitute. Wedding DJ for Ottawa &amp; Gatineau, bilingual EN/FR.
           </p>
-          <div className="flex items-center gap-6">
-            <Link
-              to="/privacy"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              to="/terms"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              to="/cookies"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              Cookie Policy
-            </Link>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              aria-label="Back to top"
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
+          <a
+            href="https://instagram.com/hersky.ott"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @hersky.ott"
+            className="mt-4 inline-flex w-12 h-12 rounded-full border border-border items-center justify-center text-foreground hover:border-foreground"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
+        </div>
+
+        {COLUMNS.map((col) => (
+          <div key={col.title}>
+            <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-foreground mb-3">{col.title}</h2>
+            <ul>
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link to={l.href} className={linkCls}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+
+        <div>
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-foreground mb-3">Contact</h2>
+          <ul>
+            <li>
+              <a href="tel:+16138374488" className={linkCls}><Phone className="w-4 h-4 mr-2" aria-hidden="true" />(613) 837-4488</a>
+            </li>
+            <li>
+              <a href="mailto:hersky.ott@gmail.com" className={linkCls}><Mail className="w-4 h-4 mr-2" aria-hidden="true" />hersky.ott@gmail.com</a>
+            </li>
+            <li className="flex items-center min-h-11 text-[0.9375rem] text-muted-foreground">
+              <MapPin className="w-4 h-4 mr-2" aria-hidden="true" />Ottawa &amp; Gatineau
+            </li>
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <p className="text-sm">© {new Date().getFullYear()} Beatmaster DJ. All rights reserved.</p>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
+          <Link to="/privacy" className={linkCls}>Privacy</Link>
+          <Link to="/terms" className={linkCls}>Terms</Link>
+          <Link to="/cookies" className={linkCls}>Cookies</Link>
+        </nav>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

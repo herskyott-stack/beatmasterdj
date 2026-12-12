@@ -328,7 +328,7 @@ const LessonsRecordStudio = () => {
                         currentPath={activeLesson.video_file_path}
                         onChange={() => refreshActiveLesson()}
                       />
-                      <div className="space-y-2 rounded-md border border-white/10 p-3">
+                      <div className="space-y-2 rounded-md border border-border p-3">
                         <div className="flex items-center gap-2 text-sm font-semibold">
                           <Youtube className="w-4 h-4 text-primary" /> YouTube link
                         </div>

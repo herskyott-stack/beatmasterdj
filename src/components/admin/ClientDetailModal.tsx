@@ -363,7 +363,7 @@ const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) => {
             </Card>
           )}
 
-          <Separator className="bg-white/10" />
+          <Separator className="bg-muted" />
 
           {/* Payments */}
           <ClientPaymentPanel
@@ -380,7 +380,7 @@ const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) => {
             }}
           />
 
-          <Separator className="bg-white/10" />
+          <Separator className="bg-muted" />
 
           {/* Synced Planner Data (cross-site) */}
           <div>
@@ -395,7 +395,7 @@ const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) => {
             <SyncedClientPanel profileId={client.id} email={client.email} />
           </div>
 
-          <Separator className="bg-white/10" />
+          <Separator className="bg-muted" />
 
           {/* Music Selections */}
           <div>
@@ -458,7 +458,7 @@ const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) => {
           </div>
 
           {/* Timestamps */}
-          <div className="text-xs text-muted-foreground pt-4 border-t border-white/10">
+          <div className="text-xs text-muted-foreground pt-4 border-t border-border">
             <p>
               Account created: {new Date(client.created_at).toLocaleString()}
             </p>
@@ -491,7 +491,7 @@ const SongList = ({
       {songs.map((song, index) => (
         <div
           key={song.id}
-          className="flex items-start gap-3 p-3 bg-card/30 rounded-lg border border-white/5"
+          className="flex items-start gap-3 p-3 bg-card/30 rounded-lg border border-border"
         >
           <span className="text-muted-foreground text-sm min-w-[24px]">
             {index + 1}.

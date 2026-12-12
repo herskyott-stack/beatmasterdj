@@ -60,10 +60,10 @@ const AcademyPage = () => {
             {stats.map(({ icon: Icon, value, label }) => (
               <div
                 key={label}
-                className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-xl p-4 text-center"
+                className="bg-card/40 backdrop-blur-xl border border-border rounded-xl p-4 text-center"
               >
                 <Icon className="w-6 h-6 text-primary mx-auto mb-2" />
-                <p className="font-display text-2xl font-bold text-white">{value}</p>
+                <p className="font-display text-2xl font-bold text-foreground">{value}</p>
                 <p className="text-xs md:text-sm font-display uppercase tracking-wider text-muted-foreground">
                   {label}
                 </p>
@@ -109,9 +109,9 @@ const AcademyPage = () => {
 
         {/* Honest Early Access note + mentorship */}
         <section className="container mx-auto px-4">
-          <Card className="max-w-2xl mx-auto bg-card border-white/10">
+          <Card className="max-w-2xl mx-auto bg-card border-border">
             <CardContent className="p-8 text-center">
-              <h2 className="font-display text-2xl font-bold text-white tracking-tight mb-2">
+              <h2 className="font-display text-2xl font-bold text-foreground tracking-tight mb-2">
                 What "Early Access" Means
               </h2>
               <p className="text-muted-foreground mb-6">

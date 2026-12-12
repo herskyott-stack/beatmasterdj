@@ -8,13 +8,12 @@ import SectionHeader from "@/components/SectionHeader";
 
 // Real photos of DJ Hersky performing
 import aboutJakeImg from "@/assets/real/about-jake.jpg";
-import aboutCrewImg from "@/assets/real/about-crew.jpg";
 
 const stats = [
   { number: "15+", label: "Years Experience", icon: Calendar },
   { number: "500+", label: "Events Completed", icon: Music },
-  { number: "97%", label: "Client Satisfaction", icon: Heart },
-  { number: "2+", label: "Pro DJ Team", icon: Users },
+  { number: "5.0", label: "18 Google Reviews", icon: Heart },
+  { number: "EN/FR", label: "Bilingual MC", icon: Users },
 ];
 
 const teamMembers: Array<{
@@ -33,15 +32,6 @@ const teamMembers: Array<{
     specialties: ["Weddings", "Corporate Events", "EDM"],
     photo: aboutJakeImg,
     photoAlt: "DJ Hersky performing live on stage",
-  },
-  {
-    name: "The Hersky Crew",
-    role: "Professional DJ Team",
-    bio: "Our handpicked team of professional DJs shares Jake's passion for music and commitment to excellence. Each member brings their unique style while maintaining our signature standard of quality.",
-    specialties: ["All Event Types", "Multiple Genres", "Bilingual Services"],
-    photo: aboutCrewImg,
-    photoAlt: "The Hersky crew live in the DJ booth",
-    credit: "@613digitalclicks",
   },
 ];
 
@@ -93,7 +83,7 @@ const AboutPage = () => {
                 <Card key={index} variant="glass" className="text-center">
                   <CardContent className="p-6">
                     <stat.icon className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <p className="font-display text-4xl font-bold text-white tracking-tight mb-1">
+                    <p className="font-display text-4xl font-bold text-foreground tracking-tight mb-1">
                       {stat.number}
                     </p>
                     <p className="text-muted-foreground text-sm">{stat.label}</p>
@@ -110,19 +100,19 @@ const AboutPage = () => {
             <div className="max-w-4xl mx-auto">
               <Card variant="glass">
                 <CardContent className="p-8 md:p-12">
-                  <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-6">
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-6">
                     Our Journey
                   </h2>
                   <div className="space-y-4 text-muted-foreground leading-relaxed">
                     <p>
                       Beatmaster DJ was founded in 2012 by Jake Herscovitch, a passionate DJ who
-                      believed that every event deserves exceptional entertainment. What started as
-                      a one-man operation quickly grew into Ottawa's most trusted DJ service.
+                      believed that every event deserves exceptional entertainment. It is still
+                      owner-operated: the person you book is the DJ behind the decks.
                     </p>
                     <p>
-                      Over the years, we've assembled a talented team of professional DJs who share
-                      our commitment to excellence. From intimate wedding receptions to massive
-                      corporate galas, school proms to high-energy club nights – we've done it all.
+                      Jake DJs and MCs every Beatmaster event himself, in English and French, never sending
+                      a substitute. From intimate wedding receptions to corporate galas, school proms
+                      and festival nights – he's done it all.
                     </p>
                     <p>
                       Today, with over 15 years of experience and 500+ successful events
@@ -140,12 +130,12 @@ const AboutPage = () => {
         <section className="py-20 md:py-28">
           <div className="container mx-auto px-4">
             <SectionHeader
-              eyebrow="The Crew"
-              title="Meet the team"
-              sub="Our experienced professionals are dedicated to making your event extraordinary."
+              eyebrow="Owner-operator"
+              title="Meet Jake"
+              sub="The DJ you meet is the DJ at your event — never a substitute."
             />
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="grid gap-8 max-w-xl mx-auto">
               {teamMembers.map((member, index) => (
                 <Card key={index} variant={index === 0 ? "featured" : "glass"} className="transition-all duration-300 hover:border-primary/40 hover:-translate-y-1">
                   <CardContent className="p-8">
@@ -156,12 +146,12 @@ const AboutPage = () => {
                         className="w-full h-full object-cover image-zoom"
                       />
                       {member.credit && (
-                        <span className="absolute bottom-2 right-2 text-[10px] text-white/80 bg-black/60 px-2 py-1 rounded backdrop-blur-sm">
+                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded backdrop-blur-sm">
                           {member.credit}
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-white tracking-tight mb-2">{member.name}</h3>
+                    <h3 className="font-display text-2xl font-bold text-foreground tracking-tight mb-2">{member.name}</h3>
                     <p className="text-primary font-display uppercase tracking-wider text-sm mb-4">
                       {member.role}
                     </p>
@@ -198,7 +188,7 @@ const AboutPage = () => {
                     <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
                       <value.icon className="w-8 h-8 text-primary" />
                     </div>
-                    <h3 className="font-display text-xl font-bold text-white tracking-tight mb-3">{value.title}</h3>
+                    <h3 className="font-display text-xl font-bold text-foreground tracking-tight mb-3">{value.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">
                       {value.description}
                     </p>
@@ -212,9 +202,9 @@ const AboutPage = () => {
         {/* CTA Section */}
         <section className="py-20 md:py-28">
           <div className="container mx-auto px-4">
-            <Card className="max-w-3xl mx-auto bg-card border-white/10">
+            <Card className="max-w-3xl mx-auto bg-card border-border">
               <CardContent className="p-8 md:p-12 text-center">
-                <h2 className="font-display text-3xl font-bold text-white tracking-tight mb-4">
+                <h2 className="font-display text-3xl font-bold text-foreground tracking-tight mb-4">
                   Ready to Work With Us?
                 </h2>
                 <p className="text-muted-foreground mb-8">

@@ -172,12 +172,13 @@ const packageData: Record<string, { title: string; description: string; packages
         name: "Essential",
         price: "$1,800",
         priceNum: 1800,
-        description: "Perfect for intimate receptions",
+        description: "Reception only — no ceremony coverage",
         features: [
-          "4 hours of DJ service",
-          "Mackie + EV pro sound system",
+          "4 hours of DJ service (reception only — no ceremony)",
+          "Live mixing — never a playlist",
+          "Professional sound system",
           "Wireless microphone",
-          "LED pixel bars, wireless DMX",
+          "Basic lighting package",
           "Music consultation",
           "MC services",
         ],
@@ -186,16 +187,17 @@ const packageData: Record<string, { title: string; description: string; packages
         name: "Classic",
         price: "$2,500",
         priceNum: 2500,
-        description: "Our most popular wedding package",
+        description: "The complete wedding — ceremony to last dance",
         features: [
           "6 hours of DJ service",
-          "Mackie tops + EV 1200W sub",
+          "Ceremony music + reception",
+          "Live mixing — never a playlist",
+          "Premium sound system",
           "2 wireless microphones",
-          "Moving heads + pixel bars, wireless DMX",
+          "Enhanced lighting package",
           "Music consultation",
           "MC services",
           "Custom playlist creation",
-          "Ceremony music",
         ],
         featured: true,
       },
@@ -203,37 +205,40 @@ const packageData: Record<string, { title: string; description: string; packages
         name: "Premium",
         price: "$3,500",
         priceNum: 3500,
-        description: "Elevated entertainment experience",
+        description: "Ceremony, cocktail hour and reception, with visuals",
         features: [
           "8 hours of DJ service",
-          "Mackie tops + EV 1200W sub",
+          "Ceremony & cocktail hour + reception",
+          "Live mixing — never a playlist",
+          "Premium sound system",
           "3 wireless microphones",
-          "Movers, pixel bars + laser, wireless DMX",
+          "Professional lighting rig",
+          "Logo Pulse VJ visuals included — projector/screen arranged by Jake, your names and visuals on screen, controlled live by the DJ",
           "Unlimited consultations",
           "MC services",
           "Custom playlist creation",
-          "Ceremony & cocktail hour",
-          "Backup equipment",
+          "Backup equipment & emergency plan",
         ],
       },
       {
         name: "Ultimate",
         price: "$5,000",
         priceNum: 5000,
-        description: "The complete luxury experience",
+        description: "The complete luxury experience — full day",
         features: [
           "10 hours of DJ service",
-          "Full EV sub stack + Mackie tops",
+          "Full day coverage, including the ceremony",
+          "Live mixing & remixes",
+          "Concert-grade sound system",
           "4 wireless microphones",
-          "Full intelligent rig: movers, bars, laser + fog",
+          "Intelligent lighting system",
+          "Logo Pulse VJ visuals included — projector/screen arranged by Jake, your names and visuals on screen, controlled live by the DJ",
           "Cold sparkler fountains",
           "Dry ice low-fog effect",
           "Unlimited consultations",
           "MC services",
           "Custom playlist creation",
-          "Full day coverage",
-          "Backup DJ & equipment",
-          "Live mixing & remixes",
+          "Backup equipment & emergency plan",
         ],
       },
     ],
@@ -284,7 +289,7 @@ const packageData: Record<string, { title: string; description: string; packages
           "Multiple microphones",
           "Full MC services",
           "Event coordination",
-          "On-site technician",
+          "On-site AV run by Jake",
         ],
       },
       {
@@ -297,8 +302,8 @@ const packageData: Record<string, { title: string; description: string; packages
           "Multi-zone audio system",
           "Full AV integration",
           "Full intelligent rig: movers, bars, laser + fog",
-          "Multiple DJ setup",
-          "Full production team",
+          "Full AV production by Jake",
+          "Event coordination",
           "Brand activation support",
           "Post-event highlights",
         ],
@@ -436,7 +441,7 @@ const packageData: Record<string, { title: string; description: string; packages
     ],
   },
   edm: {
-    title: "EDM Event Packages",
+    title: "Festival & Party Nights",
     description: "High-energy electronic dance music for clubs and festival-style parties.",
     packages: [
       {
@@ -491,7 +496,7 @@ const packageData: Record<string, { title: string; description: string; packages
         description: "Ultimate EDM experience",
         features: [
           "10+ hours of service",
-          "Multiple DJ rotations",
+          "Extended live sets by Jake",
           "Full EV/Mackie concert sound",
           "Laser FX experience",
           "Full pixel-bar + mover light show",
@@ -583,7 +588,7 @@ const packageData: Record<string, { title: string; description: string; packages
           "Wireless microphones",
           "Basic stage lighting",
           "Setup & teardown",
-          "On-site technician",
+          "On-site AV run by Jake",
         ],
       },
       {
@@ -598,7 +603,7 @@ const packageData: Record<string, { title: string; description: string; packages
           "LED uplighting",
           "Laser + fog FX",
           "Setup & teardown",
-          "On-site technician",
+          "On-site AV run by Jake",
           "Backup equipment",
         ],
         featured: true,
@@ -615,7 +620,7 @@ const packageData: Record<string, { title: string; description: string; packages
           "Intelligent lighting rig: movers, bars, laser",
           "Wireless DMX across every fixture",
           "Stage design",
-          "Production team",
+          "Production run by Jake",
           "Backup systems",
         ],
       },
@@ -631,7 +636,7 @@ const packageData: Record<string, { title: string; description: string; packages
           "Custom staging",
           "Dual fog + laser FX show",
           "Dedicated lighting operator",
-          "Full production crew",
+          "Production coordinated by Jake",
           "24/7 support",
           "Complete redundancy",
         ],
@@ -654,7 +659,7 @@ const PackagesPage = () => {
         <Navbar />
         <main className="pt-32 pb-16">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="font-display text-4xl font-bold text-white tracking-tight mb-4">Category Not Found</h1>
+            <h1 className="font-display text-4xl font-bold text-foreground tracking-tight mb-4">Category Not Found</h1>
             <Button variant="outline" asChild>
               <Link to="/">Go Back Home</Link>
             </Button>
@@ -701,9 +706,9 @@ const PackagesPage = () => {
               alt={categoryData.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/10" />
             <div className="absolute bottom-0 left-0 right-0 p-8 text-center">
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
                 {categoryData.title}
               </h1>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{categoryData.description}</p>
@@ -717,7 +722,7 @@ const PackagesPage = () => {
           [realPhotoStrips[category], ...(category === "weddings" ? [realPhotoStrips.weddingsVibes] : [])].map(
             (strip, si) => (
               <div key={si} className="container mx-auto px-4 mb-16">
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight mb-2 text-center">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-2 text-center">
                   {strip.titleA}{strip.titleB}
                 </h2>
                 <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">{strip.blurb}</p>
@@ -726,7 +731,7 @@ const PackagesPage = () => {
                     <div key={i} className="relative rounded-xl overflow-hidden aspect-[4/3]">
                       <img src={photo.src} alt={strip.alt} className="w-full h-full object-cover image-zoom" />
                       {photo.credit && (
-                        <span className="absolute bottom-2 right-2 text-[10px] text-white/80 bg-black/60 px-2 py-1 rounded backdrop-blur-sm">
+                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded backdrop-blur-sm">
                           {photo.credit}
                         </span>
                       )}
@@ -774,7 +779,7 @@ const PackagesPage = () => {
                     <CardTitle className="text-xl">{pkg.name}</CardTitle>
                     <CardDescription>{pkg.description}</CardDescription>
                     <div className="mt-4">
-                      <span className="font-display text-4xl font-bold text-white">{pkg.price}</span>
+                      <span className="font-display text-4xl font-bold text-foreground">{pkg.price}</span>
                       <span className="ml-2 text-xs text-muted-foreground align-middle">+ 13% HST</span>
                     </div>
                   </CardHeader>
@@ -815,9 +820,9 @@ const PackagesPage = () => {
 
         {/* CTA Section */}
         <div className="container mx-auto px-4 mt-16">
-          <Card className="max-w-2xl mx-auto bg-card border-white/10">
+          <Card className="max-w-2xl mx-auto bg-card border-border">
             <CardContent className="p-8 text-center">
-              <h2 className="font-display text-2xl font-bold text-white tracking-tight mb-2">Need a Custom Package?</h2>
+              <h2 className="font-display text-2xl font-bold text-foreground tracking-tight mb-2">Need a Custom Package?</h2>
               <p className="text-muted-foreground mb-6">
                 Contact us to create a tailored package for your specific needs
               </p>

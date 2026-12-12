@@ -1,12 +1,9 @@
-import { Star, Quote } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
 
 // Real reviews from the HERSKY - DJ & AV Google Business Profile.
-// 5.0 average, 17 reviews, every single one 5 stars. Wording is verbatim.
-import sydneyFeatureImg from "@/assets/real/weddings/sydney-blake-dance-floor.jpg";
+// 5.0 average, 18 reviews, every single one 5 stars. Wording is verbatim.
 
 const GoogleG = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-label="Google">
@@ -17,16 +14,9 @@ const GoogleG = () => (
   </svg>
 );
 
-const Stars = () => (
-  <div className="flex gap-1 mb-4">
-    {Array.from({ length: 5 }).map((_, i) => (
-      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-    ))}
-  </div>
-);
 
-const sydneyReview = {
-  name: "Sydney Senechal",
+export const sydneyReview = {
+  name: "Sydney Innis",
   event: "Wedding",
   avatar: "SS",
   quote:
@@ -123,112 +113,107 @@ const testimonials = [
   },
 ];
 
-const TestimonialsSection = () => {
-  const ref = useRevealOnScroll<HTMLElement>();
+// Newest review (Nov 1, 2026), transcribed word-for-word from Google.
+const sergiuReview = {
+  name: "Sergiu Darida",
+  event: "Wedding",
+  paragraphs: [
+    "ABSOLUTELY UNBELIEVABLE!!! We honestly couldn't have asked for a better DJ! From start to finish, he was absolutely amazing and kept the energy going all night long. He knew exactly how to read the room, maintained the perfect volume throughout the evening, and was always on top of song requests and having the next songs queued up seamlessly. His energy, professionalism, and genuine personality made such a difference to our night.",
+    "And just when we thought he couldn't impress us anymore, he pulls out a MINI DRONE and captured some incredible overhead footage of our big group photo and all my groomsmen getting our pictures taken! It was such a cool, unexpected touch and just another example of how much effort he puts into making sure everyone has an unforgettable experience.",
+    "He even joined us for our last dance, which made the evening that much more special! He impressed not only us and our guests but even the venue owner and employees who were so impressed that they already want him back ASAP!",
+    "An all-around incredible guy, amazing DJ, and someone who truly goes above and beyond to make your night unforgettable. We wouldn't have picked anybody else and would recommend him a million times over. If you're looking for a DJ, look no further! You will not be disappointed! ⭐⭐⭐⭐⭐",
+  ],
+};
+
+export const GOOGLE_REVIEWS_URL = "https://share.google/6XYmNKt9sWG9diOwt";
+
+type Review = { name: string; event: string; paragraphs: string[] };
+
+const allReviews: Review[] = [
+  sergiuReview,
+  { name: sydneyReview.name, event: sydneyReview.event, paragraphs: [sydneyReview.quote] },
+  ...testimonials.map((t) => ({ name: t.name, event: t.event, paragraphs: [t.quote] })),
+];
+
+const ReviewCard = ({ review, featured }: { review: Review; featured?: boolean }) => {
+  const long = review.paragraphs.join(" ").length > 420;
+  const body = (
+    <div className="space-y-3">
+      {review.paragraphs.map((p, i) => (
+        <p key={i} className="text-foreground leading-relaxed">{p}</p>
+      ))}
+    </div>
+  );
   return (
-    <section ref={ref} className="py-20 md:py-28 relative overflow-hidden bass-drop">
-      <div className="container mx-auto px-4 relative z-10">
+    <figure className={`rounded-2xl border bg-card p-6 md:p-7 ${featured ? "border-gold" : "border-border"}`}>
+      <div className="flex gap-1 mb-3" aria-label="5 out of 5 stars">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} className="w-4 h-4 fill-gold text-gold" aria-hidden="true" />
+        ))}
+      </div>
+      <blockquote>
+        {long ? (
+          // Expand in place — full verbatim text, never truncated in meaning.
+          <details className="group">
+            <summary className="list-none cursor-pointer">
+              <p className="text-foreground leading-relaxed group-open:hidden">
+                {review.paragraphs[0]}
+              </p>
+              <span className="mt-3 inline-flex min-h-12 items-center font-semibold text-primary underline underline-offset-4 group-open:hidden">
+                Read the full review
+              </span>
+            </summary>
+            {body}
+          </details>
+        ) : (
+          body
+        )}
+      </blockquote>
+      <figcaption className="mt-5 flex items-center gap-2 text-sm">
+        <GoogleG />
+        <span className="font-semibold text-foreground">{review.name}</span>
+        <span className="text-muted-foreground">· {review.event} · Google review</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+const TestimonialsSection = () => {
+  const [first, second, third, ...rest] = allReviews;
+  return (
+    <section id="reviews" className="py-16 md:py-24 bg-secondary/50">
+      <div className="container mx-auto px-5 max-w-5xl">
         <SectionHeader
-          index="07"
-          eyebrow="Google Reviews"
-          title="What our clients say"
-          sub="5.0 average from 17 verified Google reviews — every single one 5 stars."
+          eyebrow="Google reviews"
+          title="18 five-star reviews. Every single one."
+          sub="5.0 on Google from 18 reviews — newest first. Word for word, nothing trimmed."
         />
-
-        {/* Featured review — Sydney Senechal */}
-        <Card variant="featured" className="mb-6 overflow-hidden">
-          <CardContent className="p-0">
-            <div className="grid md:grid-cols-2">
-              <div className="relative min-h-[280px] md:min-h-[360px]">
-                <img
-                  src={sydneyFeatureImg}
-                  alt="Packed dance floor at Sydney and Blake's tented wedding"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/20" />
-                <span className="absolute bottom-3 left-3 text-[10px] text-white/80 bg-black/50 px-2 py-1 rounded backdrop-blur-sm">
-                  Yash Patel Photography
-                </span>
-              </div>
-              <div className="p-8 md:p-10 flex flex-col justify-center">
-                <Quote className="w-8 h-8 text-primary/40 mb-4" />
-                <Stars />
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  &ldquo;{sydneyReview.quote}&rdquo;
-                </p>
-                <div className="flex items-center gap-3">
-                  <Avatar className="w-12 h-12 border-2 border-primary/30">
-                    <AvatarFallback className="bg-primary/20 text-primary font-display font-bold">
-                      {sydneyReview.avatar}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="font-display font-semibold text-white">
-                      {sydneyReview.name}
-                    </p>
-                    <p className="text-sm text-primary">{sydneyReview.event}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground border border-white/10 rounded-full px-3 py-1.5">
-                    <GoogleG /> Google review
-                  </span>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <Card
-              key={index}
-              variant="glass"
-              className="lift-hover hover:border-primary/40"
-            >
-              <CardContent className="p-6 flex flex-col h-full">
-                {/* Quote Icon */}
-                <Quote className="w-8 h-8 text-primary/40 mb-4" />
-
-                {/* Rating */}
-                <Stars />
-
-                {/* Quote */}
-                <p className="text-muted-foreground mb-6 leading-relaxed flex-1">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
-
-                {/* Author */}
-                <div className="flex items-center gap-3">
-                  <Avatar className="w-12 h-12 border-2 border-primary/30">
-                    <AvatarFallback className="bg-primary/20 text-primary font-display font-bold">
-                      {testimonial.avatar}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="font-display font-semibold text-white">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-sm text-primary">{testimonial.event}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <GoogleG />
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <ReviewCard review={first} featured />
+          </div>
+          <ReviewCard review={second} />
+          <ReviewCard review={third} />
         </div>
-
-        {/* Link to Google profile */}
-        <div className="text-center mt-12">
-          <a
-            href="https://share.google/6XYmNKt9sWG9diOwt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-display uppercase tracking-wider text-sm"
-          >
-            <GoogleG /> See all 17 reviews on Google
-          </a>
+        <details className="mt-6 rounded-2xl border border-border bg-card">
+          <summary className="cursor-pointer min-h-[52px] flex items-center px-6 font-semibold text-foreground">
+            Show {rest.length} more reviews
+          </summary>
+          <div className="grid gap-4 md:grid-cols-2 p-4 md:p-6 pt-0">
+            {rest.map((r) => (
+              <ReviewCard key={r.name} review={r} />
+            ))}
+          </div>
+        </details>
+        <p className="mt-6 text-center">
+          Plus 3 more 5-star ratings on Google (Roxanne Chatelain, Matfroninja, TJ Taggart).
+        </p>
+        <div className="mt-6 text-center">
+          <Button variant="outline" size="lg" asChild>
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
+              See all 18 reviews on Google
+            </a>
+          </Button>
         </div>
       </div>
     </section>

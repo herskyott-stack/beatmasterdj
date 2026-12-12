@@ -208,11 +208,11 @@ const LeadsEmailPipeline = () => {
                     className={`w-full text-left p-3 rounded-lg border transition-colors ${
                       selectedId === lead.id
                         ? "border-primary/60 bg-primary/10"
-                        : "border-white/10 bg-card/50 hover:border-white/25"
+                        : "border-border bg-card/50 hover:border-border"
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2 justify-between">
-                      <span className="font-medium text-white">{lead.name}</span>
+                      <span className="font-medium text-foreground">{lead.name}</span>
                       <span className="text-xs text-muted-foreground">
                         {new Date(lead.created_at).toLocaleString("en-CA")}
                       </span>
@@ -244,7 +244,7 @@ const LeadsEmailPipeline = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div>
                   <p className="text-muted-foreground">Contact</p>
-                  <p className="text-white">{selected.email}{selected.phone ? ` · ${selected.phone}` : ""}</p>
+                  <p className="text-foreground">{selected.email}{selected.phone ? ` · ${selected.phone}` : ""}</p>
                   {selected.message && <p className="text-muted-foreground mt-2 whitespace-pre-wrap">“{selected.message}”</p>}
                 </div>
                 <div>
@@ -310,9 +310,9 @@ const LeadsEmailPipeline = () => {
                   [`Deposit due ${pricing.depositPct}%`, money(totals.depositDue)],
                   ["Balance", money(totals.balance)],
                 ].map(([label, value]) => (
-                  <div key={label} className="rounded-lg border border-white/10 bg-card/50 p-3">
+                  <div key={label} className="rounded-lg border border-border bg-card/50 p-3">
                     <p className="text-xs text-muted-foreground">{label}</p>
-                    <p className="font-display font-bold text-white">{value}</p>
+                    <p className="font-display font-bold text-foreground">{value}</p>
                   </div>
                 ))}
               </div>
@@ -348,7 +348,7 @@ const LeadsEmailPipeline = () => {
               </div>
               {draft && (
                 <>
-                  <p className="text-sm"><span className="text-muted-foreground">Subject:</span> <span className="text-white font-medium">{draft.subject}</span></p>
+                  <p className="text-sm"><span className="text-muted-foreground">Subject:</span> <span className="text-foreground font-medium">{draft.subject}</span></p>
                   <Textarea value={draft.body} readOnly rows={16} className="font-mono text-xs leading-relaxed" />
                   <div className="flex flex-wrap gap-2">
                     <Button variant="hero" onClick={copyDraft}>

@@ -442,14 +442,14 @@ const ClientPortal = () => {
                       <TabsTrigger value="priority" className="text-xs sm:text-sm px-1 sm:px-3">
                         <Star className="w-4 h-4 mr-1 hidden sm:inline" />
                         Priority
-                        <span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] leading-none">
+                        <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[10px] leading-none">
                           {getSongsByType("priority").length}
                         </span>
                       </TabsTrigger>
                       <TabsTrigger value="additional" className="text-xs sm:text-sm px-1 sm:px-3">
                         <Plus className="w-4 h-4 mr-1 hidden sm:inline" />
                         Additional
-                        <span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] leading-none">
+                        <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[10px] leading-none">
                           {getSongsByType("additional").length}
                         </span>
                       </TabsTrigger>
@@ -457,7 +457,7 @@ const ClientPortal = () => {
                         <X className="w-4 h-4 mr-1 hidden sm:inline" />
                         <span className="sm:hidden">Skip</span>
                         <span className="hidden sm:inline">Do Not Play</span>
-                        <span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] leading-none">
+                        <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[10px] leading-none">
                           {getSongsByType("do_not_play").length}
                         </span>
                       </TabsTrigger>
@@ -480,7 +480,7 @@ const ClientPortal = () => {
                             onKeyDown={(e) => {
                               if (e.key === "Enter") handleAddSong();
                             }}
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                           <Input
                             placeholder="Artist (optional)"
@@ -489,7 +489,7 @@ const ClientPortal = () => {
                             onKeyDown={(e) => {
                               if (e.key === "Enter") handleAddSong();
                             }}
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         </div>
                         {activeTab === "priority" && (
@@ -497,7 +497,7 @@ const ClientPortal = () => {
                             placeholder="Notes - e.g., 'First dance' or 'Grand entrance'"
                             value={newNotes}
                             onChange={(e) => setNewNotes(e.target.value)}
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                           />
                         )}
                         <Button onClick={handleAddSong} className="w-full sm:w-auto">
@@ -506,7 +506,7 @@ const ClientPortal = () => {
                         </Button>
                       </div>
 
-                      <Separator className="bg-white/10" />
+                      <Separator className="bg-muted" />
 
                       {/* Bulk Paste */}
                       <div className="space-y-3">
@@ -522,7 +522,7 @@ const ClientPortal = () => {
                           value={bulkPaste}
                           onChange={(e) => setBulkPaste(e.target.value)}
                           rows={5}
-                          className="bg-card/50 border-white/10"
+                          className="bg-card/50 border-border"
                         />
                         <Button onClick={handleBulkPaste} variant="outline" className="w-full sm:w-auto">
                           <Clipboard className="w-4 h-4 mr-2" />
@@ -530,7 +530,7 @@ const ClientPortal = () => {
                         </Button>
                       </div>
 
-                      <Separator className="bg-white/10" />
+                      <Separator className="bg-muted" />
 
                       {/* Song List */}
                       <div className="space-y-3">
@@ -555,7 +555,7 @@ const ClientPortal = () => {
                             {getSongsByType(activeTab).map((song) => (
                               <div
                                 key={song.id}
-                                className="flex items-center justify-between gap-2 p-3 bg-card/30 rounded-lg border border-white/5"
+                                className="flex items-center justify-between gap-2 p-3 bg-card/30 rounded-lg border border-border"
                               >
                                 <div className="min-w-0 flex-1">
                                   <p className="font-medium truncate">{song.song_title}</p>
@@ -606,7 +606,7 @@ const ClientPortal = () => {
                       <span className="text-muted-foreground">Do Not Play</span>
                       <span className="font-medium">{getSongsByType("do_not_play").length}</span>
                     </div>
-                    <Separator className="bg-white/10" />
+                    <Separator className="bg-muted" />
                     <div className="flex justify-between">
                       <span className="font-medium">Total Songs</span>
                       <span className="font-display font-bold text-primary">

@@ -49,15 +49,14 @@ const handleInquirySubmit = async (event: FormEvent<HTMLFormElement>) => {
 };
 
 const inputClasses =
-  "w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all";
+  "w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all";
 
 const ContactSection = () => {
   const ref = useRevealOnScroll<HTMLElement>();
   return (
-    <section ref={ref} id="contact" className="py-20 md:py-28 relative overflow-hidden bg-card/40 border-y border-white/5 bass-drop">
+    <section ref={ref} id="contact" className="py-20 md:py-28 relative overflow-hidden bg-card/40 border-y border-border bass-drop">
       <div className="container mx-auto px-4 relative z-10">
         <SectionHeader
-          index="09"
           eyebrow="Get in touch"
           title="Lock in your date"
           sub="Tell us about your event and get a personalized quote within 24 hours. Dates book fast — especially wedding season."
@@ -67,7 +66,7 @@ const ContactSection = () => {
           {/* Contact Form */}
           <Card className="p-2">
             <CardContent className="p-6 md:p-8">
-              <h3 className="font-display text-2xl font-bold text-white mb-6">Send a Message</h3>
+              <h3 className="font-display text-2xl font-bold text-foreground mb-6">Send a Message</h3>
               <form action="https://formsubmit.co/hersky.ott@gmail.com" method="POST" className="space-y-6" onSubmit={handleInquirySubmit}>
                 <input type="hidden" name="_subject" value="New DJ Booking Inquiry!" />
                 <input type="hidden" name="_captcha" value="false" />
@@ -213,7 +212,7 @@ const ContactSection = () => {
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h3 className="font-display text-2xl font-bold text-white mb-6">Contact Information</h3>
+              <h3 className="font-display text-2xl font-bold text-foreground mb-6">Contact Information</h3>
               <div className="space-y-4">
                 {[
                   { icon: Phone, label: "Phone", value: "(613) 837-4488", href: "tel:+16138374488" },
@@ -223,14 +222,14 @@ const ContactSection = () => {
                   <a
                     key={item.label}
                     href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-card border border-white/10 hover:border-primary/50 transition-colors duration-300 group lift-hover"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors duration-300 group lift-hover"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-muted border border-border flex items-center justify-center shrink-0">
                       <item.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <div className="text-sm text-muted-foreground">{item.label}</div>
-                      <div className="font-medium text-white">{item.value}</div>
+                      <div className="font-medium text-foreground">{item.value}</div>
                     </div>
                   </a>
                 ))}
@@ -239,7 +238,7 @@ const ContactSection = () => {
 
             {/* Social Links */}
             <div>
-              <h3 className="font-display text-xl font-bold text-white mb-4">Follow Us</h3>
+              <h3 className="font-display text-xl font-bold text-foreground mb-4">Follow Us</h3>
               <div className="flex gap-4">
                 {[
                   { icon: Instagram, href: "https://instagram.com/hersky.ott", label: "Instagram" },
@@ -247,7 +246,7 @@ const ContactSection = () => {
                   <a
                     key={social.label}
                     href={social.href}
-                    className="w-12 h-12 rounded-full bg-card border border-white/10 flex items-center justify-center hover:border-primary/50 transition-colors duration-300 group"
+                    className="w-12 h-12 rounded-full bg-card border border-border flex items-center justify-center hover:border-primary/50 transition-colors duration-300 group"
                     aria-label={social.label}
                   >
                     <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -259,7 +258,7 @@ const ContactSection = () => {
             {/* Quick Stats */}
             <Card className="p-6 border-primary/30">
               <div className="text-center">
-                <h4 className="font-display text-lg font-bold text-white mb-2">Quick Response Guarantee</h4>
+                <h4 className="font-display text-lg font-bold text-foreground mb-2">Quick Response Guarantee</h4>
                 <p className="text-muted-foreground text-sm">
                   We respond to all inquiries within 24 hours. Book your consultation today!
                 </p>

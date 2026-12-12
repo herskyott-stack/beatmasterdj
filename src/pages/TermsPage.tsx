@@ -11,9 +11,9 @@ const TermsPage = () => {
         <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Terms of Service</h1>
         <p className="text-muted-foreground mb-8">Last updated: September 2026</p>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-zinc-300">
+        <div className="prose prose-invert max-w-none space-y-6 text-foreground">
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">The basics</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">The basics</h2>
             <p>
               By using beatmasterdj.ca you agree to these terms. Beatmaster DJ
               provides DJ, MC, lighting, and AV services for events in the Ottawa area
@@ -22,7 +22,7 @@ const TermsPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Bookings &amp; deposits</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Bookings &amp; deposits</h2>
             <p>
               Your date is reserved once a signed agreement and the required deposit
               are received. A non-refundable deposit of 50% of the booking total is
@@ -32,7 +32,7 @@ const TermsPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Cancellations</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Cancellations</h2>
             <p>
               If you need to cancel, please let us know as early as possible. The
               balance of your booking fee is due on or before the event date unless
@@ -41,7 +41,7 @@ const TermsPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Your event</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Your event</h2>
             <p>
               You agree to provide safe working conditions, adequate power, and
               venue access as discussed during planning. We'll handle the music —
@@ -51,7 +51,7 @@ const TermsPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Liability</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Liability</h2>
             <p>
               Our liability is limited to the fees paid for your booking. We're not
               liable for venue issues, weather, or other circumstances beyond our
@@ -60,9 +60,9 @@ const TermsPage = () => {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white mb-2">Contact</h2>
+            <h2 className="font-display text-xl font-bold text-foreground mb-2">Contact</h2>
             <p>
-              Questions? Email <span className="text-white">hersky.ott@gmail.com</span>.
+              Questions? Email <span className="text-foreground">hersky.ott@gmail.com</span>.
             </p>
           </section>
         </div>

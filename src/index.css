@@ -1,70 +1,76 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
-   Beatmaster DJ — Professional design system
-   Dark, editorial, photography-first. One accent (cyan),
-   used sparingly. No neon gimmicks.
+   Beatmaster DJ — bright wedding design system (Dec 12, 2026)
+   Ivory #FFFBF6 · warm charcoal #2E241B · blush #EAD9C8 bands ·
+   decorative gold #B9975B (hairlines/large only, 2.67:1 — never
+   body text, prices or buttons) · action bronze #7A5C2E (~6:1).
+   Fraunces for h1/h2, Inter for everything else (index.html).
    ============================================================ */
 
 @layer base {
   :root {
-    --background: 240 6% 5%;
-    --foreground: 0 0% 98%;
+    --background: 33 100% 98%;        /* ivory #FFFBF6 */
+    --foreground: 28 26% 14%;         /* warm charcoal #2E241B */
 
-    --card: 240 5% 8%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 28 26% 14%;
 
-    --popover: 240 5% 9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 28 26% 14%;
 
-    --primary: 187 90% 55%;
-    --primary-foreground: 240 6% 6%;
+    --primary: 36 45% 33%;            /* action bronze #7A5C2E */
+    --primary-foreground: 33 100% 98%;
 
-    --secondary: 292 80% 62%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 30 47% 85%;          /* blush #EAD9C8 */
+    --secondary-foreground: 28 26% 14%;
 
-    --muted: 240 5% 12%;
-    --muted-foreground: 240 5% 64%;
+    --muted: 33 50% 94%;
+    --muted-foreground: 28 15% 32%;   /* ~8:1 on ivory */
 
-    --accent: 187 90% 55%;
-    --accent-foreground: 240 6% 6%;
+    --accent: 30 47% 90%;
+    --accent-foreground: 28 26% 14%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 4 76% 40%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 5% 13%;
-    --input: 240 5% 14%;
-    --ring: 187 90% 55%;
+    --border: 32 32% 84%;
+    --input: 32 25% 72%;
+    --ring: 36 45% 33%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    --gold: 38 39% 54%;               /* decorative only */
+    --blush: 30 47% 85%;
+    --sage: 96 11% 49%;               /* decorative only */
 
     /* Kept for legacy surfaces (admin etc.) that reference them */
-    --gradient-primary: linear-gradient(135deg, hsl(187, 90%, 55%) 0%, hsl(187, 90%, 45%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(292, 80%, 62%) 0%, hsl(187, 90%, 55%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(240, 6%, 5%) 0%, hsl(240, 5%, 8%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(36 45% 33%) 0%, hsl(36 45% 26%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(36 45% 33%) 0%, hsl(28 26% 14%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(33 100% 98%) 0%, hsl(33 50% 94%) 100%);
 
-    --shadow-card: 0 12px 40px -16px hsl(0 0% 0% / 0.6);
-    --shadow-lift: 0 20px 60px -20px hsl(0 0% 0% / 0.7);
-
-    /* Glass V22 · Depth C tokens (dark adaptation — GLASS-V22-SPEC §7):
-       the shared recipe (blur 14px saturate 1.4, 1px light border, 24px
-       radius, soft shadow, -5px hover lift) rendered for a dark,
-       photography-first site. Cyan stays the one accent; the emerald
-       anchor appears only as a deep tint inside .glass-v22-hero. */
-    --glass-v22-surface: linear-gradient(160deg, hsl(0 0% 100% / 0.09), hsl(0 0% 100% / 0.04)), hsl(var(--card) / 0.55);
-    --glass-v22-border: hsl(0 0% 100% / 0.14);
-    --glass-v22-hero-bg: linear-gradient(160deg, rgba(12, 59, 46, 0.72), rgba(7, 17, 13, 0.86));
-    --glass-v22-radius: 24px;
-    --glass-v22-shadow: 0 8px 32px hsl(0 0% 0% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.08);
+    --shadow-card: 0 10px 30px -18px hsl(28 26% 14% / 0.35);
+    --shadow-lift: 0 16px 40px -20px hsl(28 26% 14% / 0.4);
   }
 
-  .dark {
-    --background: 240 6% 5%;
-    --foreground: 0 0% 98%;
+  /* The one dark warm-charcoal band (final CTA + footer). Re-points the
+     tokens so token-based text stays readable inside it. */
+  .band-dark {
+    --background: 28 26% 14%;
+    --foreground: 33 100% 98%;
+    --card: 28 22% 19%;
+    --card-foreground: 33 100% 98%;
+    --muted: 28 20% 22%;
+    --muted-foreground: 33 30% 84%;
+    --border: 28 15% 32%;
+    --input: 28 15% 45%;
+    --primary: 33 100% 98%;
+    --primary-foreground: 28 26% 14%;
+    --ring: 38 39% 54%;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }
 
@@ -83,272 +89,130 @@
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.35);
-    color: #fff;
+    background: hsl(var(--secondary));
+    color: hsl(28 26% 14%);
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, sans-serif;
-    font-feature-settings: "cv11", "ss01";
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.55;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    @apply text-white font-bold tracking-tight;
+  h1, h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+  }
+
+  h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    color: hsl(var(--foreground));
   }
 
   p {
-    @apply text-zinc-400;
+    color: hsl(var(--muted-foreground));
+  }
+
+  input, textarea, select {
+    font-size: max(16px, 1em);
   }
 
   section {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
-  /* Legacy gradient text — kept for admin/legacy surfaces only.
-     Public pages use clean white type with accent eyebrows. */
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+    @apply text-primary;
   }
 
   .gradient-text-secondary {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-secondary);
+    @apply text-primary;
   }
 
-  /* Refined card surface */
   .glass-card {
-    @apply bg-card border border-white/[0.08] rounded-xl;
+    @apply bg-card border border-border rounded-xl;
     box-shadow: var(--shadow-card);
   }
 
-  /* Glass V22 · Depth C — frosted glass surfaces (dark adaptation).
-     Text on .glass-v22 sits over the site's dark sections / card scrims;
-     text on .glass-v22-hero sits over a deep emerald-dark glass whose
-     opacity is set for WCAG contrast over photography (spec §6). */
+  /* Former dark frosted-glass surfaces, now plain light cards. */
   .glass-v22 {
-    background: var(--glass-v22-surface);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    border: 1px solid var(--glass-v22-border);
-    border-radius: var(--glass-v22-radius);
-    box-shadow: var(--glass-v22-shadow);
+    @apply bg-card border border-border;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
   }
 
   .glass-v22-hero {
-    background: var(--glass-v22-hero-bg);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    border: 1px solid hsl(0 0% 100% / 0.16);
-    border-radius: var(--glass-v22-radius);
-    box-shadow: 0 8px 32px hsl(0 0% 0% / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.1);
+    @apply bg-card border border-border;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
   }
 
-  /* No-blur fallback: never leave text on a transparent box (spec §3). */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-v22 {
-      background: hsl(var(--card));
-    }
-    .glass-v22-hero {
-      background: #0a1a14;
-    }
-  }
-
-  /* V22 hover lift for interactive glass cards (spec §3/§4.7). */
   .glass-v22-lift {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: box-shadow 0.2s ease;
   }
   .glass-v22-lift:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 40px hsl(0 0% 0% / 0.55), inset 0 1px 0 hsl(0 0% 100% / 0.08);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .glass-v22-lift {
-      transition: none;
-    }
-    .glass-v22-lift:hover {
-      transform: none;
-    }
+    box-shadow: var(--shadow-lift);
   }
 
-  /* Professional eyebrow label */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.3em] text-primary;
+    @apply text-sm font-semibold uppercase tracking-[0.14em] text-primary;
   }
 
-  /* Hairline divider used between sections */
+  /* Decorative gold hairline */
   .hairline {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    height: 1px;
+    width: 100%;
+    background: hsl(var(--gold) / 0.6);
+  }
+
+  /* Comfortable reading width for body copy */
+  .measure {
+    max-width: 65ch;
   }
 }
 
 @layer utilities {
-  .animate-pulse-slow {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  @keyframes slide-up {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.6s ease-out forwards;
-  }
-
-  /* Subtle image zoom on hover */
-  .image-zoom {
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .image-zoom:hover {
-    transform: scale(1.05);
-  }
-
-  /* Staggered fade in for lists */
-  .stagger-fade-in > * {
-    opacity: 0;
-    animation: fade-in 0.5s ease-out forwards;
-  }
-
-  .stagger-fade-in > *:nth-child(1) { animation-delay: 0.08s; }
-  .stagger-fade-in > *:nth-child(2) { animation-delay: 0.16s; }
-  .stagger-fade-in > *:nth-child(3) { animation-delay: 0.24s; }
-  .stagger-fade-in > *:nth-child(4) { animation-delay: 0.32s; }
-  .stagger-fade-in > *:nth-child(5) { animation-delay: 0.4s; }
-  .stagger-fade-in > *:nth-child(6) { animation-delay: 0.48s; }
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Section reveal on scroll (paired with useRevealOnScroll) */
+  /* Section reveal on scroll (paired with useRevealOnScroll): once,
+     short, small translate; off for reduced motion. */
   .bass-drop {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   }
   .bass-drop-active {
     opacity: 1;
-    transform: translateY(0);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bass-drop {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
+    transform: none;
   }
 
-  /* Cinematic slow zoom for hero photography */
-  @keyframes ken-burns-kf {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
-  }
-  .ken-burns {
-    animation: ken-burns-kf 24s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ken-burns {
-      animation: none;
-    }
+  .stagger-fade-in > * {
+    animation: fade-in 0.25s ease-out both;
   }
 
- @keyframes marquee-scroll-kf {    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  .marquee-track {
-    display: inline-flex;
-    animation: marquee-scroll-kf 40s linear infinite;
-    will-change: transform;
-  }
-  .marquee-track > span {
-    padding-right: 2rem;
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: none; }
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: hsl(var(--background));
-  }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted));
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--muted-foreground) / 0.5);
+  .animate-slide-up {
+    animation: fade-in 0.3s ease-out both;
   }
 
-  /* ---- Premium remake: micro-interactions ---- */
-
-  /* Shine sweep for primary CTAs (applied to the `hero` button variant) */
-  .btn-shine {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .btn-shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(105deg, transparent 40%, hsl(0 0% 100% / 0.28) 50%, transparent 60%);
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-    pointer-events: none;
-  }
-  .btn-shine:hover::after {
-    transform: translateX(120%);
-  }
-
-  /* Hero scroll cue */
-  @keyframes scroll-cue-kf {
-    0% { transform: scaleY(0); transform-origin: top; }
-    45% { transform: scaleY(1); transform-origin: top; }
-    55% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-  }
-  .scroll-cue-line {
-    animation: scroll-cue-kf 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-cue-line { animation: none; }
-  }
-
-  /* Full-screen mobile menu entrance */
-  @keyframes menu-link-in {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   .menu-link-in {
-    opacity: 0;
-    animation: menu-link-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .menu-link-in { opacity: 1; animation: none; }
+    animation: fade-in 0.2s ease-out both;
   }
 
-  /* Soft top-edge glow for featured pricing cards */
   .featured-edge {
     position: relative;
   }
@@ -358,18 +222,36 @@
     top: 0;
     left: 12%;
     right: 12%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.9), transparent);
+    height: 2px;
+    background: hsl(var(--gold));
   }
 
-  /* Refined card hover lift (GPU-only) */
   .lift-hover {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    will-change: transform;
+    transition: box-shadow 0.2s ease;
   }
   .lift-hover:hover {
-    transform: translateY(-4px);
     box-shadow: var(--shadow-lift);
+  }
+
+  .image-zoom {
+    transition: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bass-drop {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .stagger-fade-in > *,
+    .animate-slide-up,
+    .menu-link-in {
+      animation: none;
+    }
   }
 }
 

@@ -30,7 +30,7 @@ const SectionHeader = ({
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16",
+        "mb-10 md:mb-14",
         centered ? "text-center" : "text-left",
         className
       )}
@@ -43,10 +43,10 @@ const SectionHeader = ({
       >
         {index && (
           <>
-            <span className="text-white/25 font-display">{index}</span>
+            <span className="text-foreground/60">{index}</span>
             <span
               aria-hidden="true"
-              className="inline-block h-px w-8 bg-primary/60"
+              className="inline-block h-px w-8 bg-gold"
             />
           </>
         )}
@@ -54,11 +54,11 @@ const SectionHeader = ({
         {index && centered && (
           <span
             aria-hidden="true"
-            className="inline-block h-px w-8 bg-primary/60"
+            className="inline-block h-px w-8 bg-gold"
           />
         )}
       </p>
-      <Tag className="text-4xl md:text-5xl font-bold text-white tracking-tight text-balance">
+      <Tag className="text-[2rem] leading-tight md:text-5xl font-semibold text-foreground text-balance">
         {title}
       </Tag>
       {sub && (

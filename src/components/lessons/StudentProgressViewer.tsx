@@ -125,7 +125,7 @@ const StudentProgressViewer = () => {
                 {progress.map((p) => {
                   const l = lessons[p.lesson_id];
                   return (
-                    <div key={p.id} className="flex items-center justify-between p-2 border border-white/10 rounded-md">
+                    <div key={p.id} className="flex items-center justify-between p-2 border border-border rounded-md">
                       <div>
                         <p className="text-sm font-medium">{l?.title || "Lesson"}</p>
                         {p.student_notes && (
@@ -155,7 +155,7 @@ const StudentProgressViewer = () => {
                   const correctAns = Object.values(answers).find((x: any) => x.question_id === a.question_id && x.is_correct);
                   const theirAns = a.selected_answer_id ? answers[a.selected_answer_id] : null;
                   return (
-                    <div key={a.id} className="p-3 border border-white/10 rounded-md bg-background/40">
+                    <div key={a.id} className="p-3 border border-border rounded-md bg-background/40">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-medium">{q?.question_text || "Question"}</p>
                         {a.is_correct ? <Check className="w-4 h-4 text-primary shrink-0" /> : <X className="w-4 h-4 text-destructive shrink-0" />}

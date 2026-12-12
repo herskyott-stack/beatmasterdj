@@ -151,7 +151,7 @@ const HomeMediaManager = () => {
           {items.map((it, idx) => (
             <Card key={it.id} variant="glass">
               <CardContent className="pt-4 space-y-3">
-                <div className="aspect-video w-full overflow-hidden rounded-md bg-black/40 border border-white/10">
+                <div className="aspect-video w-full overflow-hidden rounded-md bg-black/40 border border-border">
                   {it.type === "image" ? (
                     <img src={publicUrl(it.file_path)} alt={it.title || ""} className="w-full h-full object-cover" />
                   ) : (

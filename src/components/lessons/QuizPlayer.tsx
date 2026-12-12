@@ -187,7 +187,7 @@ const QuizPlayer = ({
                         className={`flex items-center gap-2 p-2 rounded-md border ${
                           showCorrect ? "border-primary/60 bg-primary/10" :
                           showWrong ? "border-destructive/50 bg-destructive/10" :
-                          "border-white/10"
+                          "border-border"
                         }`}
                       >
                         <RadioGroupItem value={a.id} id={a.id} />

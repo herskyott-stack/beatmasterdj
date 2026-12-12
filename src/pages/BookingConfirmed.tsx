@@ -121,7 +121,7 @@ const BookingConfirmed = () => {
             {/* Success Icon */}
             <div className="mb-8">
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-r from-primary to-accent">
-                <CheckCircle className="w-12 h-12 text-white" />
+                <CheckCircle className="w-12 h-12 text-foreground" />
               </div>
             </div>
 

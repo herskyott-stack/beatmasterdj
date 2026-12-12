@@ -45,9 +45,10 @@ export const packageData: Record<string, Package[]> = {
       name: "Essential",
       price: "$1,800",
       priceNum: 1800,
-      description: "Perfect for intimate receptions",
+      description: "Reception only — no ceremony coverage",
       features: [
-        "4 hours of DJ service",
+        "4 hours of DJ service (reception only — no ceremony)",
+        "Live mixing — never a playlist",
         "Professional sound system",
         "Wireless microphone",
         "Basic lighting package",
@@ -59,16 +60,17 @@ export const packageData: Record<string, Package[]> = {
       name: "Classic",
       price: "$2,500",
       priceNum: 2500,
-      description: "Our most popular wedding package",
+      description: "The complete wedding — ceremony to last dance",
       features: [
         "6 hours of DJ service",
+        "Ceremony music + reception",
+        "Live mixing — never a playlist",
         "Premium sound system",
         "2 wireless microphones",
         "Enhanced lighting package",
         "Music consultation",
         "MC services",
         "Custom playlist creation",
-        "Ceremony music",
       ],
       featured: true,
     },
@@ -76,37 +78,40 @@ export const packageData: Record<string, Package[]> = {
       name: "Premium",
       price: "$3,500",
       priceNum: 3500,
-      description: "Elevated entertainment experience",
+      description: "Ceremony, cocktail hour and reception, with visuals",
       features: [
         "8 hours of DJ service",
+        "Ceremony & cocktail hour + reception",
+        "Live mixing — never a playlist",
         "Premium sound system",
         "3 wireless microphones",
         "Professional lighting rig",
+        "Logo Pulse VJ visuals included — projector/screen arranged by Jake, your names and visuals on screen, controlled live by the DJ",
         "Unlimited consultations",
         "MC services",
         "Custom playlist creation",
-        "Ceremony & cocktail hour",
-        "Backup equipment",
+        "Backup equipment & emergency plan",
       ],
     },
     {
       name: "Ultimate",
       price: "$5,000",
       priceNum: 5000,
-      description: "The complete luxury experience",
+      description: "The complete luxury experience — full day",
       features: [
         "10 hours of DJ service",
+        "Full day coverage, including the ceremony",
+        "Live mixing & remixes",
         "Concert-grade sound system",
         "4 wireless microphones",
         "Intelligent lighting system",
+        "Logo Pulse VJ visuals included — projector/screen arranged by Jake, your names and visuals on screen, controlled live by the DJ",
         "Cold sparkler fountains",
         "Dry ice low-fog effect",
         "Unlimited consultations",
         "MC services",
         "Custom playlist creation",
-        "Full day coverage",
-        "Backup DJ & equipment",
-        "Live mixing & remixes",
+        "Backup equipment & emergency plan",
       ],
     },
   ],
@@ -153,7 +158,7 @@ export const packageData: Record<string, Package[]> = {
         "Multiple microphones",
         "Full MC services",
         "Event coordination",
-        "On-site technician",
+        "On-site AV run by Jake",
       ],
     },
     {
@@ -166,8 +171,8 @@ export const packageData: Record<string, Package[]> = {
         "Multi-zone audio system",
         "Full AV integration",
         "Intelligent lighting system",
-        "Multiple DJ setup",
-        "Full production team",
+        "Full AV production by Jake",
+        "Event coordination",
         "Brand activation support",
         "Post-event highlights",
       ],
@@ -348,7 +353,7 @@ export const packageData: Record<string, Package[]> = {
       description: "Ultimate EDM experience",
       features: [
         "10+ hours of service",
-        "Multiple DJ rotations",
+        "Extended live sets by Jake",
         "Stadium sound system",
         "360° laser experience",
         "Massive LED setup",
@@ -432,7 +437,7 @@ export const packageData: Record<string, Package[]> = {
         "Wireless microphones",
         "Basic stage lighting",
         "Setup & teardown",
-        "On-site technician",
+        "On-site AV run by Jake",
       ],
     },
     {
@@ -447,7 +452,7 @@ export const packageData: Record<string, Package[]> = {
         "LED uplighting",
         "Projector & screen",
         "Setup & teardown",
-        "On-site technician",
+        "On-site AV run by Jake",
         "Backup equipment",
       ],
       featured: true,
@@ -464,7 +469,7 @@ export const packageData: Record<string, Package[]> = {
         "LED video wall",
         "Intelligent lighting rig",
         "Stage design",
-        "Production team",
+        "Production run by Jake",
         "Backup systems",
       ],
     },
@@ -480,7 +485,7 @@ export const packageData: Record<string, Package[]> = {
         "Custom staging",
         "Live video production",
         "Multiple camera setup",
-        "Full production crew",
+        "Production coordinated by Jake",
         "24/7 support",
         "Complete redundancy",
       ],
@@ -527,7 +532,7 @@ const BookingPage = () => {
                 <TabsTrigger
                   key={category}
                   value={category}
-                  className="uppercase tracking-wider px-6 py-3 rounded-full border border-white/10 bg-card/50 backdrop-blur-sm text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent transition-all duration-300"
+                  className="uppercase tracking-wider px-6 py-3 rounded-full border border-border bg-card/50 backdrop-blur-sm text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent transition-all duration-300"
                 >
                   {category}
                 </TabsTrigger>
@@ -557,9 +562,10 @@ const BookingPage = () => {
                         <CardTitle className="text-xl">{pkg.name}</CardTitle>
                         <CardDescription>{pkg.description}</CardDescription>
                         <div className="mt-4">
-                          <span className="font-display text-4xl font-bold text-white">
+                          <span className="font-display text-4xl font-bold text-foreground">
                             {pkg.price}
                           </span>
+                          <span className="ml-2 text-sm text-muted-foreground">+ 13% HST</span>
                         </div>
                       </CardHeader>
                       <CardContent className="pb-6 relative z-10">

@@ -183,7 +183,7 @@ const PathwayCard = ({
             <div className="w-11 h-11 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center">
               <Icon className="w-5 h-5 text-primary" />
             </div>
-            <Badge variant="outline" className="border-white/20 text-xs">
+            <Badge variant="outline" className="border-border text-xs">
               {p.duration}
             </Badge>
           </div>
@@ -366,7 +366,7 @@ const MentorshipPage = () => {
         {/* Track Toggle */}
         <section id="pathways" className="container mx-auto px-4 mb-10">
           <div className="max-w-md mx-auto">
-            <div className="relative bg-card/60 backdrop-blur-xl border border-white/10 rounded-full p-1 grid grid-cols-2">
+            <div className="relative bg-card/60 backdrop-blur-xl border border-border rounded-full p-1 grid grid-cols-2">
               <div
                 className={`absolute top-1 bottom-1 w-1/2 rounded-full bg-gradient-to-r from-primary to-secondary transition-transform duration-300 ${
                   hasGear ? "translate-x-0" : "translate-x-full"
@@ -422,7 +422,7 @@ const MentorshipPage = () => {
             ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-xl p-4 text-center"
+                className="bg-card/40 backdrop-blur-xl border border-border rounded-xl p-4 text-center"
               >
                 <Icon className="w-6 h-6 text-primary mx-auto mb-2" />
                 <p className="text-xs md:text-sm font-display uppercase tracking-wider text-muted-foreground">
@@ -513,7 +513,7 @@ const MentorshipPage = () => {
                       {["Complete Beginner", "Some Experience", "Intermediate", "Advanced"].map((s) => (
                         <label
                           key={s}
-                          className="flex items-center gap-2 p-3 rounded-lg border border-white/10 bg-background/40 cursor-pointer hover:border-primary/40"
+                          className="flex items-center gap-2 p-3 rounded-lg border border-border bg-background/40 cursor-pointer hover:border-primary/40"
                         >
                           <RadioGroupItem value={s} />
                           <span className="text-sm">{s}</span>
@@ -529,7 +529,7 @@ const MentorshipPage = () => {
                       {["I own a controller", "I need gear provided"].map((s) => (
                         <label
                           key={s}
-                          className="flex items-center gap-2 p-3 rounded-lg border border-white/10 bg-background/40 cursor-pointer hover:border-primary/40"
+                          className="flex items-center gap-2 p-3 rounded-lg border border-border bg-background/40 cursor-pointer hover:border-primary/40"
                         >
                           <RadioGroupItem value={s} />
                           <span className="text-sm">{s}</span>
@@ -561,7 +561,7 @@ const MentorshipPage = () => {
                       {GENRES.map((g) => (
                         <label
                           key={g}
-                          className="flex items-center gap-2 p-2.5 rounded-lg border border-white/10 bg-background/40 cursor-pointer hover:border-primary/40"
+                          className="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-background/40 cursor-pointer hover:border-primary/40"
                         >
                           <Checkbox
                             checked={selectedGenres.includes(g)}
@@ -600,35 +600,35 @@ const MentorshipPage = () => {
               Frequently Asked Questions
             </h2>
             <Accordion type="single" collapsible className="space-y-2">
-              <AccordionItem value="q1" className="border border-white/10 rounded-lg px-4 bg-card/40">
+              <AccordionItem value="q1" className="border border-border rounded-lg px-4 bg-card/40">
                 <AccordionTrigger>Do I need gear to start?</AccordionTrigger>
                 <AccordionContent>
                   No — pick the "I Need Gear" track. Studio equipment is provided for every
                   lesson, and our Pro plan includes a professional DJ controller you keep.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="q2" className="border border-white/10 rounded-lg px-4 bg-card/40">
+              <AccordionItem value="q2" className="border border-border rounded-lg px-4 bg-card/40">
                 <AccordionTrigger>Where are lessons held?</AccordionTrigger>
                 <AccordionContent>
                   In our Ottawa studio outfitted with Pioneer DJ and Mackie monitoring. Remote
                   options can be discussed on a case-by-case basis.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="q3" className="border border-white/10 rounded-lg px-4 bg-card/40">
+              <AccordionItem value="q3" className="border border-border rounded-lg px-4 bg-card/40">
                 <AccordionTrigger>In-person or online?</AccordionTrigger>
                 <AccordionContent>
                   Primarily in-person for the best hands-on learning. Hybrid scheduling is
                   available once you've completed your foundation block.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="q4" className="border border-white/10 rounded-lg px-4 bg-card/40">
+              <AccordionItem value="q4" className="border border-border rounded-lg px-4 bg-card/40">
                 <AccordionTrigger>Refund policy?</AccordionTrigger>
                 <AccordionContent>
                   Month-to-month tuition is non-refundable once the month begins, but you can
                   pause or cancel before the next billing cycle with 14 days' notice.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="q5" className="border border-white/10 rounded-lg px-4 bg-card/40">
+              <AccordionItem value="q5" className="border border-border rounded-lg px-4 bg-card/40">
                 <AccordionTrigger>Do you teach kids?</AccordionTrigger>
                 <AccordionContent>
                   Yes — we welcome students 8 and up. A parent or guardian must be on the

@@ -24,7 +24,7 @@ const YouTubeEmbed = ({ videoId, title }: Props) => {
     );
   }
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-lg border border-white/10">
+    <div className="aspect-video w-full overflow-hidden rounded-lg border border-border">
       <iframe
         className="w-full h-full"
         src={`https://www.youtube.com/embed/${videoId}`}

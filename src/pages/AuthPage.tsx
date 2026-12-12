@@ -177,7 +177,7 @@ const AuthPage = () => {
           <div className="max-w-md mx-auto">
             <div className="text-center mb-8">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-primary to-accent mb-4">
-                <Music className="w-8 h-8 text-white" />
+                <Music className="w-8 h-8 text-foreground" />
               </div>
               <h1 className="font-display text-3xl font-bold mb-2">
                 <span className="gradient-text">Sign In</span>
@@ -206,7 +206,7 @@ const AuthPage = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="your@email.com"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                             required
                           />
                         </div>
@@ -220,7 +220,7 @@ const AuthPage = () => {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                             required
                           />
                         </div>
@@ -242,7 +242,7 @@ const AuthPage = () => {
                               value={firstName}
                               onChange={(e) => setFirstName(e.target.value)}
                               placeholder="John"
-                              className="pl-10 bg-card/50 border-white/10"
+                              className="pl-10 bg-card/50 border-border"
                               required
                             />
                           </div>
@@ -253,7 +253,7 @@ const AuthPage = () => {
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             placeholder="Doe"
-                            className="bg-card/50 border-white/10"
+                            className="bg-card/50 border-border"
                             required
                           />
                         </div>
@@ -267,7 +267,7 @@ const AuthPage = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="your@email.com"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                             required
                           />
                         </div>
@@ -281,7 +281,7 @@ const AuthPage = () => {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Min 6 characters"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                             required
                           />
                         </div>
@@ -295,7 +295,7 @@ const AuthPage = () => {
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="(613) 000-0000"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                           />
                         </div>
                       </div>
@@ -307,7 +307,7 @@ const AuthPage = () => {
                             type="date"
                             value={eventDate}
                             onChange={(e) => setEventDate(e.target.value)}
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                           />
                         </div>
                       </div>
@@ -319,7 +319,7 @@ const AuthPage = () => {
                             value={eventLocation}
                             onChange={(e) => setEventLocation(e.target.value)}
                             placeholder="Venue name and address"
-                            className="pl-10 bg-card/50 border-white/10"
+                            className="pl-10 bg-card/50 border-border"
                           />
                         </div>
                       </div>

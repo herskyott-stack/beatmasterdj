@@ -114,7 +114,7 @@ const CurriculumEditor = () => {
   return (
     <Accordion type="multiple" className="space-y-2">
       {modules.map((m) => (
-        <AccordionItem key={m.id} value={m.id} className="border border-white/10 rounded-lg bg-card/40 px-4">
+        <AccordionItem key={m.id} value={m.id} className="border border-border rounded-lg bg-card/40 px-4">
           <AccordionTrigger className="hover:no-underline">
             <div className="flex items-center gap-3 text-left">
               <span className="text-primary font-bold">M{m.module_number}</span>
@@ -147,7 +147,7 @@ const CurriculumEditor = () => {
 
               <Accordion type="multiple" className="space-y-2">
                 {(lessonsByModule[m.id] || []).map((l) => (
-                  <AccordionItem key={l.id} value={l.id} className="border border-white/10 rounded-lg bg-background/40 px-3">
+                  <AccordionItem key={l.id} value={l.id} className="border border-border rounded-lg bg-background/40 px-3">
                     <AccordionTrigger className="hover:no-underline">
                       <div className="flex items-center gap-2 text-left">
                         <span className="text-secondary text-sm">L{l.lesson_number}</span>
@@ -212,12 +212,12 @@ const CurriculumEditor = () => {
                           </Button>
                         </div>
 
-                        <div className="pt-4 border-t border-white/10">
+                        <div className="pt-4 border-t border-border">
                           <p className="font-semibold mb-3">Resources / files</p>
                           <LessonFilesManager lessonId={l.id} />
                         </div>
 
-                        <div className="pt-4 border-t border-white/10">
+                        <div className="pt-4 border-t border-border">
                           <p className="font-semibold mb-3">Quiz questions</p>
                           <QuestionEditor lessonId={l.id} />
                         </div>

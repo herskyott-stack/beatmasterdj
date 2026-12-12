@@ -120,7 +120,7 @@ const LessonFilesManager = ({ lessonId }: { lessonId: string }) => {
           {files.map((f) => (
             <li
               key={f.id}
-              className="flex items-center justify-between gap-2 rounded-md border border-white/10 bg-background/40 px-3 py-2"
+              className="flex items-center justify-between gap-2 rounded-md border border-border bg-background/40 px-3 py-2"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <FileIcon className="w-4 h-4 text-primary shrink-0" />
