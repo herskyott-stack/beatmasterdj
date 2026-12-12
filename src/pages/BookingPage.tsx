@@ -551,7 +551,7 @@ const BookingPage = () => {
                       }`}
                     >
                       {pkg.featured && (
-                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary rounded-full z-10">
+                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 bg-primary rounded-full z-10">
                           <div className="flex items-center gap-1">
                             <Star className="w-3 h-3 fill-current text-primary-foreground" />
                             <span className="text-xs font-semibold uppercase tracking-wider text-primary-foreground">Most Popular</span>

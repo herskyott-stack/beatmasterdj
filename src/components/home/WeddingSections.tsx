@@ -242,8 +242,9 @@ export const WeddingPackages = () => (
             className={`relative flex flex-col rounded-2xl bg-card p-6 border ${pkg.featured ? "border-2 border-primary shadow-md" : "border-border"}`}
           >
             {pkg.featured && (
-              <p className="absolute -top-3.5 left-5 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
-                Most Popular · complete wedding
+              <p className="absolute -top-3.5 left-5 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
+                {/* full label is wider than a 4-column card, so drop the suffix at lg */}
+                Most Popular<span className="lg:hidden"> · complete wedding</span>
               </p>
             )}
             <h3 className="font-display text-2xl">{pkg.name}</h3>
