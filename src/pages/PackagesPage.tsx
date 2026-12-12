@@ -31,12 +31,14 @@ import clubLive3 from "@/assets/real/club-3.jpg";
 import heroLive from "@/assets/real/hero.jpg";
 // Real product photo: ADJ WMX1 — DJ Hersky's own lighting controller
 import wmx1Live from "@/assets/gear/wmx1.webp";
-import decksLive from "@/assets/real/mentorship.jpg";
+import avLive from "@/assets/real/av.jpg";
+import crowdLive from "@/assets/real/gallery-crowd.jpg";
+import clubLive4 from "@/assets/real/club-4.jpg";
+import clubLive5 from "@/assets/real/club-5.jpg";
 import parfordLive2 from "@/assets/real/parford-2.jpg";
 
 // Real wedding photos from DJ Hersky's own wedding gigs
 import weddingCeremony from "@/assets/real/weddings/wedding-forest-ceremony.jpg";
-import weddingHall2025 from "@/assets/real/weddings/wedding-reception-hall-2025.jpg";
 import weddingHall2024 from "@/assets/real/weddings/wedding-reception-hall-2024.jpg";
 import weddingReception from "@/assets/real/weddings/wedding-reception-tablesetting.jpg";
 import weddingDanceFloor from "@/assets/real/weddings/wedding-dance-floor.jpg";
@@ -77,7 +79,7 @@ const realPhotoStrips: Record<string, { titleA: string; titleB: string; blurb: s
     titleB: "IN THE CLUB",
     blurb: "Real nights, real crowds — DJ Hersky doing what he does best.",
     alt: "DJ Hersky performing at a club event",
-    photos: [{ src: edmLive }, { src: clubLive1 }, { src: parfordLive1 }],
+    photos: [{ src: edmLive }, { src: clubLive1 }, { src: parfordLive1 }, { src: crowdLive }, { src: clubLive4 }, { src: clubLive5 }],
   },
   private: {
     titleA: "REAL ",
@@ -97,7 +99,7 @@ const realPhotoStrips: Record<string, { titleA: string; titleB: string; blurb: s
     alt: "DJ Hersky's AV setup in action",
     photos: [
       { src: wmx1Live },
-      { src: decksLive },
+      { src: avLive },
       { src: parfordLive2 },
     ],
   },
@@ -108,7 +110,6 @@ const realPhotoStrips: Record<string, { titleA: string; titleB: string; blurb: s
     alt: "Real wedding gigs by DJ Hersky",
     photos: [
       { src: weddingCeremony },
-      { src: weddingHall2025 },
       { src: weddingHall2024 },
       { src: weddingReception },
       { src: weddingToasts },
@@ -729,7 +730,7 @@ const PackagesPage = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto">
                   {strip.photos.map((photo, i) => (
                     <div key={i} className="relative rounded-xl overflow-hidden aspect-[4/3]">
-                      <img src={photo.src} alt={strip.alt} className="w-full h-full object-cover image-zoom" />
+                      <img src={photo.src} alt={strip.alt} loading="lazy" decoding="async" className="w-full h-full object-cover image-zoom" />
                       {photo.credit && (
                         <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded backdrop-blur-sm">
                           {photo.credit}

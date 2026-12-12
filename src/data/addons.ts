@@ -1,9 +1,12 @@
 import { Sparkles, Camera, Clock, Mic, Wind, Plus, type LucideIcon } from "lucide-react";
 
-import coldSparklers from "@/assets/addons/cold-sparklers.jpg";
-import karaokeRig from "@/assets/gear/denon-mcx8000.jpg";
-import dryIce from "@/assets/addons/dry-ice.jpg";
-import extraHours from "@/assets/addons/extra-hours.jpg";
+import coldSparklers from "@/assets/addons/fx-sparklers-example.jpg";
+import dryIce from "@/assets/addons/fx-dryice-example.jpg";
+import photoBooth from "@/assets/real/weddings/wedding-clara-shane.jpg";
+import extraHours from "@/assets/real/gallery-crowd.jpg";
+
+/** Shown on every non-Jake example photo so nobody mistakes it for his event. */
+export const EXAMPLE_PHOTO_CREDIT = "Example photo — what it looks like · Pexels (free licence)";
 
 export type Addon = {
   id: string;
@@ -17,6 +20,7 @@ export type Addon = {
   technicalDetails: string[];
   faq: { q: string; a: string }[];
   image: string | null;
+  imageCredit?: string;
   icon: LucideIcon;
   popular: boolean;
   /** When true, "Learn More" routes to /contact instead of a detail page */
@@ -71,6 +75,7 @@ export const addons: Addon[] = [
       },
     ],
     image: coldSparklers,
+    imageCredit: EXAMPLE_PHOTO_CREDIT,
     icon: Sparkles,
     popular: true,
   },
@@ -115,7 +120,8 @@ export const addons: Addon[] = [
         a: "Yes. The instant share screen lets them text, email, or post directly to Instagram and Facebook from the booth.",
       },
     ],
-    image: null,
+    image: photoBooth,
+    imageCredit: "Real print — Jake in the booth at Clara & Shane's wedding",
     icon: Camera,
     popular: false,
   },
@@ -165,7 +171,8 @@ export const addons: Addon[] = [
         a: "Standard 4×6 photo prints, or classic 2×6 strip-style — your choice.",
       },
     ],
-    image: null,
+    image: photoBooth,
+    imageCredit: "Real print — Jake in the booth at Clara & Shane's wedding",
     icon: Camera,
     popular: true,
   },
@@ -248,7 +255,7 @@ export const addons: Addon[] = [
         a: "Send us the request 48 hours before the event and we'll add it free of charge.",
       },
     ],
-    image: karaokeRig,
+    image: null,
     icon: Mic,
     popular: false,
   },
@@ -296,6 +303,7 @@ export const addons: Addon[] = [
       },
     ],
     image: dryIce,
+    imageCredit: EXAMPLE_PHOTO_CREDIT,
     icon: Wind,
     popular: true,
   },

@@ -87,6 +87,11 @@ const AddonDetailPage = () => {
               <div className="w-full h-full bg-gradient-to-br from-primary/30 to-secondary/30" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+            {addon.imageCredit && (
+              <span className="absolute top-3 left-3 text-xs text-white bg-black/70 px-2 py-1 rounded">
+                {addon.imageCredit}
+              </span>
+            )}
             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center backdrop-blur-sm">

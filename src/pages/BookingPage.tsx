@@ -541,12 +541,12 @@ const BookingPage = () => {
 
             {Object.entries(packageData).map(([category, packages]) => (
               <TabsContent key={category} value={category} className="mt-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
                   {packages.map((pkg) => (
                     <Card
                       key={pkg.name}
                       variant={pkg.featured ? "featured" : "glass"}
-                      className={`relative transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 overflow-hidden ${
+                      className={`relative transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 ${
                         pkg.featured ? "lg:-mt-4 lg:mb-4" : ""
                       }`}
                     >

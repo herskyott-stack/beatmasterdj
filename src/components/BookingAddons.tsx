@@ -5,10 +5,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "@/hooks/use-toast";
 
-import coldSparklers from "@/assets/addons/cold-sparklers.jpg";
-import karaokeRig from "@/assets/gear/denon-mcx8000.jpg";
-import dryIce from "@/assets/addons/dry-ice.jpg";
-import extraHours from "@/assets/addons/extra-hours.jpg";
+import { getAddonById } from "@/data/addons";
 
 const addons = [
   {
@@ -19,7 +16,6 @@ const addons = [
     priceDisplay: "$300",
     description: "Stunning indoor-safe sparkler fountains for grand entrances, first dances, or finale moments.",
     popular: true,
-    image: coldSparklers,
   },
   {
     id: "photo-booth-basic",
@@ -29,7 +25,6 @@ const addons = [
     priceDisplay: "$750",
     description: "Premium photo booth with props and custom backdrops. Digital copies only.",
     popular: false,
-    image: null,
   },
   {
     id: "photo-booth-prints",
@@ -39,7 +34,6 @@ const addons = [
     priceDisplay: "$900",
     description: "Premium photo booth with props, custom backdrops, and unlimited instant prints for your guests.",
     popular: true,
-    image: null,
   },
   {
     id: "extra-hours",
@@ -49,7 +43,6 @@ const addons = [
     priceDisplay: "$400",
     description: "Extend the party! Add 2 additional hours of DJ service to keep the dance floor going.",
     popular: false,
-    image: extraHours,
   },
   {
     id: "karaoke",
@@ -59,7 +52,6 @@ const addons = [
     priceDisplay: "$350",
     description: "Full karaoke setup with thousands of songs, lyrics display, and wireless microphones.",
     popular: false,
-    image: karaokeRig,
   },
   {
     id: "dry-ice",
@@ -69,7 +61,6 @@ const addons = [
     priceDisplay: "$250",
     description: "Dramatic low-lying fog effects for first dances, entrances, and special moments.",
     popular: true,
-    image: dryIce,
   },
 ];
 
@@ -113,6 +104,8 @@ const BookingAddons = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
         {addons.map((addon) => {
           const inCart = isInCart(addon.id);
+          // Images + credits live in data/addons so cards and detail pages never drift apart.
+          const { image, imageCredit } = getAddonById(addon.id) ?? {};
           return (
             <Card
               key={addon.id}
@@ -121,14 +114,21 @@ const BookingAddons = () => {
                 inCart ? "ring-2 ring-secondary" : ""
               }`}
             >
-              {addon.image && (
+              {image && (
                 <div className="relative h-36 overflow-hidden">
                   <img
-                    src={addon.image}
+                    src={image}
                     alt={addon.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                  {imageCredit && (
+                    <span className="absolute bottom-2 left-2 right-2 text-[0.6875rem] leading-tight text-white bg-black/70 px-2 py-0.5 rounded">
+                      {imageCredit}
+                    </span>
+                  )}
                   {addon.popular && (
                     <span className="absolute top-3 right-3 px-2 py-1 text-xs font-display uppercase tracking-wider bg-gradient-to-r from-secondary to-accent rounded-full">
                       Popular
@@ -144,7 +144,7 @@ const BookingAddons = () => {
                       <addon.icon className="w-6 h-6 text-primary" />
                     </div>
                   </div>
-                  {!addon.image && addon.popular && (
+                  {!image && addon.popular && (
                     <span className="px-2 py-1 text-xs font-display uppercase tracking-wider bg-gradient-to-r from-secondary to-accent rounded-full">
                       Popular
                     </span>

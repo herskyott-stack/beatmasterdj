@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import mentorshipImg from "@/assets/real/mentorship.jpg";
 import {
   Headphones,
   Users,
@@ -361,6 +362,14 @@ const MentorshipPage = () => {
               <a href="#apply">Apply Now</a>
             </Button>
           </div>
+          <img
+            src={mentorshipImg}
+            alt="Jake mixing live on Denon decks"
+            width={1440}
+            height={1172}
+            decoding="async"
+            className="mt-10 mx-auto w-full max-w-3xl aspect-[1440/1172] object-cover rounded-xl"
+          />
         </section>
 
         {/* Track Toggle */}

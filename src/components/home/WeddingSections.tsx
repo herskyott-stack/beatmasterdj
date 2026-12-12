@@ -17,6 +17,11 @@ import forestImg from "@/assets/real/weddings/wedding-forest-ceremony.jpg";
 import bridalPartyImg from "@/assets/real/weddings/wedding-bridal-party.jpg";
 import toastsImg from "@/assets/real/weddings/wedding-tent-toasts.jpg";
 import signImg from "@/assets/real/weddings/wedding-sign-charlene-vincent.jpg";
+import hall2024Img from "@/assets/real/weddings/wedding-reception-hall-2024.jpg";
+import tableImg from "@/assets/real/weddings/wedding-reception-tablesetting.jpg";
+import bouquetImg from "@/assets/real/weddings/wedding-bouquet-catch.jpg";
+import wineImg from "@/assets/real/weddings/wedding-wine-bottle.jpg";
+import weddingFloorImg from "@/assets/real/weddings/wedding-dance-floor.jpg";
 import desertOasisImg from "@/assets/corporate/desert-oasis-1.jpg";
 
 const PHONE_HREF = "tel:+16138374488";
@@ -336,6 +341,11 @@ const GALLERY: { src: string; alt: string; w: number; h: number; credit?: string
   { src: bridalPartyImg, alt: "Bride and bridal party walking across a summer meadow", w: 720, h: 1280 },
   { src: toastsImg, alt: "A guitar-and-speech toast under string lights in a wedding tent", w: 720, h: 1280 },
   { src: signImg, alt: "Welcome sign at Charlene and Vincent's wedding, Wakefield QC", w: 1440, h: 2560 },
+  { src: hall2024Img, alt: "Guests on the floor at a reception hall wedding", w: 720, h: 1280 },
+  { src: weddingFloorImg, alt: "Packed wedding dance floor under the chandelier", w: 720, h: 1280 },
+  { src: tableImg, alt: "Reception tables set with red roses before guests arrive", w: 1080, h: 1920 },
+  { src: bouquetImg, alt: "Bouquet-catch selfie on the dock at a lakeside wedding", w: 720, h: 1280 },
+  { src: wineImg, alt: "Custom C|V label wine bottle at a reception", w: 1440, h: 2560 },
 ];
 export const Gallery = () => (
   <Section id="gallery">
