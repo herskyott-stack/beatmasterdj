@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Beatmaster DJ: Event Booking",
+        "subtitle": "Book Wedding & Party DJ Packag",
+        "description": "Book the DJ for your event without the back and forth.\n\nPick your event, choose the package that fits it, and see exactly what is included before you commit. Packages are listed clearly, with the most popular ones marked so you can start with confidence.\n\nMake it yours. Add extras for the night, then tell Jake about your event so he knows what you have in mind.\n\nReview the services agreement and sign it by typing your full name. No paper, no printing.\n\nSecure your date with a deposit through Stripe's secure card payment, which opens in your browser. The amount due today is shown before you pay, and taxes are shown as HST on pricing.\n\nNot sure yet? Read reviews from past clients and get in touch from the contact tab.\n\nFrom choosing a package to a secured date, the whole booking happens in one app.",
+        "keywords": [
+          "reservation",
+          "entertainment",
+          "music",
+          "mobile",
+          "sound",
+          "deposit",
+          "agreement",
+          "reviews",
+          "celebration",
+          "planner"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Beatmaster DJ: Event Booking",
+        "shortDescription": "Pick a DJ package, add extras, sign online and secure your event date.",
+        "fullDescription": "Beatmaster DJ makes it simple to book a DJ for your event. Choose the type of event you are planning, browse the packages built for it, and see what is included before you decide.\n\nThe packages screen highlights the most popular options, so you can compare quickly. Open any package to see the full list of what comes with it.\n\nOnce you have picked one, the booking flow walks you through each step. Add extras for the night, then share your event details with Jake so the plan matches your vision. Prices show HST separately, so there are no surprises.\n\nThe services agreement is part of the process. Read the terms, agree, and sign by typing your full name. There is no paper to print or scan.\n\nTo secure your date, pay the deposit through Stripe. Card payment opens securely in your browser, and the amount due today is shown clearly before you pay. A confirmation screen lets you know when your date is secured.\n\nStill deciding? Read client reviews, open the full review for more detail, and reach out from the contact tab whenever you have a question.\n\nWhether you are planning a wedding, a birthday or a corporate party, the app keeps packages, add-ons, paperwork and payment in one place, so you can spend less time organizing and more time looking forward to the music."
+      }
+    }
+  }
+}
