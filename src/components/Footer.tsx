@@ -1,5 +1,5 @@
 import { Instagram, Phone, Mail, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 const linkCls = "inline-flex min-h-11 items-center text-[0.9375rem] text-muted-foreground hover:text-foreground underline-offset-4 hover:underline";
 

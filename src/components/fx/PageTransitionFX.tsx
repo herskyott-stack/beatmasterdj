@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { useFX } from "@/contexts/FXContext";
 
 type Variant = "sheen" | "iris" | "veil" | "bars";
@@ -28,7 +28,7 @@ const PageTransitionFX = () => {
     let idx = Math.floor(Math.random() * VARIANTS.length);
     if (idx === lastIdx.current) idx = (idx + 1) % VARIANTS.length;
     lastIdx.current = idx;
-    setVariant(VARIANTS[idx]);
+    setVariant(VARIANTS[idx] ?? null);
     const t = setTimeout(() => setVariant(null), DURATION);
     return () => clearTimeout(t);
   }, [location.pathname, fxEnabled]);

@@ -54,8 +54,7 @@ const QuizPlayer = ({
           .order("display_order");
         const grouped: Record<string, Answer[]> = {};
         (as || []).forEach((a: any) => {
-          grouped[a.question_id] = grouped[a.question_id] || [];
-          grouped[a.question_id].push(a);
+          (grouped[a.question_id] ||= []).push(a);
         });
         setAnswers(grouped);
       }

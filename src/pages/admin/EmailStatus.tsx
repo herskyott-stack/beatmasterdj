@@ -1,5 +1,6 @@
+import { checkDnsStatus } from "@/lib/checkDnsStatus.functions";
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import Navbar from "@/components/Navbar";
@@ -59,8 +60,7 @@ export default function EmailStatus() {
   const runCheck = useCallback(async () => {
     setChecking(true);
     try {
-      const { data, error } = await supabase.functions.invoke("check-dns-status");
-      if (error) throw error;
+      const data = await checkDnsStatus();
       setDns(data as DnsResult);
     } catch (e: any) {
       toast.error("DNS check failed: " + (e?.message ?? String(e)));
@@ -164,7 +164,7 @@ export default function EmailStatus() {
                   </div>
                   <div className="text-xs text-muted-foreground mb-1">Expected value:</div>
                   <div className="flex items-center gap-2">
-                    <code className="text-xs bg-muted p-2 rounded flex-1 break-all">
+                    <code className="text-xs bg-muted p-2 rounded-[0.25rem] flex-1 break-all">
                       {dns.txt.expected}
                     </code>
                     <Button size="icon" variant="ghost" onClick={() => copy(dns.txt.expected)}>
@@ -191,7 +191,7 @@ export default function EmailStatus() {
                       </div>
                       <div className="text-xs text-muted-foreground mb-1">Expected value:</div>
                       <div className="flex items-center gap-2">
-                        <code className="text-xs bg-muted p-2 rounded flex-1">{ns}</code>
+                        <code className="text-xs bg-muted p-2 rounded-[0.25rem] flex-1">{ns}</code>
                         <Button size="icon" variant="ghost" onClick={() => copy(ns)}>
                           <Copy className="w-4 h-4" />
                         </Button>
@@ -263,7 +263,7 @@ export default function EmailStatus() {
                   return (
                     <div
                       key={(r.message_id ?? "") + r.created_at}
-                      className="flex flex-col sm:flex-row sm:items-center gap-2 border rounded p-3 text-sm"
+                      className="flex flex-col sm:flex-row sm:items-center gap-2 border rounded-[0.25rem] p-3 text-sm"
                     >
                       <Badge className={`${color} hover:${color} text-foreground capitalize w-fit`}>
                         {r.status ?? "unknown"}

@@ -106,7 +106,7 @@ const Teleprompter = ({ script, filename }: Props) => {
           min={10}
           max={150}
           step={5}
-          onValueChange={(v) => setSpeed(v[0])}
+          onValueChange={(v) => setSpeed((prev) => v[0] ?? prev)}
           className="flex-1"
         />
         <span className="text-xs text-muted-foreground w-14 text-right">{speed} px/s</span>

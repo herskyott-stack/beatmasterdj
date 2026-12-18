@@ -159,7 +159,7 @@ const LeadsEmailPipeline = () => {
         : null,
     [selected, draftKey, pkg, pricing],
   );
-  const sentMap = (selected?.metadata as Meta | null)?.emails_sent as
+  const sentMap = (selected?.metadata as Meta | null)?.["emails_sent"] as
     | Record<string, string>
     | undefined;
 

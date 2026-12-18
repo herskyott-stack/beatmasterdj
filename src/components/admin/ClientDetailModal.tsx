@@ -29,7 +29,7 @@ import autoTable from "jspdf-autotable";
 
 type Profile = {
   id: string;
-  user_id: string;
+  user_id: string | null;
   first_name: string;
   last_name: string;
   email: string;
@@ -70,8 +70,11 @@ const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (client) {
+    if (client?.user_id) {
       fetchMusicRequests(client.user_id);
+    } else {
+      // Manually added clients have no account, so no music requests to load.
+      setMusicRequests([]);
     }
   }, [client]);
 

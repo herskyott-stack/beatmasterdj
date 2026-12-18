@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ const extractYouTubeId = (url: string): string | null => {
   ];
   for (const p of patterns) {
     const m = url.match(p);
-    if (m) return m[1];
+    if (m) return m[1] ?? null;
   }
   return null;
 };
@@ -66,14 +66,14 @@ const LessonsRecordStudio = () => {
       setModules(ms || []);
       const grouped: Record<string, any[]> = {};
       (ls || []).forEach((l: any) => {
-        grouped[l.module_id] = grouped[l.module_id] || [];
-        grouped[l.module_id].push(l);
+        (grouped[l.module_id] ||= []).push(l);
       });
       setLessonsByModule(grouped);
 
       // Default to first lesson if none chosen
-      if (!routeLessonId && ms && ms.length && grouped[ms[0].id]?.length) {
-        const first = grouped[ms[0].id][0];
+      const firstModule = ms?.[0];
+      const first = firstModule ? grouped[firstModule.id]?.[0] : undefined;
+      if (!routeLessonId && first) {
         setActiveLessonId(first.id);
       }
     })();
@@ -150,11 +150,12 @@ const LessonsRecordStudio = () => {
     if (!activeLessonId) return;
     const id = extractYouTubeId(youtubeInput.trim());
     if (youtubeInput && !id) {
-      return toast({
+      toast({
         title: "Invalid YouTube URL",
         description: "Use a youtube.com or youtu.be link.",
         variant: "destructive",
       });
+      return;
     }
     setSavingYt(true);
     const { error } = await supabase
@@ -166,7 +167,8 @@ const LessonsRecordStudio = () => {
       .eq("id", activeLessonId);
     setSavingYt(false);
     if (error) {
-      return toast({ title: "Save failed", description: error.message, variant: "destructive" });
+      toast({ title: "Save failed", description: error.message, variant: "destructive" });
+      return;
     }
     toast({ title: "YouTube link saved" });
     refreshActiveLesson();
@@ -216,7 +218,7 @@ const LessonsRecordStudio = () => {
             <aside className="lg:sticky lg:top-24 lg:self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
               <RecordSidebar
                 modules={sidebarModules}
-                activeLessonId={activeLessonId || undefined}
+                {...(activeLessonId ? { activeLessonId } : {})}
                 onPick={onPickLesson}
               />
             </aside>
@@ -267,7 +269,7 @@ const LessonsRecordStudio = () => {
                           prose-strong:text-foreground
                           prose-a:text-primary hover:prose-a:text-primary/80 prose-a:underline
                           prose-ul:text-muted-foreground prose-li:my-1
-                          prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
+                          prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-[0.25rem] prose-code:before:content-none prose-code:after:content-none">
                           <ReactMarkdown remarkPlugins={[remarkGfm]}>
                             {activeLesson.additional_notes}
                           </ReactMarkdown>

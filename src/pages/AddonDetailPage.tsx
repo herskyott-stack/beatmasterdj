@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, Sparkles } from "lucide-react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "@/lib/router-compat";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -88,13 +88,13 @@ const AddonDetailPage = () => {
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
             {addon.imageCredit && (
-              <span className="absolute top-3 left-3 text-xs text-white bg-black/70 px-2 py-1 rounded">
+              <span className="absolute top-3 left-3 text-xs text-white bg-black/70 px-2 py-1 rounded-[0.25rem]">
                 {addon.imageCredit}
               </span>
             )}
             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center backdrop-blur-sm">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center backdrop-blur-xs">
                   <Icon className="w-6 h-6 text-primary" />
                 </div>
                 {addon.popular && (

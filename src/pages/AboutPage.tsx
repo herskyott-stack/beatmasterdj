@@ -1,7 +1,7 @@
 import { Music, Users, Calendar, Award, Heart, Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionHeader from "@/components/SectionHeader";
@@ -146,7 +146,7 @@ const AboutPage = () => {
                         className="w-full h-full object-cover image-zoom"
                       />
                       {member.credit && (
-                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded backdrop-blur-sm">
+                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded-[0.25rem] backdrop-blur-xs">
                           {member.credit}
                         </span>
                       )}

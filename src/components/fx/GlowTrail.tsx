@@ -10,7 +10,7 @@ const GlowTrail = () => {
     Array.from({ length: TRAIL }, () => ({ x: -100, y: -100 }))
   );
   const target = useRef({ x: -100, y: -100 });
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (!fxEnabled || !isDesktop) return;
@@ -24,6 +24,7 @@ const GlowTrail = () => {
       let prev = target.current;
       for (let i = 0; i < TRAIL; i++) {
         const p = positions.current[i];
+        if (!p) continue;
         p.x += (prev.x - p.x) * 0.35;
         p.y += (prev.y - p.y) * 0.35;
         const el = dotsRef.current[i];

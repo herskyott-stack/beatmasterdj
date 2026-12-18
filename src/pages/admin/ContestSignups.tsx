@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   ArrowLeft, Download, Trash2, Crown, Send, Settings as SettingsIcon,
   ShieldCheck, Ticket, Instagram, Dice5, Copy, AlertCircle, Eye,
@@ -172,7 +172,10 @@ const ContestSignups = () => {
     const next = !e.bonus_verified;
     const { error } = await supabase.from("contest_entries")
       .update({ bonus_verified: next }).eq("id", e.id);
-    if (error) return toast.error("Update failed");
+    if (error) {
+      toast.error("Update failed");
+      return;
+    }
     setEntries((prev) => prev.map((x) => x.id === e.id ? { ...x, bonus_verified: next } : x));
   };
 
@@ -180,7 +183,10 @@ const ContestSignups = () => {
     const next = !e.dedupe_override;
     const { error } = await supabase.from("contest_entries")
       .update({ dedupe_override: next }).eq("id", e.id);
-    if (error) return toast.error("Override failed");
+    if (error) {
+      toast.error("Override failed");
+      return;
+    }
     setEntries((prev) => prev.map((x) => x.id === e.id ? { ...x, dedupe_override: next } : x));
     toast.success(next ? "Duplicate now counts" : "Duplicate suppressed");
   };
@@ -232,7 +238,10 @@ const ContestSignups = () => {
   const deleteEntry = async (id: string) => {
     if (!confirm("Delete this entry? This cannot be undone.")) return;
     const { error } = await supabase.from("contest_entries").delete().eq("id", id);
-    if (error) return toast.error("Delete failed");
+    if (error) {
+      toast.error("Delete failed");
+      return;
+    }
     setEntries((prev) => prev.filter((e) => e.id !== id));
   };
 
@@ -245,6 +254,7 @@ const ContestSignups = () => {
       for (let i = 0; i < n; i++) pool.push(e);
     });
     const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
     setDrawResult(pick);
     setDrawOpen(true);
   };
@@ -336,7 +346,7 @@ const ContestSignups = () => {
               </h1>
               <p className="text-muted-foreground text-xs md:text-sm mt-1">
                 {settings?.contest_name ?? "Contest"} ·{" "}
-                <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-display uppercase tracking-wider ${
+                <span className={`inline-block px-2 py-0.5 rounded-[0.25rem] text-[10px] font-display uppercase tracking-wider ${
                   isActive ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"
                 }`}>
                   {isActive ? "Active" : "Closed"}
@@ -471,13 +481,13 @@ const ContestSignups = () => {
                             <TableCell className={`font-medium ${suppressed ? "line-through" : ""}`}>
                               {e.full_name}
                               {e.is_winner && (
-                                <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-wider bg-primary/20 text-primary px-1.5 py-0.5 rounded">
+                                <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-wider bg-primary/20 text-primary px-1.5 py-0.5 rounded-[0.25rem]">
                                   <Crown className="w-3 h-3" /> Winner
                                 </span>
                               )}
                               {isDup && (
                                 <span
-                                  className={`ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                                  className={`ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-[0.25rem] ${
                                     suppressed ? "bg-yellow-500/20 text-yellow-500" : "bg-emerald-500/20 text-emerald-500"
                                   }`}
                                   title={suppressed ? "Auto-suppressed duplicate" : e.dedupe_override ? "Admin override — counts" : "Primary entry"}
@@ -603,12 +613,12 @@ const ContestSignups = () => {
                 <>
                   <hr className="border-border" />
                   <p className="text-xs uppercase tracking-wider text-primary font-display">Event Details</p>
-                  <div>Type: {inquiries[detail.id].event_type || "—"}</div>
-                  <div>Date: {inquiries[detail.id].event_date || "—"}</div>
-                  <div>Venue: {inquiries[detail.id].venue_location || "—"}</div>
-                  <div>Guests: {inquiries[detail.id].guest_count ?? "—"}</div>
-                  {inquiries[detail.id].special_requests && (
-                    <div className="text-muted-foreground italic">"{inquiries[detail.id].special_requests}"</div>
+                  <div>Type: {inquiries[detail.id]?.event_type || "—"}</div>
+                  <div>Date: {inquiries[detail.id]?.event_date || "—"}</div>
+                  <div>Venue: {inquiries[detail.id]?.venue_location || "—"}</div>
+                  <div>Guests: {inquiries[detail.id]?.guest_count ?? "—"}</div>
+                  {inquiries[detail.id]?.special_requests && (
+                    <div className="text-muted-foreground italic">"{inquiries[detail.id]?.special_requests}"</div>
                   )}
                 </>
               )}

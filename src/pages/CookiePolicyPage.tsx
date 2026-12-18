@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft } from "lucide-react";
 
 // TEMPLATE — not legal advice. Have a lawyer review before relying on it.

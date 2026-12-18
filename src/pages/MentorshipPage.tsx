@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { z } from "zod";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -460,12 +460,12 @@ const MentorshipPage = () => {
                     <div>
                       <Label htmlFor="firstName">First Name *</Label>
                       <Input id="firstName" name="firstName" required maxLength={60} />
-                      {errors.firstName && <p className="text-xs text-destructive mt-1">{errors.firstName}</p>}
+                      {errors["firstName"] && <p className="text-xs text-destructive mt-1">{errors["firstName"]}</p>}
                     </div>
                     <div>
                       <Label htmlFor="lastName">Last Name *</Label>
                       <Input id="lastName" name="lastName" required maxLength={60} />
-                      {errors.lastName && <p className="text-xs text-destructive mt-1">{errors.lastName}</p>}
+                      {errors["lastName"] && <p className="text-xs text-destructive mt-1">{errors["lastName"]}</p>}
                     </div>
                   </div>
 
@@ -473,12 +473,12 @@ const MentorshipPage = () => {
                     <div>
                       <Label htmlFor="email">Email *</Label>
                       <Input id="email" name="email" type="email" required maxLength={255} />
-                      {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
+                      {errors["email"] && <p className="text-xs text-destructive mt-1">{errors["email"]}</p>}
                     </div>
                     <div>
                       <Label htmlFor="phone">Phone *</Label>
                       <Input id="phone" name="phone" type="tel" required maxLength={30} />
-                      {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone}</p>}
+                      {errors["phone"] && <p className="text-xs text-destructive mt-1">{errors["phone"]}</p>}
                     </div>
                   </div>
 
@@ -495,7 +495,7 @@ const MentorshipPage = () => {
                       onChange={(e) => setAge(e.target.value)}
                       className="max-w-[140px]"
                     />
-                    {errors.age && <p className="text-xs text-destructive mt-1">{errors.age}</p>}
+                    {errors["age"] && <p className="text-xs text-destructive mt-1">{errors["age"]}</p>}
                   </div>
 
                   {isMinor && (
@@ -529,7 +529,7 @@ const MentorshipPage = () => {
                         </label>
                       ))}
                     </RadioGroup>
-                    {errors.skillLevel && <p className="text-xs text-destructive mt-1">{errors.skillLevel}</p>}
+                    {errors["skillLevel"] && <p className="text-xs text-destructive mt-1">{errors["skillLevel"]}</p>}
                   </div>
 
                   <div>
@@ -561,7 +561,7 @@ const MentorshipPage = () => {
                         ))}
                       </SelectContent>
                     </Select>
-                    {errors.pathway && <p className="text-xs text-destructive mt-1">{errors.pathway}</p>}
+                    {errors["pathway"] && <p className="text-xs text-destructive mt-1">{errors["pathway"]}</p>}
                   </div>
 
                   <div>
@@ -580,7 +580,7 @@ const MentorshipPage = () => {
                         </label>
                       ))}
                     </div>
-                    {errors.genres && <p className="text-xs text-destructive mt-1">{errors.genres}</p>}
+                    {errors["genres"] && <p className="text-xs text-destructive mt-1">{errors["genres"]}</p>}
                   </div>
 
                   <div>

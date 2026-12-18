@@ -92,8 +92,10 @@ function firstName(name: string) {
 function eventLine(lead: LeadLike): string {
   const md = (lead.metadata ?? {}) as Record<string, unknown>;
   const bits: string[] = [];
-  if (typeof md.event_type === "string" && md.event_type) bits.push(md.event_type);
-  if (typeof md.event_date === "string" && md.event_date) bits.push(`on ${md.event_date}`);
+  const eventType = md["event_type"];
+  const eventDate = md["event_date"];
+  if (typeof eventType === "string" && eventType) bits.push(eventType);
+  if (typeof eventDate === "string" && eventDate) bits.push(`on ${eventDate}`);
   return bits.length ? ` (${bits.join(" ")})` : "";
 }
 

@@ -190,10 +190,10 @@ const TestimonialsSection = () => {
         />
         <div className="grid gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
-            <ReviewCard review={first} featured />
+            {first && <ReviewCard review={first} featured />}
           </div>
-          <ReviewCard review={second} />
-          <ReviewCard review={third} />
+          {second && <ReviewCard review={second} />}
+          {third && <ReviewCard review={third} />}
         </div>
         <details className="mt-6 rounded-2xl border border-border bg-card">
           <summary className="cursor-pointer min-h-[52px] flex items-center px-6 font-semibold text-foreground">

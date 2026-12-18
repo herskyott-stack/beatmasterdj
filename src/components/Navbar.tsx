@@ -1,7 +1,7 @@
 import { Menu, X, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +47,7 @@ const Navbar = () => {
         aria-label="Main"
         className={cn(
           "fixed top-0 left-0 right-0 z-50 bg-background/95 transition-shadow duration-200",
-          scrolled || isOpen ? "border-b border-border shadow-sm" : "border-b border-transparent"
+          scrolled || isOpen ? "border-b border-border shadow-xs" : "border-b border-transparent"
         )}
       >
         <div className="container mx-auto px-4 xl:px-6">

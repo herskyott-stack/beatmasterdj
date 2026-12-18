@@ -25,7 +25,7 @@ const SUPABASE_PUBLISHABLE_KEY =
 // no-op stub that behaves like a logged-out client against an empty
 // database, so a missing key can never blank the whole site again.
 
-type AnyRecord = Record<string, any>;
+type AnyRecord = any;
 
 const EMPTY_LIST = { data: [] as any[], error: null };
 const EMPTY_SINGLE = { data: null, error: null };

@@ -1,7 +1,7 @@
 import { Sparkles, Camera, Clock, Mic, Wind, Plus, Info } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "@/hooks/use-toast";
 
@@ -125,7 +125,7 @@ const BookingAddons = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
                   {imageCredit && (
-                    <span className="absolute bottom-2 left-2 right-2 text-[0.6875rem] leading-tight text-white bg-black/70 px-2 py-0.5 rounded">
+                    <span className="absolute bottom-2 left-2 right-2 text-[0.6875rem] leading-tight text-white bg-black/70 px-2 py-0.5 rounded-[0.25rem]">
                       {imageCredit}
                     </span>
                   )}

@@ -49,12 +49,18 @@ const StudentAccessManager = () => {
         .from("lesson_access")
         .update({ is_active: on })
         .eq("user_id", userId);
-      if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+      if (error) {
+        toast({ title: "Error", description: error.message, variant: "destructive" });
+        return;
+      }
     } else {
       const { error } = await supabase
         .from("lesson_access")
-        .insert({ user_id: userId, is_active: on, granted_by: adminId });
-      if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+        .insert({ user_id: userId, is_active: on, granted_by: adminId ?? null });
+      if (error) {
+        toast({ title: "Error", description: error.message, variant: "destructive" });
+        return;
+      }
     }
     toast({ title: on ? "Access granted" : "Access revoked" });
     load();

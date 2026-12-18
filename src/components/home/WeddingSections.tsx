@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Check, Minus, Phone, Mail, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
@@ -45,7 +45,7 @@ export const Hero = () => (
           height={335}
           loading="eager"
           decoding="async"
-          {...{ fetchpriority: "high" }}
+          fetchPriority="high"
           className="w-full aspect-[3/2] object-cover md:rounded-2xl"
         />
         <figcaption className="px-5 md:px-0 mt-2 text-xs text-muted-foreground">{YASH}</figcaption>
@@ -234,7 +234,7 @@ export const WeddingPackages = () => (
       align="left"
     />
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-      {packageData.weddings.map((pkg) => {
+      {(packageData["weddings"] ?? []).map((pkg) => {
         const [hours, ceremony, cocktail, visuals] = ROWS[pkg.name] ?? ["", false, false, false];
         return (
           <article
@@ -372,7 +372,7 @@ const QUIET = [
   ["/packages/av", "AV & lighting"],
   ["/packages/edm", "Festival & Party Nights"],
   ["/mentorship", "DJ mentorship"],
-];
+] as const;
 export const CorporateBand = () => (
   <Section id="corporate" className="bg-secondary/50">
     <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -395,7 +395,7 @@ export const CorporateBand = () => (
           The same polish for your company — most recently Desert Oasis at Nature Nocturne, Canadian Museum of Nature.
         </p>
         <ul className="mt-4 grid grid-cols-2 gap-2">
-          {packageData.corporate.map((p) => (
+          {(packageData["corporate"] ?? []).map((p) => (
             <li key={p.name} className="rounded-xl bg-card border border-border px-4 py-3">
               <span className="block text-sm text-muted-foreground">{p.name}</span>
               <span className="font-semibold text-foreground">{p.price}</span>{" "}

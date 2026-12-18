@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { AlertTriangle, Check, CheckCircle2, Send } from "lucide-react";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";

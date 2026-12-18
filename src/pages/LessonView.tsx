@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useLessonAccess } from "@/hooks/useLessonAccess";
 import { Card, CardContent } from "@/components/ui/card";
@@ -201,7 +201,7 @@ const LessonView = () => {
                         prose-strong:text-foreground
                         prose-a:text-primary hover:prose-a:text-primary/80 prose-a:underline
                         prose-ul:text-muted-foreground prose-li:my-1
-                        prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
+                        prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-[0.25rem] prose-code:before:content-none prose-code:after:content-none">
                         <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                           a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
                         }}>

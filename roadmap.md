@@ -7,3 +7,5 @@
 - [x] Verify desktop and phone layouts, routes, signed-in admin visibility, and runtime errors.
 - [x] Clarify the GitHub connection path for all projects.
 - [x] Restore the backend connection and prevent missing settings from causing a blank screen.
+- [x] Upgrade the project to TanStack Start.
+- [ ] Build the iPhone and Android app (same branding, packages, reviews and booking flow) — next step now that the upgrade is done.

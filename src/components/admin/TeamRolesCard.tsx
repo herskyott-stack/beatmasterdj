@@ -22,7 +22,7 @@ const ROLE_LABELS: Record<RoleValue, string> = {
   assistant: "Assistant (view only)",
 };
 
-type RoleRow = { id: string; user_id: string; role: string; email?: string };
+type RoleRow = { id: string; user_id: string; role: string; email?: string | undefined };
 
 /** Owner-only panel for granting staff roles by client/account email. */
 const TeamRolesCard = () => {
@@ -63,7 +63,7 @@ const TeamRolesCard = () => {
       .ilike("email", clean)
       .maybeSingle();
 
-    if (!profile) {
+    if (!profile?.user_id) {
       setBusy(false);
       toast({
         title: "No account found",

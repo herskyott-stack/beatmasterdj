@@ -5,7 +5,7 @@ import { Download, Smartphone, Monitor, Apple, Share, Plus, CheckCircle, Externa
 import { usePWAInstall } from "@/hooks/usePWAInstall";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 const InstallPage = () => {
   const { isInstallable, isInstalled, isIOS, installApp } = usePWAInstall();

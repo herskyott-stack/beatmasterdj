@@ -1,0 +1,94 @@
+{
+  "functions": [
+    {
+      "name": "auth-email-hook",
+      "classification": "webhook receiver",
+      "signal": "called by the auth email system; verifies webhook signature",
+      "outcome": "left"
+    },
+    {
+      "name": "check-dns-status",
+      "classification": "internal-only",
+      "signal": "called from src/pages/admin/EmailStatus.tsx only",
+      "outcome": "migrated"
+    },
+    {
+      "name": "create-payment",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared managed-email module (_shared/transactional-email-templates, Deno npm: specifiers) shared with scheduled senders",
+      "outcome": "left"
+    },
+    {
+      "name": "generate-lesson-quizzes",
+      "classification": "unknown",
+      "signal": "no internal call sites",
+      "outcome": "left"
+    },
+    {
+      "name": "handle-email-events",
+      "classification": "webhook receiver",
+      "signal": "verifies email-event webhook",
+      "outcome": "left"
+    },
+    {
+      "name": "preview-transactional-email",
+      "classification": "unknown",
+      "signal": "no internal call sites; called by the platform",
+      "outcome": "left"
+    },
+    {
+      "name": "push-to-planner",
+      "classification": "cron target",
+      "signal": "called from Postgres triggers via net.http_post in supabase/migrations",
+      "outcome": "left"
+    },
+    {
+      "name": "retry-failed-emails",
+      "classification": "unknown",
+      "signal": "no internal call sites; scheduled outside the repo",
+      "outcome": "left"
+    },
+    {
+      "name": "send-contest-email",
+      "classification": "cron target",
+      "signal": "cron.schedule contest-drip-followups in supabase/migrations",
+      "outcome": "left"
+    },
+    {
+      "name": "send-event-reminder",
+      "classification": "unknown",
+      "signal": "no internal call sites; scheduled outside the repo",
+      "outcome": "left"
+    },
+    {
+      "name": "send-music-notification",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared managed-email module (_shared/transactional-email-templates, Deno npm: specifiers) shared with scheduled senders",
+      "outcome": "left"
+    },
+    {
+      "name": "send-test-email",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared managed-email module (_shared/transactional-email-templates, Deno npm: specifiers) shared with scheduled senders",
+      "outcome": "left"
+    },
+    {
+      "name": "submit-contest-entry",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared managed-email module (_shared/transactional-email-templates, Deno npm: specifiers) shared with scheduled senders",
+      "outcome": "left"
+    },
+    {
+      "name": "sync-planner-data",
+      "classification": "webhook receiver",
+      "signal": "verifies x-sync-secret from the external Vibe Planner app",
+      "outcome": "left"
+    },
+    {
+      "name": "verify-booking-payment",
+      "classification": "Deno-only dependency",
+      "signal": "imports the shared managed-email module (_shared/transactional-email-templates, Deno npm: specifiers) shared with scheduled senders",
+      "outcome": "left"
+    }
+  ]
+}

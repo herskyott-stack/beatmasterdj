@@ -41,7 +41,10 @@ const HomeMediaManager = () => {
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return toast({ title: "Not signed in", variant: "destructive" });
+    if (!user) {
+      toast({ title: "Not signed in", variant: "destructive" });
+      return;
+    }
 
     setUploading(true);
     const nextOrder = (items[items.length - 1]?.display_order ?? -1) + 1;
@@ -96,7 +99,10 @@ const HomeMediaManager = () => {
       .from("home_media")
       .update({ title: it.title, caption: it.caption })
       .eq("id", it.id);
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     toast({ title: "Saved" });
   };
 
@@ -105,6 +111,7 @@ const HomeMediaManager = () => {
     const swapIdx = idx + dir;
     if (swapIdx < 0 || swapIdx >= items.length) return;
     const other = items[swapIdx];
+    if (!other) return;
     await supabase.from("home_media").update({ display_order: other.display_order }).eq("id", it.id);
     await supabase.from("home_media").update({ display_order: it.display_order }).eq("id", other.id);
     load();

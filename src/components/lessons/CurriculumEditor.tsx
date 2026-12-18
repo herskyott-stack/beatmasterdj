@@ -44,8 +44,7 @@ const CurriculumEditor = () => {
       .order("lesson_number");
     const grouped: Record<string, Lesson[]> = {};
     (ls || []).forEach((l: any) => {
-      grouped[l.module_id] = grouped[l.module_id] || [];
-      grouped[l.module_id].push(l);
+      (grouped[l.module_id] ||= []).push(l);
     });
     setLessonsByModule(grouped);
     setLoading(false);
@@ -62,7 +61,10 @@ const CurriculumEditor = () => {
       .from("lesson_modules")
       .update({ title: m.title, description: m.description })
       .eq("id", m.id);
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     toast({ title: "Saved", description: `Module ${m.module_number} updated.` });
   };
 
@@ -74,14 +76,17 @@ const CurriculumEditor = () => {
       title: `Lesson ${list.length + 1} — New`,
       description: "",
     });
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     load();
   };
 
   const updateLesson = (id: string, moduleId: string, patch: Partial<Lesson>) => {
     setLessonsByModule((s) => ({
       ...s,
-      [moduleId]: s[moduleId].map((l) => l.id === id ? { ...l, ...patch } : l),
+      [moduleId]: (s[moduleId] ?? []).map((l) => l.id === id ? { ...l, ...patch } : l),
     }));
   };
 
@@ -98,7 +103,10 @@ const CurriculumEditor = () => {
         lesson_number: l.lesson_number,
       })
       .eq("id", l.id);
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     toast({ title: "Saved", description: `Lesson updated.` });
     load();
   };

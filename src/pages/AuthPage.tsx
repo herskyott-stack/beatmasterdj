@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,7 +63,7 @@ const AuthPage = () => {
       if (err instanceof z.ZodError) {
         toast({
           title: "Validation Error",
-          description: err.errors[0].message,
+          description: err.errors[0]?.message,
           variant: "destructive",
         });
         return;
@@ -100,7 +100,7 @@ const AuthPage = () => {
       if (err instanceof z.ZodError) {
         toast({
           title: "Validation Error",
-          description: err.errors[0].message,
+          description: err.errors[0]?.message,
           variant: "destructive",
         });
         return;

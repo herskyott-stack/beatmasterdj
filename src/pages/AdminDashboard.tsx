@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -167,7 +167,7 @@ const AdminDashboard = forwardRef<HTMLDivElement>((_, ref) => {
 
     const { error } = await supabase
       .from("profiles")
-      .update({ [field]: value })
+      .update(field === "payment_status" ? { payment_status: value } : { payment_method: value })
       .eq("id", profileId);
 
     if (error) {

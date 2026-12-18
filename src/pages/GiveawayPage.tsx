@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { CheckCircle2, Sparkles, AlertTriangle, Check, Instagram, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
@@ -88,7 +88,7 @@ const GiveawayPage = () => {
   const submitStep1 = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = entrySchema.safeParse(form);
-    if (!parsed.success) { toast.error(parsed.error.errors[0].message); return; }
+    if (!parsed.success) { toast.error(parsed.error.errors[0]?.message ?? "Please check the form"); return; }
     setStep(2);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -96,7 +96,7 @@ const GiveawayPage = () => {
   const submitStep2 = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = inquirySchema.safeParse(form);
-    if (!parsed.success) { toast.error(parsed.error.errors[0].message); return; }
+    if (!parsed.success) { toast.error(parsed.error.errors[0]?.message ?? "Please check the form"); return; }
     const pkg = getPackageById(parsed.data.packageId);
     if (!pkg) { toast.error("Invalid package selection"); return; }
 

@@ -1,7 +1,7 @@
 import { Check, Star, ArrowLeft } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, useParams, Link } from "@/lib/router-compat";
 import { useCart } from "@/contexts/CartContext";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
@@ -720,7 +720,9 @@ const PackagesPage = () => {
         {/* Real performance photos — per category (weddings gets a second personality row) */}
         {category &&
           realPhotoStrips[category] &&
-          [realPhotoStrips[category], ...(category === "weddings" ? [realPhotoStrips.weddingsVibes] : [])].map(
+          [realPhotoStrips[category], ...(category === "weddings" ? [realPhotoStrips["weddingsVibes"]] : [])]
+            .filter((strip) => strip !== undefined)
+            .map(
             (strip, si) => (
               <div key={si} className="container mx-auto px-4 mb-16">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-2 text-center">
@@ -732,7 +734,7 @@ const PackagesPage = () => {
                     <div key={i} className="relative rounded-xl overflow-hidden aspect-[4/3]">
                       <img src={photo.src} alt={strip.alt} loading="lazy" decoding="async" className="w-full h-full object-cover image-zoom" />
                       {photo.credit && (
-                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded backdrop-blur-sm">
+                        <span className="absolute bottom-2 right-2 text-xs text-white bg-black/70 px-2 py-1 rounded-[0.25rem] backdrop-blur-xs">
                           {photo.credit}
                         </span>
                       )}

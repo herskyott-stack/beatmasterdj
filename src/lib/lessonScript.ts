@@ -47,7 +47,7 @@ function notesToSpoken(notes: string): string {
     // Headings → section pause
     const h = line.match(/^(#{1,6})\s+(.*)$/);
     if (h) {
-      const text = stripInline(h[2]);
+      const text = stripInline(h[2] ?? "");
       if (text) out.push(`\nLet's talk about ${text}.\n`);
       bulletIdx = 0;
       continue;
@@ -56,7 +56,7 @@ function notesToSpoken(notes: string): string {
     // Bullets / numbered
     const b = line.match(/^\s*(?:[-*+]|\d+\.)\s+(.*)$/);
     if (b) {
-      const text = stripInline(b[1]);
+      const text = stripInline(b[1] ?? "");
       if (!text) continue;
       const prefix = bulletIdx < ordinals.length ? ordinals[bulletIdx] : `Next`;
       out.push(`${prefix}, ${text}.`);
@@ -67,7 +67,7 @@ function notesToSpoken(notes: string): string {
     // Block quote
     const q = line.match(/^\s*>\s?(.*)$/);
     if (q) {
-      out.push(stripInline(q[1]));
+      out.push(stripInline(q[1] ?? ""));
       continue;
     }
 

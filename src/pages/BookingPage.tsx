@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCart } from "@/contexts/CartContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PromoSection from "@/components/PromoSection";
@@ -532,7 +532,7 @@ const BookingPage = () => {
                 <TabsTrigger
                   key={category}
                   value={category}
-                  className="uppercase tracking-wider px-6 py-3 rounded-full border border-border bg-card/50 backdrop-blur-sm text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent transition-all duration-300"
+                  className="uppercase tracking-wider px-6 py-3 rounded-full border border-border bg-card/50 backdrop-blur-xs text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent transition-all duration-300"
                 >
                   {category}
                 </TabsTrigger>

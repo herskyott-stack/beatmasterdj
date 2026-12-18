@@ -19,10 +19,12 @@ const LessonVideoUploader = ({ lessonId, currentPath, onChange }: Props) => {
   const handleUpload = async (file: File | null) => {
     if (!file) return;
     if (!file.type.startsWith("video/")) {
-      return toast({ title: "Not a video", description: "Please choose an MP4 or WebM file.", variant: "destructive" });
+      toast({ title: "Not a video", description: "Please choose an MP4 or WebM file.", variant: "destructive" });
+      return;
     }
     if (file.size > MAX_BYTES) {
-      return toast({ title: "Too large", description: "Max 200 MB for direct video upload. Use YouTube for longer files.", variant: "destructive" });
+      toast({ title: "Too large", description: "Max 200 MB for direct video upload. Use YouTube for longer files.", variant: "destructive" });
+      return;
     }
     setUploading(true);
     const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -37,7 +39,8 @@ const LessonVideoUploader = ({ lessonId, currentPath, onChange }: Props) => {
       .upload(path, file, { contentType: file.type, upsert: false });
     if (upErr) {
       setUploading(false);
-      return toast({ title: "Upload failed", description: upErr.message, variant: "destructive" });
+      toast({ title: "Upload failed", description: upErr.message, variant: "destructive" });
+      return;
     }
     const { error: dbErr } = await supabase
       .from("lesson_lessons")
@@ -45,7 +48,10 @@ const LessonVideoUploader = ({ lessonId, currentPath, onChange }: Props) => {
       .eq("id", lessonId);
     setUploading(false);
     if (inputRef.current) inputRef.current.value = "";
-    if (dbErr) return toast({ title: "Save failed", description: dbErr.message, variant: "destructive" });
+    if (dbErr) {
+      toast({ title: "Save failed", description: dbErr.message, variant: "destructive" });
+      return;
+    }
     onChange(path);
     toast({ title: "Video uploaded", description: "Students will see your uploaded video instead of YouTube." });
   };

@@ -1,5 +1,5 @@
 import { useFX } from "@/contexts/FXContext";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { useEffect, useState } from "react";
 
 const VinylSpinner = () => {

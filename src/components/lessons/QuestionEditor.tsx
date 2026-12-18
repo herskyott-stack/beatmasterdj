@@ -46,8 +46,7 @@ const QuestionEditor = ({ lessonId }: { lessonId: string }) => {
         .order("display_order");
       const grouped: Record<string, Answer[]> = {};
       (as || []).forEach((a: any) => {
-        grouped[a.question_id] = grouped[a.question_id] || [];
-        grouped[a.question_id].push(a);
+        (grouped[a.question_id] ||= []).push(a);
       });
       setAnswers(grouped);
     } else {
@@ -70,7 +69,10 @@ const QuestionEditor = ({ lessonId }: { lessonId: string }) => {
       })
       .select()
       .single();
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     // Add 4 default answers
     await supabase.from("lesson_answers").insert([
       { question_id: data.id, answer_text: "Option A", is_correct: true, display_order: 1 },
@@ -91,7 +93,10 @@ const QuestionEditor = ({ lessonId }: { lessonId: string }) => {
         question_order: q.question_order,
       })
       .eq("id", q.id);
-    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
     toast({ title: "Saved", description: "Question updated." });
   };
 
@@ -221,7 +226,7 @@ const QuestionEditor = ({ lessonId }: { lessonId: string }) => {
                         onChange={(e) =>
                           setAnswers((s) => ({
                             ...s,
-                            [q.id]: s[q.id].map((x) => x.id === a.id ? { ...x, answer_text: e.target.value } : x),
+                            [q.id]: (s[q.id] ?? []).map((x) => x.id === a.id ? { ...x, answer_text: e.target.value } : x),
                           }))
                         }
                         onBlur={() => saveAnswer(a)}

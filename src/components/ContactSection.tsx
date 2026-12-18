@@ -49,7 +49,7 @@ const handleInquirySubmit = async (event: FormEvent<HTMLFormElement>) => {
 };
 
 const inputClasses =
-  "w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all";
+  "w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary transition-all";
 
 const ContactSection = () => {
   const ref = useRevealOnScroll<HTMLElement>();

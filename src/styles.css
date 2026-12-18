@@ -1,0 +1,387 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+/* ============================================================
+   Beatmaster DJ — bright wedding design system (Dec 12, 2026)
+   Ivory #FFFBF6 · warm charcoal #2E241B · blush #EAD9C8 bands ·
+   decorative gold #B9975B (hairlines/large only, 2.67:1 — never
+   body text, prices or buttons) · action bronze #7A5C2E (~6:1).
+   Fraunces for h1/h2, Inter for everything else (loaded in the
+   head() of src/routes/__root.tsx).
+
+   Tokens are stored as raw HSL triplets (as before the move to
+   Tailwind v4) because components also read them as
+   hsl(var(--token)); @theme inline wraps them for utilities.
+   ============================================================ */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  /* Small text never below 14px (xs was 12px). */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65rem;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  --color-gold: hsl(var(--gold));
+  --color-blush: hsl(var(--blush));
+  --color-sage: hsl(var(--sage));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-ring-offset-background: hsl(var(--background));
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-scale-in: scale-in 0.4s ease-out forwards;
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Centered container, 2rem gutters, capped at 1400px (as in the old Tailwind config). */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  max-width: none !important;
+  @media (width >= 1400px) {
+    max-width: 1400px !important;
+  }
+}
+
+:root {
+  --background: 33 100% 98%;        /* ivory #FFFBF6 */
+  --foreground: 28 26% 14%;         /* warm charcoal #2E241B */
+
+  --card: 0 0% 100%;
+  --card-foreground: 28 26% 14%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 28 26% 14%;
+
+  --primary: 36 45% 33%;            /* action bronze #7A5C2E */
+  --primary-foreground: 33 100% 98%;
+
+  --secondary: 30 47% 85%;          /* blush #EAD9C8 */
+  --secondary-foreground: 28 26% 14%;
+
+  --muted: 33 50% 94%;
+  --muted-foreground: 28 15% 32%;   /* ~8:1 on ivory */
+
+  --accent: 30 47% 90%;
+  --accent-foreground: 28 26% 14%;
+
+  --destructive: 4 76% 40%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 32 32% 84%;
+  --input: 32 25% 72%;
+  --ring: 36 45% 33%;
+
+  --radius: 0.75rem;
+
+  --gold: 38 39% 54%;               /* decorative only */
+  --blush: 30 47% 85%;
+  --sage: 96 11% 49%;               /* decorative only */
+
+  /* Kept for legacy surfaces (admin etc.) that reference them */
+  --gradient-primary: linear-gradient(135deg, hsl(36 45% 33%) 0%, hsl(36 45% 26%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(36 45% 33%) 0%, hsl(28 26% 14%) 100%);
+  --gradient-dark: linear-gradient(180deg, hsl(33 100% 98%) 0%, hsl(33 50% 94%) 100%);
+
+  --shadow-card: 0 10px 30px -18px hsl(28 26% 14% / 0.35);
+  --shadow-lift: 0 16px 40px -20px hsl(28 26% 14% / 0.4);
+
+  /* Template defaults for the unused sidebar and chart primitives. */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+@layer base {
+  /* The one dark warm-charcoal band (final CTA + footer). Re-points the
+     tokens so token-based text stays readable inside it. */
+  .band-dark {
+    --background: 28 26% 14%;
+    --foreground: 33 100% 98%;
+    --card: 28 22% 19%;
+    --card-foreground: 33 100% 98%;
+    --muted: 28 20% 22%;
+    --muted-foreground: 33 30% 84%;
+    --border: 28 15% 32%;
+    --input: 28 15% 45%;
+    --primary: 33 100% 98%;
+    --primary-foreground: 28 26% 14%;
+    --ring: 38 39% 54%;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Tailwind v4 dropped the pointer cursor on buttons; keep the old behaviour. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    @apply overflow-x-hidden;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: hsl(var(--secondary));
+    color: hsl(28 26% 14%);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.55;
+  }
+
+  h1, h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+  }
+
+  h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  p {
+    color: hsl(var(--muted-foreground));
+  }
+
+  input, textarea, select {
+    font-size: max(16px, 1em);
+  }
+
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply text-primary;
+  }
+
+  .gradient-text-secondary {
+    @apply text-primary;
+  }
+
+  .glass-card {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Former dark frosted-glass surfaces, now plain light cards. */
+  .glass-v22 {
+    @apply bg-card border border-border;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-v22-hero {
+    @apply bg-card border border-border;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-v22-lift {
+    transition: box-shadow 0.2s ease;
+  }
+  .glass-v22-lift:hover {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  /* Decorative gold hairline */
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: hsl(var(--gold) / 0.6);
+  }
+
+  /* Comfortable reading width for body copy */
+  .measure {
+    max-width: 65ch;
+  }
+}
+
+@layer utilities {
+  /* Section reveal on scroll (paired with useRevealOnScroll): once,
+     short, small translate; off for reduced motion. */
+  .bass-drop {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  }
+  .bass-drop-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger-fade-in > * {
+    animation: fade-in 0.25s ease-out both;
+  }
+
+
+  .animate-slide-up {
+    animation: fade-in 0.3s ease-out both;
+  }
+
+  .menu-link-in {
+    animation: fade-in 0.2s ease-out both;
+  }
+
+  .featured-edge {
+    position: relative;
+  }
+  .featured-edge::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: hsl(var(--gold));
+  }
+
+  .lift-hover {
+    transition: box-shadow 0.2s ease;
+  }
+  .lift-hover:hover {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .image-zoom {
+    transition: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bass-drop {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .stagger-fade-in > *,
+    .animate-slide-up,
+    .menu-link-in {
+      animation: none;
+    }
+  }
+}
+
+/* Hide the Lovable badge on every site (Jake's standing rule, 2026-10-16) */
+#lovable-badge {
+  display: none !important;
+}

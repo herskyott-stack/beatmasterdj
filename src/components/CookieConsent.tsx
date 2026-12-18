@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 const KEY = "beatmaster-cookie-consent";
 
@@ -37,7 +37,7 @@ const CookieConsent = () => {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"
-      className="fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-2xl rounded-2xl border border-border bg-card p-5 shadow-2xl backdrop-blur"
+      className="fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-2xl rounded-2xl border border-border bg-card p-5 shadow-2xl backdrop-blur-sm"
     >
       <p className="text-sm leading-relaxed text-foreground">
         <strong className="font-semibold text-foreground">A quick word on cookies.</strong>{" "}

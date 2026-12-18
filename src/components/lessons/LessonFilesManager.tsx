@@ -40,7 +40,10 @@ const LessonFilesManager = ({ lessonId }: { lessonId: string }) => {
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return toast({ title: "Not signed in", variant: "destructive" });
+    if (!user) {
+      toast({ title: "Not signed in", variant: "destructive" });
+      return;
+    }
 
     setUploading(true);
     for (const file of Array.from(fileList)) {
@@ -80,7 +83,10 @@ const LessonFilesManager = ({ lessonId }: { lessonId: string }) => {
     const { data, error } = await supabase.storage
       .from("lesson-files")
       .createSignedUrl(f.file_path, 60);
-    if (error || !data) return toast({ title: "Error", description: error?.message, variant: "destructive" });
+    if (error || !data) {
+      toast({ title: "Error", description: error?.message, variant: "destructive" });
+      return;
+    }
     window.open(data.signedUrl, "_blank");
   };
 

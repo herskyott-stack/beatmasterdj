@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Button } from "@/components/ui/button";
@@ -166,7 +166,8 @@ const ClientPortal = () => {
     }
 
     if (data) {
-      setMusicRequests([data[0], ...musicRequests]);
+      const added = data[0];
+      if (added) setMusicRequests([added, ...musicRequests]);
       setNewSong("");
       setNewArtist("");
       setNewNotes("");
@@ -198,8 +199,8 @@ const ClientPortal = () => {
         return {
           user_id: user.id,
           request_type: activeTab,
-          song_title: dashSplit[1].trim(),
-          artist: dashSplit[0].trim(),
+          song_title: (dashSplit[1] ?? "").trim(),
+          artist: (dashSplit[0] ?? "").trim(),
           notes: null,
         };
       }
@@ -209,8 +210,8 @@ const ClientPortal = () => {
         return {
           user_id: user.id,
           request_type: activeTab,
-          song_title: bySplit[0].trim(),
-          artist: bySplit[1].trim(),
+          song_title: (bySplit[0] ?? "").trim(),
+          artist: (bySplit[1] ?? "").trim(),
           notes: null,
         };
       }
@@ -544,10 +545,10 @@ const ClientPortal = () => {
                           <div className="text-center py-8 text-sm">
                             <Music className="w-8 h-8 mx-auto mb-2 text-muted-foreground opacity-50" />
                             <p className="font-medium text-foreground/80 mb-1">
-                              {EMPTY_LIST_COPY[activeTab].title}
+                              {EMPTY_LIST_COPY[activeTab]?.title}
                             </p>
                             <p className="text-muted-foreground">
-                              {EMPTY_LIST_COPY[activeTab].body}
+                              {EMPTY_LIST_COPY[activeTab]?.body}
                             </p>
                           </div>
                         ) : (

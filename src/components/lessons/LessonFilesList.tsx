@@ -36,7 +36,10 @@ const LessonFilesList = ({ lessonId }: { lessonId: string }) => {
     const { data, error } = await supabase.storage
       .from("lesson-files")
       .createSignedUrl(f.file_path, 60);
-    if (error || !data) return toast({ title: "Error", description: error?.message, variant: "destructive" });
+    if (error || !data) {
+      toast({ title: "Error", description: error?.message, variant: "destructive" });
+      return;
+    }
     window.open(data.signedUrl, "_blank");
   };
 
