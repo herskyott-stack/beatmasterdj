@@ -24,10 +24,10 @@ import {
   type EmailDraftKey,
   type LeadPricing,
 } from "@/lib/djPackages";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 type Lead = Database["public"]["Tables"]["leads"]["Row"];
-type Meta = Record<string, unknown>;
+type Meta = Record<string, Json>;
 
 const STATUSES = ["New", "Contacted", "Confirmed", "Booked", "Lost"] as const;
 
@@ -148,7 +148,15 @@ const LeadsEmailPipeline = () => {
   };
 
   const draft = useMemo(
-    () => (selected ? buildEmailDraft(draftKey, selected, pkg, pricing) : null),
+    () =>
+      selected
+        ? buildEmailDraft(
+            draftKey,
+            { ...selected, metadata: (selected.metadata ?? {}) as Meta },
+            pkg,
+            pricing,
+          )
+        : null,
     [selected, draftKey, pkg, pricing],
   );
   const sentMap = (selected?.metadata as Meta | null)?.emails_sent as
