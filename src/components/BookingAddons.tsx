@@ -1,4 +1,5 @@
-import { Sparkles, Camera, Clock, Mic, Wind, Plus, Info } from "lucide-react";
+import { Sparkles, Camera, Clock, Mic, Wind, Plus, Info, type LucideIcon } from "lucide-react";
+import { BOOKING_ADDONS } from "@/lib/bookingCatalog";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router-compat";
@@ -7,62 +8,16 @@ import { toast } from "@/hooks/use-toast";
 
 import { getAddonById } from "@/data/addons";
 
-const addons = [
-  {
-    id: "cold-sparklers",
-    icon: Sparkles,
-    name: "Cold Sparklers",
-    price: 300,
-    priceDisplay: "$300",
-    description: "Stunning indoor-safe sparkler fountains for grand entrances, first dances, or finale moments.",
-    popular: true,
-  },
-  {
-    id: "photo-booth-basic",
-    icon: Camera,
-    name: "Photo Booth (No Prints)",
-    price: 750,
-    priceDisplay: "$750",
-    description: "Premium photo booth with props and custom backdrops. Digital copies only.",
-    popular: false,
-  },
-  {
-    id: "photo-booth-prints",
-    icon: Camera,
-    name: "Photo Booth (Unlimited Prints)",
-    price: 900,
-    priceDisplay: "$900",
-    description: "Premium photo booth with props, custom backdrops, and unlimited instant prints for your guests.",
-    popular: true,
-  },
-  {
-    id: "extra-hours",
-    icon: Clock,
-    name: "Extra Hours (x2)",
-    price: 400,
-    priceDisplay: "$400",
-    description: "Extend the party! Add 2 additional hours of DJ service to keep the dance floor going.",
-    popular: false,
-  },
-  {
-    id: "karaoke",
-    icon: Mic,
-    name: "Karaoke Package",
-    price: 350,
-    priceDisplay: "$350",
-    description: "Full karaoke setup with thousands of songs, lyrics display, and wireless microphones.",
-    popular: false,
-  },
-  {
-    id: "dry-ice",
-    icon: Wind,
-    name: "Dry Ice Effects",
-    price: 250,
-    priceDisplay: "$250",
-    description: "Dramatic low-lying fog effects for first dances, entrances, and special moments.",
-    popular: true,
-  },
-];
+const addonIcons: Record<string, LucideIcon> = {
+  "cold-sparklers": Sparkles,
+  "photo-booth-basic": Camera,
+  "photo-booth-prints": Camera,
+  "extra-hours": Clock,
+  "karaoke": Mic,
+  "dry-ice": Wind,
+};
+
+const addons = BOOKING_ADDONS.map((a) => ({ ...a, icon: addonIcons[a.id] ?? Plus }));
 
 const BookingAddons = () => {
   const { addItem, removeItem, isInCart } = useCart();

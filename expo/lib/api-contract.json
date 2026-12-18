@@ -1,0 +1,394 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createBookingCheckout",
+      "method": "POST",
+      "path": "/api/public/booking-checkout",
+      "file": "src/routes/api/public/booking-checkout.ts",
+      "summary": "Signs the service agreement and opens a Stripe checkout for the 50% deposit.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "addonIds": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200,
+            "format": "email",
+            "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 7,
+            "maxLength": 40
+          },
+          "eventDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "eventTime": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "eventLocation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "eventType": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "agreed": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "packageId",
+          "addonIds",
+          "firstName",
+          "lastName",
+          "email",
+          "phone",
+          "eventDate",
+          "eventLocation",
+          "signature",
+          "agreed"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "checkoutUrl": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "hst": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "deposit": {
+            "type": "number"
+          },
+          "balance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "checkoutUrl",
+          "sessionId",
+          "subtotal",
+          "hst",
+          "total",
+          "deposit",
+          "balance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getBookingPaymentStatus",
+      "method": "GET",
+      "path": "/api/public/booking-status",
+      "file": "src/routes/api/public/booking-status.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "pattern": "^cs_[A-Za-z0-9_]{10,200}$"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "paid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getCatalog",
+      "method": "GET",
+      "path": "/api/public/catalog",
+      "file": "src/routes/api/public/catalog.ts",
+      "summary": "Packages, add-ons and deposit rules: the same ones the website sells.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "packages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "features": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "featured": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "price",
+                      "description",
+                      "features",
+                      "featured"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "packages"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "addons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "popular": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "price",
+                "description",
+                "popular"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "hstRate": {
+            "type": "number"
+          },
+          "depositRate": {
+            "type": "number"
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "phone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "privacyUrl": {
+                "type": "string"
+              },
+              "termsUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "phone",
+              "email",
+              "website",
+              "privacyUrl",
+              "termsUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "categories",
+          "addons",
+          "hstRate",
+          "depositRate",
+          "contact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listReviews",
+      "method": "GET",
+      "path": "/api/public/reviews",
+      "file": "src/routes/api/public/reviews.ts",
+      "summary": "The Google reviews shown on the website, newest first, word for word.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number"
+          },
+          "count": {
+            "type": "number"
+          },
+          "googleUrl": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "paragraphs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "event",
+                "paragraphs"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "rating",
+          "count",
+          "googleUrl",
+          "note",
+          "reviews"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/booking.ts": "sha256:5be14420d2270f9fd17e943c097af09ba4783683f4d092409b46e41ddcd1c9f7",
+    "src/lib/bookingCatalog.ts": "sha256:5ae214474ac2c06f9a585c42ac98f84d97a3e31dc49e4b3bff56fa308cb03288",
+    "src/lib/bookingCheckout.server.ts": "sha256:1d867dca3265a5622120611547852bcc933256e04eeac16ba096d01618285393",
+    "src/lib/reviews.ts": "sha256:c124617da3b3ace20b1fefb3ed39e13d99c1a5f6a36ba786f51387d074b14b57",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/booking-checkout.ts": "sha256:bf9bd26ea38693f1fccba2a9e49cade0cd25562adc98eb4b58a0480d6d7c424f",
+    "src/routes/api/public/booking-status.ts": "sha256:3a32d4501cb06c7263abf87e250543cfecc036d64684dd3d04ec899f9c975021",
+    "src/routes/api/public/catalog.ts": "sha256:f4bec7dc19d2efda81f573d06791d36af489b0d6b7ad0d1ecab7709dde85e87a",
+    "src/routes/api/public/reviews.ts": "sha256:e1e00cd7a955ef1fc179294978ce43ed857d0917924527af38d9f0c4806ab62d",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

@@ -33,6 +33,11 @@ import { Route as AdminPaymentsRouteImport } from './routes/admin/payments'
 import { Route as LessonsIndexRouteImport } from './routes/lessons/index'
 import { Route as PackagesCategoryRouteImport } from './routes/packages/$category'
 import { Route as AdminLessonsIndexRouteImport } from './routes/admin/lessons/index'
+import { Route as ApiPublicBookingCheckoutRouteImport } from './routes/api/public/booking-checkout'
+import { Route as ApiPublicBookingStatusRouteImport } from './routes/api/public/booking-status'
+import { Route as ApiPublicCatalogRouteImport } from './routes/api/public/catalog'
+import { Route as ApiPublicReviewsRouteImport } from './routes/api/public/reviews'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as LessonsModuleIdIndexRouteImport } from './routes/lessons/$moduleId/index'
 import { Route as LessonsModuleIdLessonIdRouteImport } from './routes/lessons/$moduleId/$lessonId'
 import { Route as AdminLessonsRecordIndexRouteImport } from './routes/admin/lessons/record/index'
@@ -158,6 +163,32 @@ const AdminLessonsIndexRoute = AdminLessonsIndexRouteImport.update({
   path: '/admin/lessons/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBookingCheckoutRoute =
+  ApiPublicBookingCheckoutRouteImport.update({
+    id: '/api/public/booking-checkout',
+    path: '/api/public/booking-checkout',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBookingStatusRoute = ApiPublicBookingStatusRouteImport.update({
+  id: '/api/public/booking-status',
+  path: '/api/public/booking-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogRoute = ApiPublicCatalogRouteImport.update({
+  id: '/api/public/catalog',
+  path: '/api/public/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReviewsRoute = ApiPublicReviewsRouteImport.update({
+  id: '/api/public/reviews',
+  path: '/api/public/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsModuleIdIndexRoute = LessonsModuleIdIndexRouteImport.update({
   id: '/lessons/$moduleId/',
   path: '/lessons/$moduleId/',
@@ -204,6 +235,11 @@ export interface FileRoutesByFullPath {
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/lessons/': typeof LessonsIndexRoute
+  '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
+  '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/lessons/$moduleId/$lessonId': typeof LessonsModuleIdLessonIdRoute
   '/admin/lessons/': typeof AdminLessonsIndexRoute
   '/lessons/$moduleId/': typeof LessonsModuleIdIndexRoute
@@ -234,6 +270,11 @@ export interface FileRoutesByTo {
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin': typeof AdminIndexRoute
   '/lessons': typeof LessonsIndexRoute
+  '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
+  '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/lessons/$moduleId/$lessonId': typeof LessonsModuleIdLessonIdRoute
   '/admin/lessons': typeof AdminLessonsIndexRoute
   '/lessons/$moduleId': typeof LessonsModuleIdIndexRoute
@@ -265,6 +306,11 @@ export interface FileRoutesById {
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/lessons/': typeof LessonsIndexRoute
+  '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
+  '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/reviews': typeof ApiPublicReviewsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/lessons/$moduleId/$lessonId': typeof LessonsModuleIdLessonIdRoute
   '/admin/lessons/': typeof AdminLessonsIndexRoute
   '/lessons/$moduleId/': typeof LessonsModuleIdIndexRoute
@@ -297,6 +343,11 @@ export interface FileRouteTypes {
     | '/packages/$category'
     | '/admin/'
     | '/lessons/'
+    | '/api/public/booking-checkout'
+    | '/api/public/booking-status'
+    | '/api/public/catalog'
+    | '/api/public/reviews'
+    | '/api/public/version'
     | '/lessons/$moduleId/$lessonId'
     | '/admin/lessons/'
     | '/lessons/$moduleId/'
@@ -327,6 +378,11 @@ export interface FileRouteTypes {
     | '/packages/$category'
     | '/admin'
     | '/lessons'
+    | '/api/public/booking-checkout'
+    | '/api/public/booking-status'
+    | '/api/public/catalog'
+    | '/api/public/reviews'
+    | '/api/public/version'
     | '/lessons/$moduleId/$lessonId'
     | '/admin/lessons'
     | '/lessons/$moduleId'
@@ -357,6 +413,11 @@ export interface FileRouteTypes {
     | '/packages/$category'
     | '/admin/'
     | '/lessons/'
+    | '/api/public/booking-checkout'
+    | '/api/public/booking-status'
+    | '/api/public/catalog'
+    | '/api/public/reviews'
+    | '/api/public/version'
     | '/lessons/$moduleId/$lessonId'
     | '/admin/lessons/'
     | '/lessons/$moduleId/'
@@ -388,6 +449,11 @@ export interface RootRouteChildren {
   PackagesCategoryRoute: typeof PackagesCategoryRoute
   AdminIndexRoute: typeof AdminIndexRoute
   LessonsIndexRoute: typeof LessonsIndexRoute
+  ApiPublicBookingCheckoutRoute: typeof ApiPublicBookingCheckoutRoute
+  ApiPublicBookingStatusRoute: typeof ApiPublicBookingStatusRoute
+  ApiPublicCatalogRoute: typeof ApiPublicCatalogRoute
+  ApiPublicReviewsRoute: typeof ApiPublicReviewsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   LessonsModuleIdLessonIdRoute: typeof LessonsModuleIdLessonIdRoute
   AdminLessonsIndexRoute: typeof AdminLessonsIndexRoute
   LessonsModuleIdIndexRoute: typeof LessonsModuleIdIndexRoute
@@ -565,6 +631,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLessonsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/booking-checkout': {
+      id: '/api/public/booking-checkout'
+      path: '/api/public/booking-checkout'
+      fullPath: '/api/public/booking-checkout'
+      preLoaderRoute: typeof ApiPublicBookingCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/booking-status': {
+      id: '/api/public/booking-status'
+      path: '/api/public/booking-status'
+      fullPath: '/api/public/booking-status'
+      preLoaderRoute: typeof ApiPublicBookingStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog': {
+      id: '/api/public/catalog'
+      path: '/api/public/catalog'
+      fullPath: '/api/public/catalog'
+      preLoaderRoute: typeof ApiPublicCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reviews': {
+      id: '/api/public/reviews'
+      path: '/api/public/reviews'
+      fullPath: '/api/public/reviews'
+      preLoaderRoute: typeof ApiPublicReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons/$moduleId/': {
       id: '/lessons/$moduleId/'
       path: '/lessons/$moduleId'
@@ -620,6 +721,11 @@ const rootRouteChildren: RootRouteChildren = {
   PackagesCategoryRoute: PackagesCategoryRoute,
   AdminIndexRoute: AdminIndexRoute,
   LessonsIndexRoute: LessonsIndexRoute,
+  ApiPublicBookingCheckoutRoute: ApiPublicBookingCheckoutRoute,
+  ApiPublicBookingStatusRoute: ApiPublicBookingStatusRoute,
+  ApiPublicCatalogRoute: ApiPublicCatalogRoute,
+  ApiPublicReviewsRoute: ApiPublicReviewsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
   LessonsModuleIdLessonIdRoute: LessonsModuleIdLessonIdRoute,
   AdminLessonsIndexRoute: AdminLessonsIndexRoute,
   LessonsModuleIdIndexRoute: LessonsModuleIdIndexRoute,

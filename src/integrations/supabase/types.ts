@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      api_rate_limits: {
+        Row: {
+          bucket: string
+          hits: number
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          hits?: number
+          window_start: string
+        }
+        Update: {
+          bucket?: string
+          hits?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       contest_entries: {
         Row: {
           agreed_to_rules: boolean
@@ -1265,6 +1284,10 @@ export type Database = {
     }
     Functions: {
       bulk_insert_lesson_quizzes: { Args: { _payload: Json }; Returns: number }
+      bump_api_rate_limit: {
+        Args: { p_bucket: string; p_window_seconds: number }
+        Returns: number
+      }
       can_edit_payments: { Args: { _user_id: string }; Returns: boolean }
       has_admin_area_access: { Args: { _user_id: string }; Returns: boolean }
       has_lesson_access: { Args: { _user_id: string }; Returns: boolean }

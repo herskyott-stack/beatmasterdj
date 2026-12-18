@@ -8,4 +8,5 @@
 - [x] Clarify the GitHub connection path for all projects.
 - [x] Restore the backend connection and prevent missing settings from causing a blank screen.
 - [x] Upgrade the project to TanStack Start.
-- [ ] Build the iPhone and Android app (same branding, packages, reviews and booking flow) — next step now that the upgrade is done.
+- [x] Build the iPhone and Android app (packages, reviews, contact and the four-step booking with deposit).
+- [ ] Publish the website so installed phone builds can reach the booking service, then submit the app to the stores (needs paid Apple and Google developer accounts).

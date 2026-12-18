@@ -2,41 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. iOS system colors, with the
-   accents from Apple's increased-contrast set and a darker light muted text so every pairing clears 4.5:1. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Beatmaster DJ: ivory stock,
+   warm charcoal ink, bronze foil for actions, gold foil for stars and hairlines; dark is a candle-lit room. */
 @layer base {
   :root {
-    --background: 242 242 247;
-    --foreground: 0 0 0;
+    --background: 255 251 246;
+    --foreground: 46 36 27;
     --card: 255 255 255;
-    --card-foreground: 0 0 0;
-    --primary: 0 64 221;
-    --primary-foreground: 255 255 255;
-    --secondary: 229 229 234;
-    --secondary-foreground: 0 0 0;
-    --muted: 229 229 234;
-    --muted-foreground: 92 92 97;
-    --destructive: 215 0 21;
+    --card-foreground: 46 36 27;
+    --primary: 122 92 46;
+    --primary-foreground: 255 251 246;
+    --secondary: 234 217 200;
+    --secondary-foreground: 46 36 27;
+    --muted: 247 239 230;
+    --muted-foreground: 107 90 72;
+    --destructive: 179 38 30;
     --destructive-foreground: 255 255 255;
-    --border: 231 231 232;
-    --input: 229 229 234;
+    --border: 232 220 205;
+    --input: 245 236 225;
+    --gold: 185 151 91;
   }
 
   .dark:root {
-    --background: 0 0 0;
-    --foreground: 255 255 255;
-    --card: 28 28 30;
-    --card-foreground: 255 255 255;
-    --primary: 64 156 255;
-    --primary-foreground: 0 0 0;
-    --secondary: 44 44 46;
-    --secondary-foreground: 255 255 255;
-    --muted: 44 44 46;
-    --muted-foreground: 152 152 157;
-    --destructive: 255 69 58;
-    --destructive-foreground: 0 0 0;
-    --border: 56 56 58;
-    --input: 44 44 46;
+    --background: 26 20 15;
+    --foreground: 248 241 231;
+    --card: 38 30 23;
+    --card-foreground: 248 241 231;
+    --primary: 217 183 122;
+    --primary-foreground: 26 20 15;
+    --secondary: 58 46 35;
+    --secondary-foreground: 248 241 231;
+    --muted: 46 37 29;
+    --muted-foreground: 190 176 158;
+    --destructive: 255 122 110;
+    --destructive-foreground: 26 20 15;
+    --border: 61 50 40;
+    --input: 46 37 29;
+    --gold: 217 183 122;
   }
 }
 
