@@ -27,7 +27,8 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.herskydjav.jt97rz"
+      "package": "app.herskydjav.jt97rz",
+      "versionCode": 2
     }
   }
 }
