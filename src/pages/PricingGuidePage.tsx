@@ -176,6 +176,9 @@ const PricingGuidePage = () => {
             <AlertTriangle className="h-6 w-6 shrink-0 text-destructive" />
             <p>Anyone far below these ranges is cutting corners on gear, insurance, or experience — the three things that matter when 120 guests are on the dance floor.</p>
           </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-lg font-semibold text-foreground">
+            Flat fee pricing — the price you see is the price you pay. No taxes or surprise fees added on top.
+          </p>
         </section>
 
         <section className="border-t border-border py-20 text-center md:py-28">

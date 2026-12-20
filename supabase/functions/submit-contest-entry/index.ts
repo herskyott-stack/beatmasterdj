@@ -200,7 +200,7 @@ serve(async (req) => {
       packageName: inquiry?.interested_package_name ?? undefined,
       packageCategory: inquiry?.interested_package_category ?? undefined,
       packagePrice: inquiry?.interested_package_price
-        ? `$${Number(inquiry.interested_package_price).toLocaleString("en-CA")} + HST`
+        ? `$${Number(inquiry.interested_package_price).toLocaleString("en-CA")}`
         : undefined,
       eventType: inquiry?.event_type ?? undefined,
       eventDate: inquiry?.event_date ?? undefined,

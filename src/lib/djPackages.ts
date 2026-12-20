@@ -1,5 +1,5 @@
 // DJ package catalogue + admin lead pricing math + email draft templates.
-// Prices are the site's existing package prices (+13% HST) — do not change
+// Prices are the site's flat-fee package prices (no tax added) — do not change
 // them here without changing the public packages pages to match.
 
 export type DjPackage = {
@@ -11,17 +11,18 @@ export type DjPackage = {
 };
 
 export const DJ_PACKAGES: DjPackage[] = [
-  { id: "wedding-essential", group: "Wedding", name: "Essential", price: 1800, note: "Reception only — the Essential package does not include ceremony coverage." },
-  { id: "wedding-classic", group: "Wedding", name: "Classic", price: 2500, note: "Includes ceremony and reception coverage." },
-  { id: "wedding-premium", group: "Wedding", name: "Premium", price: 3500, note: "Includes ceremony, cocktail hour, and reception coverage." },
-  { id: "wedding-ultimate", group: "Wedding", name: "Ultimate", price: 5000 },
+  { id: "wedding-essential", group: "Wedding", name: "Essential", price: 2034, note: "Reception only — the Essential package does not include ceremony coverage." },
+  { id: "wedding-classic", group: "Wedding", name: "Classic", price: 2825, note: "Includes ceremony and reception coverage." },
+  { id: "wedding-premium", group: "Wedding", name: "Premium", price: 3955, note: "Includes ceremony, cocktail hour, and reception coverage." },
+  { id: "wedding-ultimate", group: "Wedding", name: "Ultimate", price: 5650 },
   { id: "corporate-starter", group: "Corporate", name: "Starter", price: 1800 },
   { id: "corporate-professional", group: "Corporate", name: "Professional", price: 2800 },
   { id: "corporate-executive", group: "Corporate", name: "Executive", price: 3500 },
   { id: "corporate-enterprise", group: "Corporate", name: "Enterprise", price: 5000 },
 ];
 
-export const HST_RATE = 0.13;
+// Flat-fee pricing: no tax is added on top.
+export const HST_RATE = 0;
 
 export type LeadPricing = {
   packagePrice: number;
@@ -120,12 +121,12 @@ export function buildEmailDraft(
     case "confirmation":
       return {
         subject: "Your event details — next steps",
-        body: `${hi}\n\nGreat news — your date is available, and I'd love to DJ your event${eventLine(lead)}.\n\nHere's what we discussed:\n• Package: ${pkgName} — ${money(t.base)} before HST${pricing.discountPct > 0 ? `\n• Discount: ${pricing.discountPct}% (−${money(t.discountAmount)})` : ""}\n• Total with 13% HST: ${money(t.total)}\n• Deposit to secure your date: ${money(t.depositDue)} (${pricing.depositPct}% of total)${pkgNote}\n\nI'll send the invoice with the full breakdown next. Once the deposit lands, your date is locked in and nobody else can book it.${sign}`,
+        body: `${hi}\n\nGreat news — your date is available, and I'd love to DJ your event${eventLine(lead)}.\n\nHere's what we discussed:\n• Package: ${pkgName} — ${money(t.base)}${pricing.discountPct > 0 ? `\n• Discount: ${pricing.discountPct}% (−${money(t.discountAmount)})` : ""}\n• Total:${money(t.total)}\n• Deposit to secure your date: ${money(t.depositDue)} (${pricing.depositPct}% of total)${pkgNote}\n\nI'll send the invoice with the full breakdown next. Once the deposit lands, your date is locked in and nobody else can book it.${sign}`,
       };
     case "invoice":
       return {
         subject: `Invoice — ${pkgName} — Beatmaster DJ`,
-        body: `${hi}\n\nHere's the full breakdown for your event${eventLine(lead)}:\n\nINVOICE\n• Package: ${pkgName}\n• Package price: ${money(t.base)}${pricing.discountPct > 0 ? `\n• Discount (${pricing.discountPct}%): −${money(t.discountAmount)}\n• Discounted subtotal: ${money(t.subtotal)}` : `\n• Subtotal: ${money(t.subtotal)}`}\n• HST (13%): ${money(t.hst)}\n• TOTAL: ${money(t.total)}\n• Deposit due now (${pricing.depositPct}%): ${money(t.depositDue)}\n• Balance (due before your event): ${money(t.balance)}${pkgNote}\n\nE-transfer works best — send the deposit to hersky.ott@gmail.com and reply to this email so I can match it and confirm your date is secured. Any questions, just reply here.${sign}`,
+        body: `${hi}\n\nHere's the full breakdown for your event${eventLine(lead)}:\n\nINVOICE\n• Package: ${pkgName}\n• Package price: ${money(t.base)}${pricing.discountPct > 0 ? `\n• Discount (${pricing.discountPct}%): −${money(t.discountAmount)}\n• Discounted subtotal: ${money(t.subtotal)}` : `\n• Subtotal: ${money(t.subtotal)}`}\n• TOTAL: ${money(t.total)}\n• Deposit due now (${pricing.depositPct}%): ${money(t.depositDue)}\n• Balance (due before your event): ${money(t.balance)}${pkgNote}\n\nE-transfer works best — send the deposit to hersky.ott@gmail.com and reply to this email so I can match it and confirm your date is secured. Any questions, just reply here.${sign}`,
       };
     case "deposit":
       return {
@@ -135,7 +136,7 @@ export function buildEmailDraft(
     case "balance":
       return {
         subject: "Quick reminder — balance for your event",
-        body: `${hi}\n\nJust a friendly reminder that the remaining balance for your event${eventLine(lead)} is ${money(t.balance)}, due before your event day.\n\n• Total (with HST): ${money(t.total)}\n• Deposit paid: ${money(t.depositDue)}\n• Balance remaining: ${money(t.balance)}\n\nE-transfer to hersky.ott@gmail.com works great. Once it's in, you're all set — just show up and enjoy your night.${sign}`,
+        body: `${hi}\n\nJust a friendly reminder that the remaining balance for your event${eventLine(lead)} is ${money(t.balance)}, due before your event day.\n\n• Total:${money(t.total)}\n• Deposit paid: ${money(t.depositDue)}\n• Balance remaining: ${money(t.balance)}\n\nE-transfer to hersky.ott@gmail.com works great. Once it's in, you're all set — just show up and enjoy your night.${sign}`,
       };
   }
 }

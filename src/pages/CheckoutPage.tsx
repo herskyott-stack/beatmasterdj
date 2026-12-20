@@ -15,7 +15,7 @@ import { toast } from "@/hooks/use-toast";
 import BookingAddons from "@/components/BookingAddons";
 
 const CheckoutPage = () => {
-  const { items, eventDetails, updateEventDetails, removeItem, getSubtotal, getTax, getTotal, getDeposit, clearCart } = useCart();
+  const { items, eventDetails, updateEventDetails, removeItem, getSubtotal, getTotal, getDeposit, clearCart } = useCart();
   const navigate = useNavigate();
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [contractAgreed, setContractAgreed] = useState(false);
@@ -23,7 +23,6 @@ const CheckoutPage = () => {
   const [step, setStep] = useState<"addons" | "details" | "contract" | "payment">("addons");
 
   const subtotal = getSubtotal();
-  const tax = getTax();
   const total = getTotal();
   const deposit = getDeposit();
   const pkg = items.find(i => i.type === "package");
@@ -99,14 +98,13 @@ const CheckoutPage = () => {
       payload["13. Add-ons Selected"] = "None";
     }
     payload["15. Subtotal"] = `$${subtotal.toFixed(2)}`;
-    payload["16. HST (13%)"] = `$${tax.toFixed(2)}`;
-    payload["17. Total Amount"] = `$${total.toFixed(2)}`;
-    payload["18. Deposit Required (50%)"] = `$${deposit.toFixed(2)}`;
-    payload["19. Balance Due on Event Day"] = `$${(total - deposit).toFixed(2)}`;
-    payload["20. Contract Signed"] = "Yes";
-    payload["21. Digital Signature"] = signature;
-    payload["22. Signature Date"] = new Date().toLocaleDateString();
-    payload["23. Customer Notes/Messages"] = eventDetails.notes || "None provided";
+    payload["16. Total Amount"] = `$${total.toFixed(2)}`;
+    payload["17. Deposit Required (50%)"] = `$${deposit.toFixed(2)}`;
+    payload["18. Balance Due on Event Day"] = `$${(total - deposit).toFixed(2)}`;
+    payload["19. Contract Signed"] = "Yes";
+    payload["20. Digital Signature"] = signature;
+    payload["21. Signature Date"] = new Date().toLocaleDateString();
+    payload["22. Customer Notes/Messages"] = eventDetails.notes || "None provided";
     return payload;
   };
 
@@ -582,10 +580,6 @@ const CheckoutPage = () => {
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Subtotal</span>
                       <span>${subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">HST (13%)</span>
-                      <span>${tax.toFixed(2)}</span>
                     </div>
                     <Separator className="bg-muted" />
                     <div className="flex justify-between font-bold">

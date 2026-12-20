@@ -36,7 +36,7 @@ type CartContextType = {
   isInCart: (id: string) => boolean;
 };
 
-const TAX_RATE = 0.13; // 13% HST
+const TAX_RATE = 0; // flat-fee pricing, no tax added
 
 const defaultEventDetails: EventDetails = {
   firstName: "",

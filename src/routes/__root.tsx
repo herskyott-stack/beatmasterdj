@@ -24,7 +24,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 
 const SITE_TITLE = "Beatmaster DJ | Ottawa Wedding & Event DJ";
 const SITE_DESCRIPTION =
-  "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package, ceremony to last dance. Wedding packages $1,800–$5,000 + 13% HST. Corporate and private events too.";
+  "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package, ceremony to last dance. Wedding packages $2,034–$5,650, flat fee — no taxes added. Corporate and private events too.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -47,7 +47,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package, ceremony to last dance. Wedding packages $1,800–$5,000 + 13% HST.",
+          "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package, ceremony to last dance. Wedding packages $2,034–$5,650, flat fee — no taxes added.",
       },
       { property: "og:image", content: "https://beatmasterdj.ca/pwa-512x512.png" },
       // Twitter
@@ -57,7 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package. Wedding packages $1,800–$5,000 + 13% HST.",
+          "Ottawa & Gatineau wedding DJ Jake Hersky — bilingual EN/FR, live mixing at every package. Wedding packages $2,034–$5,650, flat fee — no taxes added.",
       },
       { name: "twitter:image", content: "https://beatmasterdj.ca/pwa-512x512.png" },
       // Installable app tags

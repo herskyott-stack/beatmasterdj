@@ -313,7 +313,6 @@ const LeadsEmailPipeline = () => {
                   ["Price", money(totals.base)],
                   [`Discount ${pricing.discountPct}%`, `−${money(totals.discountAmount)}`],
                   ["Subtotal", money(totals.subtotal)],
-                  ["HST 13%", money(totals.hst)],
                   ["TOTAL", money(totals.total)],
                   [`Deposit due ${pricing.depositPct}%`, money(totals.depositDue)],
                   ["Balance", money(totals.balance)],

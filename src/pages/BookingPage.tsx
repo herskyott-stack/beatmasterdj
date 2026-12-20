@@ -104,9 +104,7 @@ const BookingPage = () => {
                         <div className="mt-4">
                           <span className="font-display text-4xl font-bold text-foreground">
                             {pkg.price}
-                          </span>
-                          <span className="ml-2 text-sm text-muted-foreground">+ 13% HST</span>
-                        </div>
+                          </span>                        </div>
                       </CardHeader>
                       <CardContent className="pb-6 relative z-10">
                         <ul className="space-y-3">

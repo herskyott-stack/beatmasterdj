@@ -107,9 +107,7 @@ const AddonDetailPage = () => {
                 <span className="gradient-text">{addon.name}</span>
               </h1>
               <p className="font-display text-2xl md:text-3xl font-bold text-primary">
-                {addon.priceDisplay}
-                <span className="ml-2 text-sm text-muted-foreground font-normal">+ 13% HST</span>
-              </p>
+                {addon.priceDisplay}              </p>
             </div>
           </div>
         </div>

@@ -229,10 +229,14 @@ export const WeddingPackages = () => (
   <Section id="packages">
     <SectionHeader
       eyebrow="Packages & prices"
-      title="$1,800–$5,000 + 13% HST"
+      title="$2,034–$5,650"
       sub="Four clear wedding packages. Every one includes Jake as your DJ and MC, live mixing, music consultation and pro sound."
       align="left"
+      className="mb-4 md:mb-5"
     />
+    <p className="mb-10 md:mb-14 max-w-2xl text-base md:text-lg leading-relaxed text-balance font-semibold text-foreground">
+      Flat fee pricing — the price you see is the price you pay. No taxes or surprise fees added on top.
+    </p>
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
       {(packageData["weddings"] ?? []).map((pkg) => {
         const [hours, ceremony, cocktail, visuals] = ROWS[pkg.name] ?? ["", false, false, false];
@@ -250,8 +254,7 @@ export const WeddingPackages = () => (
             <h3 className="font-display text-2xl">{pkg.name}</h3>
             <p className="mt-1 text-[0.9375rem]">{pkg.description}</p>
             <p className="mt-4">
-              <span className="text-3xl font-semibold text-foreground">{pkg.price}</span>{" "}
-              <span className="text-sm text-muted-foreground">+ 13% HST</span>
+              <span className="text-3xl font-semibold text-foreground">{pkg.price}</span>
             </p>
             <ul className="mt-4">
               <li className="py-1.5 border-b border-border text-[0.9375rem] font-semibold text-foreground">{hours}</li>
@@ -297,7 +300,7 @@ export const WeddingPackages = () => (
                 )}
               </span>
               <span className="shrink-0 font-semibold text-foreground">
-                {a.price > 0 ? `${a.priceDisplay} + 13% HST` : a.priceDisplay}
+                {a.priceDisplay}
               </span>
             </Link>
           </li>
@@ -398,8 +401,7 @@ export const CorporateBand = () => (
           {(packageData["corporate"] ?? []).map((p) => (
             <li key={p.name} className="rounded-xl bg-card border border-border px-4 py-3">
               <span className="block text-sm text-muted-foreground">{p.name}</span>
-              <span className="font-semibold text-foreground">{p.price}</span>{" "}
-              <span className="text-sm text-muted-foreground">+ 13% HST</span>
+              <span className="font-semibold text-foreground">{p.price}</span>
             </li>
           ))}
         </ul>
@@ -430,10 +432,10 @@ const FAQS = [
   ["Is ceremony music included?", "Classic includes ceremony music; Premium adds cocktail hour; Ultimate is full-day coverage including the ceremony. Essential is reception only — no ceremony."],
   ["Can we choose songs — and ban some?", "Yes. Must-plays, do-not-plays and your timeline are planned together in consultations and the Vibe Planner app."],
   ["When do you set up?", "Setup timing is planned with you and your venue, so everything is in place and tested before guests arrive."],
-  ["Are prices taxed?", "All prices are + 13% HST."],
+  ["Is that the final price?", "Yes. Every price is a flat fee — no taxes or extra fees are added on top, so the price you see is the price you pay."],
   ["Can you MC in French and English?", "Yes — Jake is a bilingual EN/FR MC."],
   ["What if equipment fails?", "Jake brings pro gear he owns and maintains. Premium and Ultimate include backup equipment and an emergency plan."],
-  ["Can we add extra hours?", "Yes — $200/hr pre-booked (the Extra Hours add-on is 2 hours for $400), or $250/hr day-of if available. Plus 13% HST."],
+  ["Can we add extra hours?", "Yes — $200/hr pre-booked (the Extra Hours add-on is 2 hours for $400), or $250/hr day-of if available."],
 ];
 export const FAQ = () => (
   <Section id="faq">

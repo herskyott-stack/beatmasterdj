@@ -10,10 +10,10 @@ export type ContestPackage = {
 
 export const CONTEST_PACKAGES: ContestPackage[] = [
   // Weddings
-  { id: "weddings-essential",   category: "weddings",  categoryLabel: "Weddings",     name: "Essential",     price: 1800, blurb: "Intimate ceremonies · 4 hrs" },
-  { id: "weddings-classic",     category: "weddings",  categoryLabel: "Weddings",     name: "Classic",       price: 2500, blurb: "Most popular · 6 hrs" },
-  { id: "weddings-premium",     category: "weddings",  categoryLabel: "Weddings",     name: "Premium",       price: 3500, blurb: "Full-day · uplighting" },
-  { id: "weddings-ultimate",    category: "weddings",  categoryLabel: "Weddings",     name: "Ultimate",      price: 5000, blurb: "Luxury · 10 hrs · live remixes" },
+  { id: "weddings-essential",   category: "weddings",  categoryLabel: "Weddings",     name: "Essential",     price: 2034, blurb: "Intimate ceremonies · 4 hrs" },
+  { id: "weddings-classic",     category: "weddings",  categoryLabel: "Weddings",     name: "Classic",       price: 2825, blurb: "Most popular · 6 hrs" },
+  { id: "weddings-premium",     category: "weddings",  categoryLabel: "Weddings",     name: "Premium",       price: 3955, blurb: "Full-day · uplighting" },
+  { id: "weddings-ultimate",    category: "weddings",  categoryLabel: "Weddings",     name: "Ultimate",      price: 5650, blurb: "Luxury · 10 hrs · live remixes" },
   // Corporate
   { id: "corporate-starter",    category: "corporate", categoryLabel: "Corporate",    name: "Starter",       price: 1800, blurb: "Small gatherings · 4 hrs" },
   { id: "corporate-professional", category: "corporate", categoryLabel: "Corporate", name: "Professional",  price: 2800, blurb: "Corporate celebrations · 6 hrs" },

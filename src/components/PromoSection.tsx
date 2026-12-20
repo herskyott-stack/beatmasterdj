@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
 
 // Current promotions (replaced the ended Summer Giveaway on 2026-10-26).
-// Terms: % off the package price before HST, deposit still secures the date,
+// Terms: % off the package price, deposit still secures the date,
 // code must be mentioned/entered at inquiry. Valid on deposits made by Dec 31, 2026.
 export const PROMO_TERMS =
-  "Discount applies to the package price before HST. Your deposit still secures your date. Mention the code when you inquire (or enter it in the promo code field on the inquiry form). One code per booking. Valid on deposits made by December 31, 2026.";
+  "Discount applies to the package price. Your deposit still secures your date. Mention the code when you inquire (or enter it in the promo code field on the inquiry form). One code per booking. Valid on deposits made by December 31, 2026.";
 
 // Slim promo bar (redesigned 2026-10-26, replaces the large top banner card).
 // One line, 40px tall, sits in-flow directly under the fixed navbar.

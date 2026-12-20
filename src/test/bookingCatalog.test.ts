@@ -4,25 +4,26 @@ import { bookingTotals, findPackage } from "@/lib/bookingCatalog";
 import { priceBooking } from "@/lib/bookingCheckout.server";
 
 describe("booking totals", () => {
-  it("adds 13% HST to the order", () => {
-    const t = bookingTotals(2500);
-    expect(t.hst).toBe(325);
+  it("adds no tax: flat fee, total equals subtotal", () => {
+    const t = bookingTotals(2825);
+    expect(t.hst).toBe(0);
     expect(t.total).toBe(2825);
   });
 
-  it("takes a 50% deposit and leaves the rest as the balance", () => {
-    const t = bookingTotals(2000);
-    expect(t.total).toBe(2260);
-    expect(t.deposit).toBe(1130);
-    expect(t.balance).toBe(1130);
+  it("takes a 50% deposit, rounded up, and leaves the rest as the balance", () => {
+    const t = bookingTotals(2035);
+    expect(t.total).toBe(2035);
+    expect(t.deposit).toBe(1018);
+    expect(t.balance).toBe(1017);
   });
 
   it("prices the phone checkout from the catalogue, add-ons included", () => {
-    expect(findPackage("weddings-classic")?.pkg.priceNum).toBe(2500);
-    // Classic $2,500 + Cold Sparklers $300 = $2,800 → $3,164 with HST → $1,582 deposit.
+    expect(findPackage("weddings-classic")?.pkg.priceNum).toBe(2825);
+    // Classic $2,825 + Cold Sparklers $300 = $3,125 flat → $1,563 deposit (50% rounded up).
     const priced = priceBooking("weddings-classic", ["cold-sparklers"]);
-    expect(priced?.totals.total).toBe(3164);
-    expect(priced?.totals.deposit).toBe(1582);
+    expect(priced?.totals.hst).toBe(0);
+    expect(priced?.totals.total).toBe(3125);
+    expect(priced?.totals.deposit).toBe(1563);
   });
 
   it("refuses a package or add-on that is not in the catalogue", () => {

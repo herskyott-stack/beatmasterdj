@@ -15,7 +15,7 @@ export const day1: TemplateEntry = {
       paragraphs={[
         "Just wanted to give you a closer look at what's included in the free wedding DJ package you're entered to win.",
         'This is a full wedding experience — ceremony, cocktail hour, reception, lighting, MC services, everything.',
-        'Value: $1,600–$5,000 depending on your setup.',
+        'Value: $2,034–$5,650 depending on your setup.',
         'If you have any questions about your date or venue, reply anytime.',
       ]}
       signoff="Cheers,"

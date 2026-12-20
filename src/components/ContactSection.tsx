@@ -133,10 +133,10 @@ const ContactSection = () => {
                     <option value="">Select event type or package</option>
                     <optgroup label="Wedding">
                       <option value="Wedding - General Inquiry">Wedding — General Inquiry</option>
-                      <option value="Wedding - Essential Package">Wedding — Essential ($1,800)</option>
-                      <option value="Wedding - Classic Package">Wedding — Classic ($2,500)</option>
-                      <option value="Wedding - Premium Package">Wedding — Premium ($3,500)</option>
-                      <option value="Wedding - Ultimate Package">Wedding — Ultimate ($5,000)</option>
+                      <option value="Wedding - Essential Package">Wedding — Essential ($2,034)</option>
+                      <option value="Wedding - Classic Package">Wedding — Classic ($2,825)</option>
+                      <option value="Wedding - Premium Package">Wedding — Premium ($3,955)</option>
+                      <option value="Wedding - Ultimate Package">Wedding — Ultimate ($5,650)</option>
                     </optgroup>
                     <optgroup label="Corporate Event">
                       <option value="Corporate - General Inquiry">Corporate — General Inquiry</option>
@@ -182,7 +182,7 @@ const ContactSection = () => {
                     className={inputClasses}
                     placeholder="FIRST15 or RETURN20"
                   />
-                  <p className="text-xs text-muted-foreground mt-1">FIRST15 = 15% off your first booking · RETURN20 = 20% off a return booking. Off the package price before HST, on deposits made by Dec 31, 2026.</p>
+                  <p className="text-xs text-muted-foreground mt-1">FIRST15 = 15% off your first booking · RETURN20 = 20% off a return booking. Off the package price, on deposits made by Dec 31, 2026.</p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Message</label>

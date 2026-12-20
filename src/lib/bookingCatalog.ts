@@ -15,8 +15,8 @@ export const packageData: Record<string, Package[]> = {
   weddings: [
     {
       name: "Essential",
-      price: "$1,800",
-      priceNum: 1800,
+      price: "$2,034",
+      priceNum: 2034,
       description: "Reception only — no ceremony coverage",
       features: [
         "4 hours of DJ service (reception only — no ceremony)",
@@ -30,8 +30,8 @@ export const packageData: Record<string, Package[]> = {
     },
     {
       name: "Classic",
-      price: "$2,500",
-      priceNum: 2500,
+      price: "$2,825",
+      priceNum: 2825,
       description: "The complete wedding — ceremony to last dance",
       features: [
         "6 hours of DJ service",
@@ -48,8 +48,8 @@ export const packageData: Record<string, Package[]> = {
     },
     {
       name: "Premium",
-      price: "$3,500",
-      priceNum: 3500,
+      price: "$3,955",
+      priceNum: 3955,
       description: "Ceremony, cocktail hour and reception, with visuals",
       features: [
         "8 hours of DJ service",
@@ -67,8 +67,8 @@ export const packageData: Record<string, Package[]> = {
     },
     {
       name: "Ultimate",
-      price: "$5,000",
-      priceNum: 5000,
+      price: "$5,650",
+      priceNum: 5650,
       description: "The complete luxury experience — full day",
       features: [
         "10 hours of DJ service",
@@ -525,7 +525,8 @@ export const BOOKING_ADDONS: BookingAddon[] = [
   },
 ];
 
-export const HST_RATE = 0.13;
+// Prices are flat fees: no tax is added on top (owner has no tax number).
+export const HST_RATE = 0;
 export const DEPOSIT_RATE = 0.5;
 
 /** Same id the website cart uses: "weddings-classic", "schools-prom-package". */
@@ -542,7 +543,7 @@ export function findPackage(id: string): { category: string; pkg: Package } | nu
 
 export type BookingTotals = { subtotal: number; hst: number; total: number; deposit: number; balance: number };
 
-/** 13% HST on the subtotal; the deposit is 50% of the total, rounded up to the dollar. */
+/** Flat-fee pricing: no tax added, so total = subtotal (`hst` stays in the shape, always 0); the deposit is 50% of the total, rounded up to the dollar. */
 export function bookingTotals(subtotal: number): BookingTotals {
   const hst = Math.round(subtotal * HST_RATE * 100) / 100;
   const total = Math.round((subtotal + hst) * 100) / 100;

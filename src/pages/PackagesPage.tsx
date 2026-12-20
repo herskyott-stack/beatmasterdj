@@ -171,8 +171,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Essential",
-        price: "$1,800",
-        priceNum: 1800,
+        price: "$2,034",
+        priceNum: 2034,
         description: "Reception only — no ceremony coverage",
         features: [
           "4 hours of DJ service (reception only — no ceremony)",
@@ -186,8 +186,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Classic",
-        price: "$2,500",
-        priceNum: 2500,
+        price: "$2,825",
+        priceNum: 2825,
         description: "The complete wedding — ceremony to last dance",
         features: [
           "6 hours of DJ service",
@@ -204,8 +204,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Premium",
-        price: "$3,500",
-        priceNum: 3500,
+        price: "$3,955",
+        priceNum: 3955,
         description: "Ceremony, cocktail hour and reception, with visuals",
         features: [
           "8 hours of DJ service",
@@ -223,8 +223,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Ultimate",
-        price: "$5,000",
-        priceNum: 5000,
+        price: "$5,650",
+        priceNum: 5650,
         description: "The complete luxury experience — full day",
         features: [
           "10 hours of DJ service",
@@ -747,6 +747,9 @@ const PackagesPage = () => {
 
         {/* Packages Grid */}
         <div className="container mx-auto px-4">
+          <p className="text-foreground font-semibold text-lg max-w-2xl mx-auto text-center mb-10">
+            Flat fee pricing — the price you see is the price you pay. No taxes or surprise fees added on top.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {categoryData.packages.map((pkg) => {
               const isSelected = selectedName === pkg.name;
@@ -782,9 +785,7 @@ const PackagesPage = () => {
                     <CardTitle className="text-xl">{pkg.name}</CardTitle>
                     <CardDescription>{pkg.description}</CardDescription>
                     <div className="mt-4">
-                      <span className="font-display text-4xl font-bold text-foreground">{pkg.price}</span>
-                      <span className="ml-2 text-xs text-muted-foreground align-middle">+ 13% HST</span>
-                    </div>
+                      <span className="font-display text-4xl font-bold text-foreground">{pkg.price}</span>                    </div>
                   </CardHeader>
                   <CardContent className="pb-6">
                     <ul className="space-y-3">

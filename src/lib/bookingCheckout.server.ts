@@ -49,14 +49,13 @@ export function buildBookingPayload(req: CheckoutRequest, priced: NonNullable<Re
   };
   if (addons.length) payload["14. Add-ons Total"] = `$${addons.reduce((s, a) => s + a.price, 0)}`;
   payload["15. Subtotal"] = `$${totals.subtotal.toFixed(2)}`;
-  payload["16. HST (13%)"] = `$${totals.hst.toFixed(2)}`;
-  payload["17. Total Amount"] = `$${totals.total.toFixed(2)}`;
-  payload["18. Deposit Required (50%)"] = `$${totals.deposit.toFixed(2)}`;
-  payload["19. Balance Due on Event Day"] = `$${totals.balance.toFixed(2)}`;
-  payload["20. Contract Signed"] = "Yes";
-  payload["21. Digital Signature"] = req.signature;
-  payload["22. Signature Date"] = new Date().toLocaleDateString("en-CA");
-  payload["23. Customer Notes/Messages"] = req.notes || "None provided";
+  payload["16. Total Amount"] = `$${totals.total.toFixed(2)}`;
+  payload["17. Deposit Required (50%)"] = `$${totals.deposit.toFixed(2)}`;
+  payload["18. Balance Due on Event Day"] = `$${totals.balance.toFixed(2)}`;
+  payload["19. Contract Signed"] = "Yes";
+  payload["20. Digital Signature"] = req.signature;
+  payload["21. Signature Date"] = new Date().toLocaleDateString("en-CA");
+  payload["22. Customer Notes/Messages"] = req.notes || "None provided";
   payload["Booked From"] = "Beatmaster DJ phone app";
   return payload;
 }

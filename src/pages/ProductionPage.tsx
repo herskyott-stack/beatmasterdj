@@ -39,7 +39,7 @@ const tiers: Tier[] = [
     name: "Corporate Hero",
     tagline: "The complete corporate party rig",
     price: "$2,800",
-    priceNote: "+ HST",
+    priceNote: "flat",
     features: [
       "6 hours of DJ service",
       "Truss + dancefloor rig",
