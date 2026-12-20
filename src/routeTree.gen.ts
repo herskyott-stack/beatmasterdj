@@ -18,6 +18,7 @@ import { Route as BookingConfirmedRouteImport } from './routes/booking-confirmed
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DjMariageOttawaRouteImport } from './routes/dj-mariage-ottawa'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email-unsubscribe'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as MentorshipRouteImport } from './routes/mentorship'
@@ -26,6 +27,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductionRouteImport } from './routes/production'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as WeddingDjOttawaRouteImport } from './routes/wedding-dj-ottawa'
 import { Route as AddonsAddonIdRouteImport } from './routes/addons/$addonId'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminEmailStatusRouteImport } from './routes/admin/email-status'
@@ -88,6 +90,11 @@ const CookiesRoute = CookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DjMariageOttawaRoute = DjMariageOttawaRouteImport.update({
+  id: '/dj-mariage-ottawa',
+  path: '/dj-mariage-ottawa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email-unsubscribe',
   path: '/email-unsubscribe',
@@ -126,6 +133,11 @@ const TermsRoute = TermsRouteImport.update({
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
   id: '/unsubscribe',
   path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingDjOttawaRoute = WeddingDjOttawaRouteImport.update({
+  id: '/wedding-dj-ottawa',
+  path: '/wedding-dj-ottawa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AddonsAddonIdRoute = AddonsAddonIdRouteImport.update({
@@ -221,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
   '/mentorship': typeof MentorshipRoute
@@ -229,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/production': typeof ProductionRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-dj-ottawa': typeof WeddingDjOttawaRoute
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
@@ -256,6 +270,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
   '/mentorship': typeof MentorshipRoute
@@ -264,6 +279,7 @@ export interface FileRoutesByTo {
   '/production': typeof ProductionRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-dj-ottawa': typeof WeddingDjOttawaRoute
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
@@ -292,6 +308,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
   '/mentorship': typeof MentorshipRoute
@@ -300,6 +317,7 @@ export interface FileRoutesById {
   '/production': typeof ProductionRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/wedding-dj-ottawa': typeof WeddingDjOttawaRoute
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
@@ -329,6 +347,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/cookies'
+    | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
     | '/mentorship'
@@ -337,6 +356,7 @@ export interface FileRouteTypes {
     | '/production'
     | '/terms'
     | '/unsubscribe'
+    | '/wedding-dj-ottawa'
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
@@ -364,6 +384,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/cookies'
+    | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
     | '/mentorship'
@@ -372,6 +393,7 @@ export interface FileRouteTypes {
     | '/production'
     | '/terms'
     | '/unsubscribe'
+    | '/wedding-dj-ottawa'
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
@@ -399,6 +421,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/cookies'
+    | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
     | '/mentorship'
@@ -407,6 +430,7 @@ export interface FileRouteTypes {
     | '/production'
     | '/terms'
     | '/unsubscribe'
+    | '/wedding-dj-ottawa'
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
@@ -435,6 +459,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
+  DjMariageOttawaRoute: typeof DjMariageOttawaRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   InstallRoute: typeof InstallRoute
   MentorshipRoute: typeof MentorshipRoute
@@ -443,6 +468,7 @@ export interface RootRouteChildren {
   ProductionRoute: typeof ProductionRoute
   TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  WeddingDjOttawaRoute: typeof WeddingDjOttawaRoute
   AddonsAddonIdRoute: typeof AddonsAddonIdRoute
   AdminEmailStatusRoute: typeof AdminEmailStatusRoute
   AdminPaymentsRoute: typeof AdminPaymentsRoute
@@ -526,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dj-mariage-ottawa': {
+      id: '/dj-mariage-ottawa'
+      path: '/dj-mariage-ottawa'
+      fullPath: '/dj-mariage-ottawa'
+      preLoaderRoute: typeof DjMariageOttawaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/email-unsubscribe': {
       id: '/email-unsubscribe'
       path: '/email-unsubscribe'
@@ -580,6 +613,13 @@ declare module '@tanstack/react-router' {
       path: '/unsubscribe'
       fullPath: '/unsubscribe'
       preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding-dj-ottawa': {
+      id: '/wedding-dj-ottawa'
+      path: '/wedding-dj-ottawa'
+      fullPath: '/wedding-dj-ottawa'
+      preLoaderRoute: typeof WeddingDjOttawaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/addons/$addonId': {
@@ -707,6 +747,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
+  DjMariageOttawaRoute: DjMariageOttawaRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   InstallRoute: InstallRoute,
   MentorshipRoute: MentorshipRoute,
@@ -715,6 +756,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductionRoute: ProductionRoute,
   TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  WeddingDjOttawaRoute: WeddingDjOttawaRoute,
   AddonsAddonIdRoute: AddonsAddonIdRoute,
   AdminEmailStatusRoute: AdminEmailStatusRoute,
   AdminPaymentsRoute: AdminPaymentsRoute,

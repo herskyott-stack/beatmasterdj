@@ -10,6 +10,11 @@ export const businessStructuredData = {
   "telephone": "+1-613-837-4488",
   "email": "hersky.ott@gmail.com",
   "priceRange": "CA$1,356 - CA$5,650",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "reviewCount": "18"
+  },
   "currenciesAccepted": "CAD",
   "address": {
     "@type": "PostalAddress",
