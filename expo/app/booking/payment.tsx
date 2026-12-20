@@ -90,7 +90,7 @@ export default function PaymentScreen() {
       {selected && totals ? (
         <>
           <Text className="text-[15px] leading-[21px] text-muted-foreground">Due today to secure your date</Text>
-          <Price amount={totals.deposit} size={56} hst={false} />
+          <Price amount={totals.deposit} size={56} />
           <View className="mt-item rounded-card bg-card p-inset">
             <SumRow label={`${selected.category.title}, ${selected.pkg.name} package`} value={money(selected.pkg.price)} />
             {selectedAddons.map((addon) => (
@@ -98,7 +98,6 @@ export default function PaymentScreen() {
             ))}
             <View className="my-stack h-hairline bg-border" />
             <SumRow label="Subtotal" value={money(totals.subtotal)} />
-            <SumRow label="HST (13%)" value={money(totals.hst)} />
             <SumRow label="Total" value={money(totals.total)} strong />
             <View className="my-stack h-hairline bg-border" />
             <SumRow label="Deposit today (50%)" value={money(totals.deposit)} strong />

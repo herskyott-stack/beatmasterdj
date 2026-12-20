@@ -367,7 +367,7 @@ const GiveawayPage = () => {
                                     </div>
                                     <div className="flex flex-col items-end gap-1">
                                       <span className="text-sm font-display text-primary">
-                                        ${p.price.toLocaleString()}
+                                        ${p.price.toLocaleString("en-CA", { minimumFractionDigits: p.price % 1 ? 2 : 0 })}
                                       </span>
                                       {selected && <Check className="w-4 h-4 text-primary" />}
                                     </div>

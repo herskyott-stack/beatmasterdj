@@ -15,10 +15,10 @@ export const DJ_PACKAGES: DjPackage[] = [
   { id: "wedding-classic", group: "Wedding", name: "Classic", price: 2825, note: "Includes ceremony and reception coverage." },
   { id: "wedding-premium", group: "Wedding", name: "Premium", price: 3955, note: "Includes ceremony, cocktail hour, and reception coverage." },
   { id: "wedding-ultimate", group: "Wedding", name: "Ultimate", price: 5650 },
-  { id: "corporate-starter", group: "Corporate", name: "Starter", price: 1800 },
-  { id: "corporate-professional", group: "Corporate", name: "Professional", price: 2800 },
-  { id: "corporate-executive", group: "Corporate", name: "Executive", price: 3500 },
-  { id: "corporate-enterprise", group: "Corporate", name: "Enterprise", price: 5000 },
+  { id: "corporate-starter", group: "Corporate", name: "Starter", price: 2034 },
+  { id: "corporate-professional", group: "Corporate", name: "Professional", price: 3164 },
+  { id: "corporate-executive", group: "Corporate", name: "Executive", price: 3955 },
+  { id: "corporate-enterprise", group: "Corporate", name: "Enterprise", price: 5650 },
 ];
 
 // Flat-fee pricing: no tax is added on top.

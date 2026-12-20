@@ -248,7 +248,7 @@ export const addons: Addon[] = [
     faq: [
       {
         q: "Can I book karaoke without a DJ?",
-        a: "Yes — see our Karaoke Packages section for standalone bookings starting at $400.",
+        a: "Yes — see our Karaoke Packages section for standalone bookings starting at $452.",
       },
       {
         q: "What if my song isn't in the library?",

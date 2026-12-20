@@ -250,8 +250,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Starter",
-      price: "$1,800",
-        priceNum: 1800,
+      price: "$2,034",
+        priceNum: 2034,
         description: "Ideal for small gatherings",
         features: [
           "4 hours of DJ service",
@@ -263,8 +263,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Professional",
-        price: "$2,800",
-        priceNum: 2800,
+        price: "$3,164",
+        priceNum: 3164,
         description: "Perfect for corporate celebrations",
         features: [
           "6 hours of DJ service",
@@ -279,8 +279,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Executive",
-        price: "$3,500",
-        priceNum: 3500,
+        price: "$3,955",
+        priceNum: 3955,
         description: "High-end corporate entertainment",
         features: [
           "8 hours of DJ service",
@@ -295,8 +295,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Enterprise",
-        price: "$5,000",
-        priceNum: 5000,
+        price: "$5,650",
+        priceNum: 5650,
         description: "Large-scale corporate events",
         features: [
           "10+ hours of service",
@@ -317,8 +317,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Basic",
-      price: "$1,200",
-        priceNum: 1200,
+      price: "$1,356",
+        priceNum: 1356,
         description: "School dances & events",
         features: [
           "3 hours of DJ service",
@@ -330,8 +330,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Standard",
-        price: "$1,600",
-        priceNum: 1600,
+        price: "$1,808",
+        priceNum: 1808,
         description: "Enhanced school events",
         features: [
           "4 hours of DJ service",
@@ -345,8 +345,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Prom Package",
-        price: "$2,160",
-        priceNum: 2160,
+        price: "$2,440.80",
+        priceNum: 2440.8,
         description: "Perfect for prom night",
         features: [
           "5 hours of DJ service",
@@ -360,8 +360,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Homecoming",
-        price: "$3,000",
-        priceNum: 3000,
+        price: "$3,390",
+        priceNum: 3390,
         description: "Ultimate homecoming experience",
         features: [
           "6 hours of DJ service",
@@ -382,8 +382,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Party Starter",
-      price: "$1,500",
-        priceNum: 1500,
+      price: "$1,695",
+        priceNum: 1695,
         description: "Great for birthday parties",
         features: [
           "3 hours of DJ service",
@@ -395,8 +395,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Celebration",
-        price: "$1,800",
-        priceNum: 1800,
+        price: "$2,034",
+        priceNum: 2034,
         description: "Milestone celebrations",
         features: [
           "4 hours of DJ service",
@@ -410,8 +410,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "VIP Party",
-        price: "$2,500",
-        priceNum: 2500,
+        price: "$2,825",
+        priceNum: 2825,
         description: "Exclusive private events",
         features: [
           "6 hours of DJ service",
@@ -425,8 +425,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Extravaganza",
-        price: "$4,000",
-        priceNum: 4000,
+        price: "$4,520",
+        priceNum: 4520,
         description: "Luxury party experience",
         features: [
           "8 hours of DJ service",
@@ -447,8 +447,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Club Night",
-        price: "$1,500",
-        priceNum: 1500,
+        price: "$1,695",
+        priceNum: 1695,
         description: "Club-style experience",
         features: [
           "4 hours of DJ service",
@@ -460,8 +460,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Rave Ready",
-        price: "$2,500",
-        priceNum: 2500,
+        price: "$2,825",
+        priceNum: 2825,
         description: "Festival-inspired energy",
         features: [
           "6 hours of DJ service",
@@ -476,8 +476,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Festival",
-        price: "$4,000",
-        priceNum: 4000,
+        price: "$4,520",
+        priceNum: 4520,
         description: "Full festival production",
         features: [
           "8 hours of DJ service",
@@ -492,8 +492,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Ultra",
-        price: "$5,000",
-        priceNum: 5000,
+        price: "$5,650",
+        priceNum: 5650,
         description: "Ultimate EDM experience",
         features: [
           "10+ hours of service",
@@ -515,8 +515,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Basic",
-        price: "$400",
-        priceNum: 400,
+        price: "$452",
+        priceNum: 452,
         description: "Small gatherings",
         features: [
           "2 hours of karaoke",
@@ -528,8 +528,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Standard",
-        price: "$600",
-        priceNum: 600,
+        price: "$678",
+        priceNum: 678,
         description: "Perfect for parties",
         features: [
           "3 hours of karaoke",
@@ -543,8 +543,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Premium",
-        price: "$850",
-        priceNum: 850,
+        price: "$960.50",
+        priceNum: 960.5,
         description: "Enhanced experience",
         features: [
           "4 hours of karaoke",
@@ -558,8 +558,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Ultimate",
-        price: "$1,200",
-        priceNum: 1200,
+        price: "$1,356",
+        priceNum: 1356,
         description: "Full karaoke production",
         features: [
           "5+ hours of karaoke",
@@ -580,8 +580,8 @@ const packageData: Record<string, { title: string; description: string; packages
     packages: [
       {
         name: "Basic AV",
-        price: "$3,625",
-        priceNum: 3625,
+        price: "$4,096.25",
+        priceNum: 4096.25,
         description: "Essential AV setup",
         features: [
           "Mackie + EV pro sound system",
@@ -594,8 +594,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Standard AV",
-        price: "$6,500",
-        priceNum: 6500,
+        price: "$7,345",
+        priceNum: 7345,
         description: "Enhanced production",
         features: [
           "EV 1200W subs + Mackie tops",
@@ -611,8 +611,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Premium AV",
-        price: "$10,750",
-        priceNum: 10750,
+        price: "$12,147.50",
+        priceNum: 12147.5,
         description: "Full production package",
         features: [
           "Full EV/Mackie concert sound",
@@ -627,8 +627,8 @@ const packageData: Record<string, { title: string; description: string; packages
       },
       {
         name: "Enterprise AV",
-        price: "$17,250",
-        priceNum: 17250,
+        price: "$19,492.50",
+        priceNum: 19492.5,
         description: "Large-scale production",
         features: [
           "Multi-zone audio system",

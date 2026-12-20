@@ -9,6 +9,7 @@ import { useTabInsets } from "@/components/app/useTabInsets";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useBooking, type Category, type Package } from "@/lib/booking";
+import { money } from "@/lib/format";
 import { tick } from "@/lib/haptics";
 import { categoryImage } from "@/lib/images";
 import { readable } from "@/lib/layout";
@@ -24,7 +25,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${pkg.name} package, $${pkg.price} plus HST. See what's included.`}
+      accessibilityLabel={`${pkg.name} package, ${money(pkg.price)} flat fee. See what's included.`}
       onPress={() => router.push({ pathname: "/package/[id]", params: { id: pkg.id } })}
       className={cn(
         "mx-margin rounded-card border-hairline bg-card p-inset active:opacity-80",
@@ -169,7 +170,7 @@ export default function PackagesScreen() {
       ListFooterComponent={
         category ? (
           <Text variant="caption" className="px-margin pt-stack text-center">
-            13% HST is added at checkout. A 50% deposit secures your date.
+            Flat fee — no taxes added. A 50% deposit secures your date.
           </Text>
         ) : undefined
       }

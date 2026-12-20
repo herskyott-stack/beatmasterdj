@@ -9,7 +9,7 @@ export const businessStructuredData = {
   "description": "Beatmaster DJ is an Ottawa wedding and event DJ service run by Jake Hersky (DJ Hersky) — the same DJ at every event, never a substitute. Weddings first — bilingual EN/FR MC, live mixing at every package — plus corporate events, private parties and school functions across Ottawa and Gatineau, with professional sound and lighting included. 500+ events, 15+ years of experience.",
   "telephone": "+1-613-837-4488",
   "email": "hersky.ott@gmail.com",
-  "priceRange": "CA$1,200 - CA$5,650",
+  "priceRange": "CA$1,356 - CA$5,650",
   "currenciesAccepted": "CAD",
   "address": {
     "@type": "PostalAddress",

@@ -26,7 +26,7 @@ export default function AgreementScreen() {
         ["Location", d.eventLocation],
         ["Package", `${selected.category.title}, ${selected.pkg.name} (${money(selected.pkg.price)})`],
         ...(selectedAddons.length ? [["Add-ons", selectedAddons.map((a) => a.name).join(", ")] as [string, string]] : []),
-        ["Total with HST", money(totals.total)],
+        ["Total", money(totals.total)],
       ]
     : [];
 

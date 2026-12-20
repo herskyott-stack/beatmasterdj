@@ -36,7 +36,7 @@ export default function AddonsScreen() {
           <Text className="text-center text-[15px] leading-[21px] text-muted-foreground">
             {selected ? `${selected.pkg.name} package` : ""}
             {draft.addonIds.length ? ` + ${draft.addonIds.length} add-on${draft.addonIds.length > 1 ? "s" : ""}` : ""}
-            {totals ? ` · ${money(totals.subtotal)} + HST` : ""}
+            {totals ? ` · ${money(totals.subtotal)}` : ""}
           </Text>
           <Button onPress={() => router.push("/booking/details")}>
             {draft.addonIds.length ? "Continue" : "Continue without add-ons"}
@@ -54,7 +54,7 @@ export default function AddonsScreen() {
               key={addon.id}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: on }}
-              accessibilityLabel={`${addon.name}, ${money(addon.price)} plus HST`}
+              accessibilityLabel={`${addon.name}, ${money(addon.price)}`}
               onPress={() => {
                 tick();
                 toggleAddon(addon.id);
@@ -71,7 +71,7 @@ export default function AddonsScreen() {
                 <Text className="font-body-semi">{addon.name}</Text>
                 <Text className="text-[15px] leading-[21px] text-muted-foreground">{addon.description}</Text>
                 <Text className="font-display text-[20px] leading-[26px]">
-                  {money(addon.price)} <Text variant="caption">+ HST</Text>
+                  {money(addon.price)}
                 </Text>
               </View>
               <Icon

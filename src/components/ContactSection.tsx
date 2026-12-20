@@ -140,31 +140,31 @@ const ContactSection = () => {
                     </optgroup>
                     <optgroup label="Corporate Event">
                       <option value="Corporate - General Inquiry">Corporate — General Inquiry</option>
-                      <option value="Corporate - Starter Package">Corporate — Starter ($1,800)</option>
-                      <option value="Corporate - Professional Package">Corporate — Professional ($2,800)</option>
-                      <option value="Corporate - Executive Package">Corporate — Executive ($3,500)</option>
-                      <option value="Corporate - Enterprise Package">Corporate — Enterprise ($5,000)</option>
+                      <option value="Corporate - Starter Package">Corporate — Starter ($2,034)</option>
+                      <option value="Corporate - Professional Package">Corporate — Professional ($3,164)</option>
+                      <option value="Corporate - Executive Package">Corporate — Executive ($3,955)</option>
+                      <option value="Corporate - Enterprise Package">Corporate — Enterprise ($5,650)</option>
                     </optgroup>
                     <optgroup label="School Event">
                       <option value="School - General Inquiry">School — General Inquiry</option>
-                      <option value="School - Basic Package">School — Basic ($1,200)</option>
-                      <option value="School - Standard Package">School — Standard ($1,600)</option>
-                      <option value="School - Prom Package">School — Prom ($2,160)</option>
-                      <option value="School - Homecoming Package">School — Homecoming ($3,000)</option>
+                      <option value="School - Basic Package">School — Basic ($1,356)</option>
+                      <option value="School - Standard Package">School — Standard ($1,808)</option>
+                      <option value="School - Prom Package">School — Prom ($2,440.80)</option>
+                      <option value="School - Homecoming Package">School — Homecoming ($3,390)</option>
                     </optgroup>
                     <optgroup label="Private Party">
                       <option value="Private - General Inquiry">Private Party — General Inquiry</option>
-                      <option value="Private - Party Starter Package">Private — Party Starter ($1,500)</option>
-                      <option value="Private - Celebration Package">Private — Celebration ($1,800)</option>
-                      <option value="Private - VIP Party Package">Private — VIP Party ($2,500)</option>
-                      <option value="Private - Extravaganza Package">Private — Extravaganza ($4,000)</option>
+                      <option value="Private - Party Starter Package">Private — Party Starter ($1,695)</option>
+                      <option value="Private - Celebration Package">Private — Celebration ($2,034)</option>
+                      <option value="Private - VIP Party Package">Private — VIP Party ($2,825)</option>
+                      <option value="Private - Extravaganza Package">Private — Extravaganza ($4,520)</option>
                     </optgroup>
                     <optgroup label="EDM Event">
                       <option value="EDM - General Inquiry">EDM — General Inquiry</option>
-                      <option value="EDM - Club Night Package">EDM — Club Night ($1,500)</option>
-                      <option value="EDM - Rave Ready Package">EDM — Rave Ready ($2,500)</option>
-                      <option value="EDM - Festival Package">EDM — Festival ($4,000)</option>
-                      <option value="EDM - Ultra Package">EDM — Ultra ($5,000)</option>
+                      <option value="EDM - Club Night Package">EDM — Club Night ($1,695)</option>
+                      <option value="EDM - Rave Ready Package">EDM — Rave Ready ($2,825)</option>
+                      <option value="EDM - Festival Package">EDM — Festival ($4,520)</option>
+                      <option value="EDM - Ultra Package">EDM — Ultra ($5,650)</option>
                     </optgroup>
                     <optgroup label="Karaoke">
                       <option value="Karaoke - General Inquiry">Karaoke — General Inquiry</option>

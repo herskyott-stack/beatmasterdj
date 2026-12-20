@@ -77,7 +77,7 @@ export default function PackageScreen() {
           ))}
         </View>
         <Text variant="caption" className="mt-group">
-          13% HST is added at checkout. A 50% deposit secures your date, and the rest is due on the day of your event.
+          Flat fee — no taxes added. A 50% deposit secures your date, and the rest is due on the day of your event.
         </Text>
       </ScrollView>
       <BottomBar>

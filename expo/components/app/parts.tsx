@@ -16,14 +16,13 @@ export function useLift(): ViewStyle {
   return { shadowColor: c.foreground, shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 };
 }
 
-/** A price set like a place-card numeral, "+ HST" small on the same baseline. */
-export function Price({ amount, size = 34, hst = true }: { amount: number; size?: number; hst?: boolean }) {
+/** A price set like a place-card numeral — a flat fee, nothing added on top. */
+export function Price({ amount, size = 34 }: { amount: number; size?: number }) {
   return (
-    <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
+    <View style={{ flexDirection: "row", alignItems: "baseline" }}>
       <Text className="font-display text-foreground" style={{ fontSize: size, lineHeight: Math.round(size * 1.2) }}>
         {money(amount)}
       </Text>
-      {hst ? <Text variant="caption">+ HST</Text> : null}
     </View>
   );
 }
