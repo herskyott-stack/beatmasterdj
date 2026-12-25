@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
+import { copyLeadToHub } from "@/lib/hubCopy";
 import { packageData } from "@/lib/bookingCatalog";
 import { GOOGLE_REVIEWS_URL, sergiuReview, sydneyReview, testimonials } from "@/lib/reviews";
 import heroImage from "@/assets/real/weddings/sydney-blake-dance-floor.jpg";
@@ -117,6 +118,13 @@ const copy = {
 const saveLeadToAdmin = (form: HTMLFormElement) => {
   const data = new FormData(form);
   const venue = String(data.get("venue") ?? "").trim();
+  const eventDate = String(data.get("event_date") ?? "").trim();
+  copyLeadToHub({
+    name: String(data.get("name") ?? "").trim() || "Website inquiry",
+    email: String(data.get("email") ?? "").trim(),
+    phone: String(data.get("phone") ?? "").trim(),
+    details: ["Wedding date check", eventDate && `Date: ${eventDate}`, venue && `Venue: ${venue}`],
+  });
   const insertPromise = supabase.from("leads").insert({
     name: String(data.get("name") ?? "").trim() || "Website inquiry",
     email: String(data.get("email") ?? "").trim(),

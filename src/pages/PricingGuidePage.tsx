@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { copyLeadToHub } from "@/lib/hubCopy";
 
 const leadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100, "Name is too long."),
@@ -64,6 +65,7 @@ const PricingGuidePage = () => {
     }
 
     setSubmitting(true);
+    copyLeadToHub({ name: parsed.data.name, email: parsed.data.email, details: ["Asked for the wedding pricing guide"] });
     try {
       // Save the lead to Supabase (never blocks the user-facing success state).
       try {

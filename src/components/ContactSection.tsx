@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import SectionHeader from "@/components/SectionHeader";
 import { supabase } from "@/integrations/supabase/client";
+import { copyLeadToHub } from "@/lib/hubCopy";
 
 // Save every inquiry as a lead in the admin (Leads & Email pipeline) in
 // addition to the FormSubmit email. Never block the form on this — the
@@ -15,6 +16,18 @@ const saveLeadToAdmin = (form: HTMLFormElement) => {
   const first = String(data.get("first_name") ?? "").trim();
   const last = String(data.get("last_name") ?? "").trim();
   const promo = String(data.get("promo_code") ?? "").trim().toUpperCase();
+  const field = (name: string) => String(data.get(name) ?? "").trim();
+  copyLeadToHub({
+    name: `${first} ${last}`.trim() || "Website inquiry",
+    email: field("email"),
+    phone: field("phone"),
+    details: [
+      field("event_type") && `Event: ${field("event_type")}`,
+      field("event_date") && `Date: ${field("event_date")}`,
+      promo && `Promo code: ${promo}`,
+      field("message"),
+    ],
+  });
   const insertPromise = supabase.from("leads").insert({
     name: `${first} ${last}`.trim() || "Website inquiry",
     email: String(data.get("email") ?? "").trim(),
