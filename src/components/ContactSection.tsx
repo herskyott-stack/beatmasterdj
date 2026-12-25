@@ -1,3 +1,4 @@
+import { promosActive } from "@/lib/promos";
 import { FormEvent } from "react";
 import { Mail, Phone, MapPin, Send, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -180,9 +181,9 @@ const ContactSection = () => {
                     type="text"
                     name="promo_code"
                     className={inputClasses}
-                    placeholder="FIRST15 or RETURN20"
+                    placeholder={promosActive() ? "FIRST15 or RETURN20" : "Promo code"}
                   />
-                  <p className="text-xs text-muted-foreground mt-1">FIRST15 = 15% off your first booking · RETURN20 = 20% off a return booking. Off the package price, on deposits made by Dec 31, 2026.</p>
+                  {promosActive() && <p className="text-xs text-muted-foreground mt-1">FIRST15 = 15% off your first booking · RETURN20 = 20% off a return booking. Off the package price, on deposits made by Dec 31, 2026.</p>}
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Message</label>

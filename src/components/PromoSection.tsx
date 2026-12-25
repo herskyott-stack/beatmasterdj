@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { BadgePercent, ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { promosActive } from "@/lib/promos";
 import SectionHeader from "@/components/SectionHeader";
 
 // Current promotions (replaced the ended Summer Giveaway on 2026-10-26).
@@ -28,7 +29,7 @@ export const PromoBanner = () => {
     }
   });
 
-  if (dismissed) return null;
+  if (dismissed || !promosActive()) return null;
 
   const dismiss = () => {
     try {
@@ -83,6 +84,8 @@ const PromoSection = () => {
   // dead self-link. There, send visitors to /contact instead — the inquiry
   // form is where the event date and promo code are actually entered.
   const checkDateHref = pathname === "/book" ? "/contact" : "/book";
+
+  if (!promosActive()) return null;
 
   return (
   <section id="promos" className="py-14 md:py-20 relative overflow-hidden">

@@ -1,5 +1,6 @@
 import { Instagram, Phone, Mail, MapPin } from "lucide-react";
 import { Link } from "@/lib/router-compat";
+import { HerskyFamily } from "@/components/HerskyFamily";
 
 const linkCls = "inline-flex min-h-11 items-center text-[0.9375rem] text-muted-foreground hover:text-foreground underline-offset-4 hover:underline";
 
@@ -73,6 +74,8 @@ const Footer = () => (
           </ul>
         </div>
       </div>
+
+      <HerskyFamily />
 
       <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-3">
         <p className="text-sm">© {new Date().getFullYear()} Beatmaster DJ. All rights reserved.</p>
