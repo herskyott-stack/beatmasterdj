@@ -470,7 +470,7 @@ export type InstallPackage = {
 export const INSTALL_PACKAGES: InstallPackage[] = [
   {
     name: "Small Room",
-    from: "$5,900",
+    from: "$6,990",
     room: "Cafés, lounges, salons and small bars",
     features: [
       "4 colour wash lights",
@@ -481,7 +481,7 @@ export const INSTALL_PACKAGES: InstallPackage[] = [
   },
   {
     name: "Dance Floor",
-    from: "$15,900",
+    from: "$16,900",
     room: "Bars that already have good sound",
     features: [
       "2 moving heads, 4 pixel bars, 4 colour washes",
@@ -493,7 +493,7 @@ export const INSTALL_PACKAGES: InstallPackage[] = [
   },
   {
     name: "Dance Floor + Sound",
-    from: "$24,900",
+    from: "$26,900",
     room: "Bars and small clubs, about 120 people",
     features: [
       "Everything in Dance Floor",
@@ -505,7 +505,7 @@ export const INSTALL_PACKAGES: InstallPackage[] = [
   },
   {
     name: "Full Club",
-    from: "$49,900",
+    from: "$50,500",
     room: "Clubs and event centres, about 250 people",
     features: [
       "4 larger moving heads, 6 pixel bars, 6 colour washes",
@@ -524,9 +524,9 @@ export type BuildOption = { id: string; level: BuildLevel; name: string; note: s
 export type BuildItem = { id: string; name: string; what: string; max: number; options: BuildOption[] };
 
 /** Controller, wireless transmitter, layout, show programming, lessons and opening night. */
-export const BUILD_BASE = 2900;
+export const BUILD_BASE = 3799;
 /** One-time safety kit, added whenever there is a CO₂ jet. */
-export const CO2_KIT = 1495;
+export const CO2_KIT = 1749;
 
 export const BUILD_ITEMS: BuildItem[] = [
   {
@@ -535,7 +535,7 @@ export const BUILD_ITEMS: BuildItem[] = [
     what: "Beams and patterns that sweep the room",
     max: 24,
     options: [
-      { id: "bd35", level: "budget", name: "Big Dipper 35W spot", note: "Small rooms, low ceilings", price: 379 },
+      { id: "bd35", level: "budget", name: "Big Dipper 35W spot", note: "Small rooms, low ceilings", price: 389 },
       { id: "bd150", level: "budget", name: "Big Dipper 150W beam", note: "Bright beams on a budget", price: 849 },
       { id: "ch260", level: "club", name: "Chauvet Spot 260X, 75W", note: "Sharper patterns, smoother moves", price: 2249 },
       { id: "ch360", level: "pro", name: "Chauvet Spot 360X, 100W", note: "Brightest, with zoom and two prisms", price: 2949 },
@@ -548,8 +548,8 @@ export const BUILD_ITEMS: BuildItem[] = [
     max: 40,
     options: [
       { id: "bd54", level: "budget", name: "Big Dipper 54W RGB", note: "Basic colours", price: 249 },
-      { id: "ch64", level: "club", name: "Chauvet SlimPAR 64 RGBA", note: "Warmer tones, slim body", price: 599 },
-      { id: "chq12", level: "pro", name: "Chauvet SlimPAR Q12", note: "Brightest, flicker-free on camera", price: 749 },
+      { id: "ch64", level: "club", name: "Chauvet SlimPAR 64 RGBA", note: "Warmer tones, slim body", price: 619 },
+      { id: "chq12", level: "pro", name: "Chauvet SlimPAR Q12", note: "Brightest, flicker-free on camera", price: 789 },
     ],
   },
   {
@@ -569,7 +569,7 @@ export const BUILD_ITEMS: BuildItem[] = [
     what: "Glowing lines on the ceiling or booth",
     max: 40,
     options: [
-      { id: "adj360", level: "budget", name: "ADJ Pixel Tube 360", note: "Wired, so no charging", price: 449 },
+      { id: "adj360", level: "budget", name: "ADJ Pixel Tube 360", note: "Wired, so no charging", price: 519 },
       { id: "chstick", level: "club", name: "Chauvet Freedom Stick", note: "Wireless. Staff recharge it", price: 579 },
       { id: "chflex", level: "pro", name: "Chauvet Freedom Flex Stick", note: "More pixels, true white. Staff recharge it", price: 1099 },
     ],
@@ -590,7 +590,7 @@ export const BUILD_ITEMS: BuildItem[] = [
     what: "The hit when the drop lands",
     max: 12,
     options: [
-      { id: "chfx", level: "budget", name: "Chauvet Shocker FX", note: "Compact", price: 479 },
+      { id: "chfx", level: "budget", name: "Chauvet Shocker FX", note: "Compact", price: 499 },
       { id: "ch480", level: "club", name: "Chauvet Shocker Panel 480", note: "Fills a dance floor", price: 899 },
       { id: "chpfx", level: "pro", name: "Chauvet Shocker Panel FX", note: "Colour and white in 16 sections", price: 1299 },
     ],
@@ -601,9 +601,9 @@ export const BUILD_ITEMS: BuildItem[] = [
     what: "Cold white blasts at the push of a button",
     max: 8,
     options: [
-      { id: "cfx", level: "budget", name: "CryoFX basic jet", note: "Fixed position", price: 1349 },
-      { id: "micro", level: "club", name: "Club Cannon Micro Jet", note: "Small body, made for installs", price: 2149 },
-      { id: "projet", level: "pro", name: "Club Cannon Pro Jet", note: "Easy to re-aim and link together", price: 3099 },
+      { id: "cfx", level: "budget", name: "CryoFX basic jet", note: "Fixed position", price: 1549 },
+      { id: "micro", level: "club", name: "Club Cannon Micro Jet", note: "Small body, made for installs", price: 2399 },
+      { id: "projet", level: "pro", name: "Club Cannon Pro Jet", note: "Easy to re-aim and link together", price: 3399 },
     ],
   },
   {
@@ -613,7 +613,7 @@ export const BUILD_ITEMS: BuildItem[] = [
     max: 4,
     options: [
       { id: "h1", level: "budget", name: "Chauvet Hurricane Haze 1DX", note: "Rooms up to about 120 people", price: 799 },
-      { id: "h4", level: "pro", name: "Chauvet Hurricane Haze 4D", note: "Bigger rooms", price: 1199 },
+      { id: "h4", level: "pro", name: "Chauvet Hurricane Haze 4D", note: "Bigger rooms", price: 1249 },
     ],
   },
   {
@@ -622,7 +622,7 @@ export const BUILD_ITEMS: BuildItem[] = [
     what: "Tuned to the room, with a limiter",
     max: 1,
     options: [
-      { id: "s2", level: "budget", name: "2 Mackie tops, 2 EV 12-inch subs", note: "About 120 people", price: 9000 },
+      { id: "s2", level: "budget", name: "2 Mackie tops, 2 EV 12-inch subs", note: "About 120 people", price: 9949 },
       { id: "s4", level: "pro", name: "4 Mackie tops, 4 EV 18-inch subs", note: "About 250 people", price: 21900 },
     ],
   },
@@ -631,8 +631,8 @@ export const BUILD_ITEMS: BuildItem[] = [
 /** Extras that come free as the build grows. */
 export const BUILD_PERKS = [
   { at: 10000, perk: "A free visit after 3 months to add new looks" },
-  { at: 20000, perk: "3 months of Fresh Show care" },
-  { at: 35000, perk: "6 months of Fresh Show care, and Jake runs a second night live" },
+  { at: 20000, perk: "2 free visits in the first year to add new looks" },
+  { at: 35000, perk: "3 months of Fresh Show care, and Jake runs a second night live" },
 ];
 
 export type Build = Record<string, { count: number; option: string }>;

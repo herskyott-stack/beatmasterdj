@@ -65,8 +65,8 @@ describe("booking totals", () => {
   });
 
   it("adds the CO2 safety kit once, caps counts and never gets cheaper with quality", () => {
-    expect(priceBuild(makeBuild({ co2: 2 }, "budget")).total).toBe(BUILD_BASE + CO2_KIT + 2 * 1349);
-    expect(priceBuild(makeBuild({ sound: 9 }, "budget")).total).toBe(BUILD_BASE + 9000);
+    expect(priceBuild(makeBuild({ co2: 2 }, "budget")).total).toBe(BUILD_BASE + CO2_KIT + 2 * 1549);
+    expect(priceBuild(makeBuild({ sound: 9 }, "budget")).total).toBe(BUILD_BASE + 9949);
     for (const item of BUILD_ITEMS) {
       const one = (l: "budget" | "club" | "pro") => priceBuild(makeBuild({ [item.id]: 1 }, l)).total;
       expect(one("budget")).toBeLessThanOrEqual(one("club"));

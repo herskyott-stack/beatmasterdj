@@ -205,7 +205,7 @@ const InstallsPage = () => (
             </h2>
             <p className="mt-3 text-muted-foreground">
               Lights and Sound is $995 a night. Dance Floor + Sound starts at
-              $24,900. That&rsquo;s about 25 rental nights, or six months of
+              $26,900. That&rsquo;s about 27 rental nights, or six months of
               Saturdays, and then it&rsquo;s yours.
             </p>
             <Button variant="outline" className="mt-5" asChild>
