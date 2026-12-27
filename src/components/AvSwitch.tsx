@@ -8,7 +8,10 @@ const TABS = [
 
 /** Keeps the two ways to buy AV apart: one-night rentals and permanent installs. */
 const AvSwitch = ({ active }: { active: "night" | "install" }) => (
-  <nav aria-label="AV and lighting options" className="container mx-auto px-4 mb-12">
+  <nav
+    aria-label="AV and lighting options"
+    className="container mx-auto px-4 mb-12"
+  >
     <div className="grid grid-cols-2 gap-1 max-w-md mx-auto rounded-full border border-border bg-card p-1">
       {TABS.map((t) => (
         <Link
@@ -17,7 +20,9 @@ const AvSwitch = ({ active }: { active: "night" | "install" }) => (
           aria-current={active === t.id ? "page" : undefined}
           className={cn(
             "flex min-h-12 items-center justify-center rounded-full px-3 text-center text-[0.9375rem] font-semibold",
-            active === t.id ? "bg-primary text-primary-foreground" : "text-foreground hover:text-primary",
+            active === t.id
+              ? "bg-primary text-primary-foreground"
+              : "text-foreground hover:text-primary",
           )}
         >
           {t.label}

@@ -7,6 +7,7 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import SectionHeader from "@/components/SectionHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { copyLeadToHub } from "@/lib/hubCopy";
+import { BUILD_NOTE_KEY } from "@/components/InstallBuilder";
 
 // Save every inquiry as a lead in the admin (Leads & Email pipeline) in
 // addition to the FormSubmit email. Never block the form on this — the
@@ -69,13 +70,23 @@ const inputClasses =
 const PRESETS: Record<string, string> = {
   install: "AV - Permanent Install Walkthrough",
   residency: "AV - Nightly Residency",
+  build: "AV - Custom Install Build",
 };
 
 const ContactSection = () => {
   const typeRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const preset = PRESETS[new URLSearchParams(window.location.search).get("for") ?? ""];
     if (preset && typeRef.current) typeRef.current.value = preset;
+    if (preset === PRESETS["build"] && messageRef.current && !messageRef.current.value) {
+      try {
+        messageRef.current.value = sessionStorage.getItem(BUILD_NOTE_KEY) ?? "";
+        messageRef.current.rows = 14;
+      } catch {
+        // Storage can be blocked; the visitor can still type their build.
+      }
+    }
   }, []);
   const ref = useRevealOnScroll<HTMLElement>();
   return (
@@ -203,6 +214,7 @@ const ContactSection = () => {
                       <option value="AV - Full Takeover">Per night — Full Takeover ($1,495)</option>
                       <option value="AV - Nightly Residency">Per night — Weekly or monthly residency</option>
                       <option value="AV - Permanent Install Walkthrough">Permanent install — Free walkthrough</option>
+                      <option value="AV - Custom Install Build">Permanent install — My custom build</option>
                     </optgroup>
                   </select>
                 </div>
@@ -219,6 +231,7 @@ const ContactSection = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">Message</label>
                   <textarea
+                    ref={messageRef}
                     name="message"
                     rows={4}
                     className={`${inputClasses} resize-none`}

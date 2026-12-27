@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { INSTALL_PACKAGES, bookingTotals, findPackage, packageId } from "@/lib/bookingCatalog";
+import { BUILD_BASE, BUILD_ITEMS, CO2_KIT, INSTALL_PACKAGES, bookingTotals, findPackage, makeBuild, packageId, priceBuild } from "@/lib/bookingCatalog";
 import { priceBooking } from "@/lib/bookingCheckout.server";
 
 describe("booking totals", () => {
@@ -47,5 +47,30 @@ describe("booking totals", () => {
   it("refuses a package or add-on that is not in the catalogue", () => {
     expect(priceBooking("weddings-free", [])).toBeNull();
     expect(priceBooking("weddings-classic", ["made-up"])).toBeNull();
+  });
+
+  it("prices a custom build, close to the set install packages", () => {
+    expect(priceBuild(makeBuild({}, "club")).total).toBe(BUILD_BASE);
+    const near = (counts: Record<string, number>, picks: Record<string, string>, from: string) => {
+      const b = makeBuild(counts, "club");
+      for (const [k, o] of Object.entries(picks)) b[k]!.option = o;
+      const set = Number(from.replace(/[$,]/g, ""));
+      expect(Math.abs(priceBuild(b).total - set) / set).toBeLessThan(0.03);
+    };
+    const [small, floor, floorSound, club] = INSTALL_PACKAGES;
+    near({ pars: 4 }, { pars: "chq12" }, small!.from);
+    near({ movers: 2, bars: 4, pars: 4, haze: 1 }, { pars: "chq12" }, floor!.from);
+    near({ movers: 2, bars: 4, pars: 4, haze: 1, sound: 1 }, { pars: "chq12" }, floorSound!.from);
+    near({ movers: 4, bars: 6, pars: 6, haze: 1, sound: 1 }, { movers: "ch360", pars: "chq12", haze: "h4", sound: "s4" }, club!.from);
+  });
+
+  it("adds the CO2 safety kit once, caps counts and never gets cheaper with quality", () => {
+    expect(priceBuild(makeBuild({ co2: 2 }, "budget")).total).toBe(BUILD_BASE + CO2_KIT + 2 * 1349);
+    expect(priceBuild(makeBuild({ sound: 9 }, "budget")).total).toBe(BUILD_BASE + 9000);
+    for (const item of BUILD_ITEMS) {
+      const one = (l: "budget" | "club" | "pro") => priceBuild(makeBuild({ [item.id]: 1 }, l)).total;
+      expect(one("budget")).toBeLessThanOrEqual(one("club"));
+      expect(one("club")).toBeLessThanOrEqual(one("pro"));
+    }
   });
 });
