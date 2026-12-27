@@ -7,6 +7,8 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GearSection from "@/components/GearSection";
+import AvSwitch from "@/components/AvSwitch";
+import { packageData as catalogPackages } from "@/lib/bookingCatalog";
 
 // Import category hero images
 import weddingHero from "@/assets/real/weddings/wedding-forest-ceremony.jpg";
@@ -575,74 +577,9 @@ const packageData: Record<string, { title: string; description: string; packages
     ],
   },
   av: {
-    title: "AV Production Packages",
-    description: "Full audio-visual production with pro sound, intelligent lighting, and staging.",
-    packages: [
-      {
-        name: "Basic AV",
-        price: "$4,096.25",
-        priceNum: 4096.25,
-        description: "Essential AV setup",
-        features: [
-          "Mackie + EV pro sound system",
-          "Mackie tops on tripod stands",
-          "Wireless microphones",
-          "Basic stage lighting",
-          "Setup & teardown",
-          "On-site AV run by Jake",
-        ],
-      },
-      {
-        name: "Standard AV",
-        price: "$7,345",
-        priceNum: 7345,
-        description: "Enhanced production",
-        features: [
-          "EV 1200W subs + Mackie tops",
-          "Full-range stacks + EV subwoofers",
-          "Multiple wireless mics",
-          "LED uplighting",
-          "Laser + fog FX",
-          "Setup & teardown",
-          "On-site AV run by Jake",
-          "Backup equipment",
-        ],
-        featured: true,
-      },
-      {
-        name: "Premium AV",
-        price: "$12,147.50",
-        priceNum: 12147.5,
-        description: "Full production package",
-        features: [
-          "Full EV/Mackie concert sound",
-          "EV sub array + Mackie tops",
-          "Multiple wireless systems",
-          "Intelligent lighting rig: movers, bars, laser",
-          "Wireless DMX across every fixture",
-          "Stage design",
-          "Production run by Jake",
-          "Backup systems",
-        ],
-      },
-      {
-        name: "Enterprise AV",
-        price: "$19,492.50",
-        priceNum: 19492.5,
-        description: "Large-scale production",
-        features: [
-          "Multi-zone audio system",
-          "Full intelligent lighting production",
-          "Full lighting design",
-          "Custom staging",
-          "Dual fog + laser FX show",
-          "Dedicated lighting operator",
-          "Production coordinated by Jake",
-          "24/7 support",
-          "Complete redundancy",
-        ],
-      },
-    ],
+    title: "AV & Lighting by the Night",
+    description: "Lights, sound and a crew for one night. We bring it, run it and take it home.",
+    packages: catalogPackages["av"] ?? [],
   },
 };
 
@@ -717,6 +654,8 @@ const PackagesPage = () => {
           </div>
         </div>
 
+        {category === "av" && <AvSwitch active="night" />}
+
         {/* Real performance photos — per category (weddings gets a second personality row) */}
         {category &&
           realPhotoStrips[category] &&
@@ -769,7 +708,7 @@ const PackagesPage = () => {
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary rounded-full">
                       <div className="flex items-center gap-1">
                         <Star className="w-3 h-3 fill-current text-primary-foreground" />
-                        <span className="text-xs font-semibold uppercase tracking-wider text-primary-foreground">Most Popular</span>
+                        <span className="text-xs font-semibold uppercase tracking-wider text-primary-foreground">{category === "av" ? "Best value" : "Most Popular"}</span>
                       </div>
                     </div>
                   )}
@@ -785,7 +724,9 @@ const PackagesPage = () => {
                     <CardTitle className="text-xl">{pkg.name}</CardTitle>
                     <CardDescription>{pkg.description}</CardDescription>
                     <div className="mt-4">
-                      <span className="font-display text-4xl font-bold text-foreground">{pkg.price}</span>                    </div>
+                      <span className="font-display text-4xl font-bold text-foreground">{pkg.price}</span>
+                      {category === "av" && <span className="ml-1 text-muted-foreground">a night</span>}
+                    </div>
                   </CardHeader>
                   <CardContent className="pb-6">
                     <ul className="space-y-3">
@@ -818,6 +759,35 @@ const PackagesPage = () => {
             })}
           </div>
         </div>
+
+        {category === "av" && (
+          <div className="container mx-auto px-4 mt-16">
+            <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+              <Card>
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="font-display text-2xl font-bold text-foreground mb-2">Every week? Pay less.</h2>
+                  <p className="text-muted-foreground mb-5">
+                    Book 4 or more nights in a month and take 15% off each one. Lights and Sound drops to $845.75 a night.
+                  </p>
+                  <Button variant="outline" asChild>
+                    <Link to="/contact?for=residency">Ask about a residency</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="font-display text-2xl font-bold text-foreground mb-2">Try it, then keep it</h2>
+                  <p className="text-muted-foreground mb-5">
+                    Sign for a permanent install within 60 days and half of one night&rsquo;s fee comes off the price.
+                  </p>
+                  <Button variant="outline" asChild>
+                    <Link to="/installs">See permanent installs</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        )}
 
         {/* The real rig — every package runs on this gear */}
         <GearSection />

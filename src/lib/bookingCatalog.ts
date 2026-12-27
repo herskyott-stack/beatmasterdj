@@ -397,73 +397,145 @@ export const packageData: Record<string, Package[]> = {
       ],
     },
   ],
+  // Per-night production, no DJ set. Permanent installs are INSTALL_PACKAGES below.
   av: [
     {
-      name: "Basic AV",
-      price: "$4,096.25",
-      priceNum: 4096.25,
-      description: "Essential AV setup",
+      name: "Glow Night",
+      price: "$349",
+      priceNum: 349,
+      description: "Colour and movement for a small room",
       features: [
-        "Professional sound system",
-        "2 speaker stacks",
-        "Wireless microphones",
-        "Basic stage lighting",
-        "Setup & teardown",
-        "On-site AV run by Jake",
+        "4 LED pixel bars, wireless DMX",
+        "Fog machine",
+        "Set to your colours, reacts to the music",
+        "Delivered, set up and picked up",
+        "Runs on its own all night",
       ],
     },
     {
-      name: "Standard AV",
-      price: "$7,345",
-      priceNum: 7345,
-      description: "Enhanced production",
+      name: "Club Lights",
+      price: "$649",
+      priceNum: 649,
+      description: "Your DJ and sound, our light show",
       features: [
-        "Concert-grade sound",
-        "4 speaker stacks + subs",
-        "Multiple wireless mics",
-        "LED uplighting",
-        "Projector & screen",
+        "2 moving heads, 5 pixel bars and laser",
+        "Fog machine",
+        "Wireless DMX on every fixture",
+        "Jake runs the lights live, up to 5 hours",
         "Setup & teardown",
-        "On-site AV run by Jake",
-        "Backup equipment",
+      ],
+    },
+    {
+      name: "Lights and Sound",
+      price: "$995",
+      priceNum: 995,
+      description: "The full room, ready for your DJ or band",
+      features: [
+        "Everything in Club Lights",
+        "2 EV 1200W subs + Mackie tops",
+        "2 wireless microphones",
+        "Sound tuned to your room",
+        "Jake on site, up to 5 hours",
+        "Setup & teardown",
       ],
       featured: true,
     },
     {
-      name: "Premium AV",
-      price: "$12,147.50",
-      priceNum: 12147.5,
-      description: "Full production package",
+      name: "Full Takeover",
+      price: "$1,495",
+      priceNum: 1495,
+      description: "Big nights, launches and holidays",
       features: [
-        "Stadium sound system",
-        "Line array speakers",
-        "Multiple wireless systems",
-        "LED video wall",
-        "Intelligent lighting rig",
-        "Stage design",
-        "Production run by Jake",
-        "Backup systems",
-      ],
-    },
-    {
-      name: "Enterprise AV",
-      price: "$19,492.50",
-      priceNum: 19492.5,
-      description: "Large-scale production",
-      features: [
-        "Multi-zone audio system",
-        "Large LED video walls",
-        "Full lighting design",
-        "Custom staging",
-        "Live video production",
-        "Multiple camera setup",
-        "Production coordinated by Jake",
-        "24/7 support",
-        "Complete redundancy",
+        "Everything in Lights and Sound",
+        "All 3 EV 1200W subs",
+        "Dual fog machines",
+        "Your logo and live HERSKY VJ visuals on your screen",
+        "Walkthrough before the night",
+        "Jake on site, up to 7 hours",
       ],
     },
   ],
 };
+
+// Permanent installs: quoted after a walkthrough, never sold through the cart.
+// Starting prices only. Keep supplier costs out of this file: the repo is public.
+export type InstallPackage = {
+  name: string;
+  from: string;
+  room: string;
+  features: string[];
+  featured?: boolean;
+};
+
+export const INSTALL_PACKAGES: InstallPackage[] = [
+  {
+    name: "Small Room",
+    from: "$5,900",
+    room: "Cafés, lounges, salons and small bars",
+    features: [
+      "4 colour wash lights",
+      "Wireless DMX",
+      "Touch controller with your scenes saved",
+      "Mounting, programming and staff training",
+    ],
+  },
+  {
+    name: "Dance Floor",
+    from: "$15,900",
+    room: "Bars that already have good sound",
+    features: [
+      "2 moving heads, 4 pixel bars, 4 colour washes",
+      "Haze machine",
+      "Wireless DMX and touch controller",
+      "Scenes for early, peak and last call",
+      "Mounting, programming and staff training",
+    ],
+  },
+  {
+    name: "Dance Floor + Sound",
+    from: "$24,900",
+    room: "Bars and small clubs, about 120 people",
+    features: [
+      "Everything in Dance Floor",
+      "2 Mackie 2000W tops",
+      "2 EV 1200W subs",
+      "Speaker processor, tuned with a limiter",
+    ],
+    featured: true,
+  },
+  {
+    name: "Full Club",
+    from: "$49,900",
+    room: "Clubs and event centres, about 250 people",
+    features: [
+      "4 larger moving heads, 6 pixel bars, 6 colour washes",
+      "High-output haze machine",
+      "4 Mackie tops and 4 EV 18-inch subs",
+      "Wireless DMX, touch controller and speaker processor",
+      "Full light show programmed for your room",
+    ],
+  },
+];
+
+export type CarePlan = { name: string; price: string; features: string[] };
+
+export const CARE_PLANS: CarePlan[] = [
+  {
+    name: "Check-up",
+    price: "$149",
+    features: ["A visit every 3 months", "Cleaning, testing and re-aiming", "Phone and video help"],
+  },
+  {
+    name: "Fresh Show",
+    price: "$349",
+    features: ["A visit every month", "New looks and holiday scenes", "First in line when something breaks"],
+  },
+  {
+    name: "Resident",
+    price: "$1,195",
+    features: ["Everything in Fresh Show", "Jake runs your lights live 2 nights a month"],
+  },
+];
 
 export type BookingAddon = {
   id: string;

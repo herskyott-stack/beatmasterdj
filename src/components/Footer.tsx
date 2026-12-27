@@ -13,6 +13,8 @@ const COLUMNS = [
       { label: "Private parties", href: "/packages/private" },
       { label: "School events", href: "/packages/schools" },
       { label: "Festival & Party Nights", href: "/packages/edm" },
+      { label: "AV & lighting by the night", href: "/packages/av" },
+      { label: "Club & bar installs", href: "/installs" },
     ],
   },
   {

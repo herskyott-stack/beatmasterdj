@@ -10,6 +10,7 @@
   <url><loc>https://beatmasterdj.ca/packages/private</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://beatmasterdj.ca/packages/edm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://beatmasterdj.ca/packages/karaoke</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://beatmasterdj.ca/installs</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://beatmasterdj.ca/packages/av</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://beatmasterdj.ca/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://beatmasterdj.ca/mentorship</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

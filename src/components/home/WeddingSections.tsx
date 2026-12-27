@@ -373,6 +373,7 @@ const QUIET = [
   ["/packages/schools", "School events"],
   ["/packages/karaoke", "Karaoke"],
   ["/packages/av", "AV & lighting"],
+  ["/installs", "Club & bar installs"],
   ["/packages/edm", "Festival & Party Nights"],
   ["/mentorship", "DJ mentorship"],
 ] as const;
