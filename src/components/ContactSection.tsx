@@ -1,5 +1,5 @@
 import { promosActive } from "@/lib/promos";
-import { FormEvent } from "react";
+import { FormEvent, useEffect, useRef } from "react";
 import { Mail, Phone, MapPin, Send, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +7,7 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import SectionHeader from "@/components/SectionHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { copyLeadToHub } from "@/lib/hubCopy";
+import { BUILD_NOTE_KEY } from "@/components/InstallBuilder";
 
 // Save every inquiry as a lead in the admin (Leads & Email pipeline) in
 // addition to the FormSubmit email. Never block the form on this — the
@@ -65,7 +66,28 @@ const handleInquirySubmit = async (event: FormEvent<HTMLFormElement>) => {
 const inputClasses =
   "w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary transition-all";
 
+// Links like /contact?for=install open the form with the right event type picked.
+const PRESETS: Record<string, string> = {
+  install: "AV - Permanent Install Walkthrough",
+  residency: "AV - Nightly Residency",
+  build: "AV - Custom Install Build",
+};
+
 const ContactSection = () => {
+  const typeRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const preset = PRESETS[new URLSearchParams(window.location.search).get("for") ?? ""];
+    if (preset && typeRef.current) typeRef.current.value = preset;
+    if (preset === PRESETS["build"] && messageRef.current && !messageRef.current.value) {
+      try {
+        messageRef.current.value = sessionStorage.getItem(BUILD_NOTE_KEY) ?? "";
+        messageRef.current.rows = 14;
+      } catch {
+        // Storage can be blocked; the visitor can still type their build.
+      }
+    }
+  }, []);
   const ref = useRevealOnScroll<HTMLElement>();
   return (
     <section ref={ref} id="contact" className="py-20 md:py-28 relative overflow-hidden bg-card/40 border-y border-border bass-drop">
@@ -139,7 +161,8 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Event Type</label>
-                  <select 
+                  <select
+                    ref={typeRef}
                     name="event_type"
                     className={inputClasses}
                     required
@@ -183,8 +206,15 @@ const ContactSection = () => {
                     <optgroup label="Karaoke">
                       <option value="Karaoke - General Inquiry">Karaoke — General Inquiry</option>
                     </optgroup>
-                    <optgroup label="AV Production">
-                      <option value="AV Production - General Inquiry">AV Production — General Inquiry</option>
+                    <optgroup label="AV & Lighting">
+                      <option value="AV Production - General Inquiry">AV & Lighting — General Inquiry</option>
+                      <option value="AV - Glow Night">Per night — Glow Night ($349)</option>
+                      <option value="AV - Club Lights">Per night — Club Lights ($649)</option>
+                      <option value="AV - Lights and Sound">Per night — Lights and Sound ($995)</option>
+                      <option value="AV - Full Takeover">Per night — Full Takeover ($1,495)</option>
+                      <option value="AV - Nightly Residency">Per night — Weekly or monthly residency</option>
+                      <option value="AV - Permanent Install Walkthrough">Permanent install — Free walkthrough</option>
+                      <option value="AV - Custom Install Build">Permanent install — My custom build</option>
                     </optgroup>
                   </select>
                 </div>
@@ -201,6 +231,7 @@ const ContactSection = () => {
                 <div>
                   <label className="block text-sm font-medium mb-2">Message</label>
                   <textarea
+                    ref={messageRef}
                     name="message"
                     rows={4}
                     className={`${inputClasses} resize-none`}

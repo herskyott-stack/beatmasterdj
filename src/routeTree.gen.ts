@@ -21,6 +21,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DjMariageOttawaRouteImport } from './routes/dj-mariage-ottawa'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email-unsubscribe'
 import { Route as InstallRouteImport } from './routes/install'
+import { Route as InstallsRouteImport } from './routes/installs'
 import { Route as MentorshipRouteImport } from './routes/mentorship'
 import { Route as PricingGuideRouteImport } from './routes/pricing-guide'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -103,6 +104,11 @@ const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
 const InstallRoute = InstallRouteImport.update({
   id: '/install',
   path: '/install',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallsRoute = InstallsRouteImport.update({
+  id: '/installs',
+  path: '/installs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentorshipRoute = MentorshipRouteImport.update({
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
+  '/installs': typeof InstallsRoute
   '/mentorship': typeof MentorshipRoute
   '/pricing-guide': typeof PricingGuideRoute
   '/privacy': typeof PrivacyRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
+  '/installs': typeof InstallsRoute
   '/mentorship': typeof MentorshipRoute
   '/pricing-guide': typeof PricingGuideRoute
   '/privacy': typeof PrivacyRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/dj-mariage-ottawa': typeof DjMariageOttawaRoute
   '/email-unsubscribe': typeof EmailUnsubscribeRoute
   '/install': typeof InstallRoute
+  '/installs': typeof InstallsRoute
   '/mentorship': typeof MentorshipRoute
   '/pricing-guide': typeof PricingGuideRoute
   '/privacy': typeof PrivacyRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
+    | '/installs'
     | '/mentorship'
     | '/pricing-guide'
     | '/privacy'
@@ -387,6 +397,7 @@ export interface FileRouteTypes {
     | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
+    | '/installs'
     | '/mentorship'
     | '/pricing-guide'
     | '/privacy'
@@ -424,6 +435,7 @@ export interface FileRouteTypes {
     | '/dj-mariage-ottawa'
     | '/email-unsubscribe'
     | '/install'
+    | '/installs'
     | '/mentorship'
     | '/pricing-guide'
     | '/privacy'
@@ -462,6 +474,7 @@ export interface RootRouteChildren {
   DjMariageOttawaRoute: typeof DjMariageOttawaRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   InstallRoute: typeof InstallRoute
+  InstallsRoute: typeof InstallsRoute
   MentorshipRoute: typeof MentorshipRoute
   PricingGuideRoute: typeof PricingGuideRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -571,6 +584,13 @@ declare module '@tanstack/react-router' {
       path: '/install'
       fullPath: '/install'
       preLoaderRoute: typeof InstallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installs': {
+      id: '/installs'
+      path: '/installs'
+      fullPath: '/installs'
+      preLoaderRoute: typeof InstallsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentorship': {
@@ -750,6 +770,7 @@ const rootRouteChildren: RootRouteChildren = {
   DjMariageOttawaRoute: DjMariageOttawaRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   InstallRoute: InstallRoute,
+  InstallsRoute: InstallsRoute,
   MentorshipRoute: MentorshipRoute,
   PricingGuideRoute: PricingGuideRoute,
   PrivacyRoute: PrivacyRoute,

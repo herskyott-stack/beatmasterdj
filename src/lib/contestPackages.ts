@@ -40,7 +40,7 @@ export const CONTEST_PACKAGES: ContestPackage[] = [
   { id: "karaoke-premium",      category: "karaoke",   categoryLabel: "Karaoke",      name: "Premium",       price: 960.5, blurb: "Enhanced · 4 hrs" },
   { id: "karaoke-ultimate",     category: "karaoke",   categoryLabel: "Karaoke",      name: "Ultimate",      price: 1356, blurb: "Full production · 5 hrs" },
   // AV
-  { id: "av-basic",             category: "av",        categoryLabel: "AV Production", name: "Basic AV",     price: 4096.25, blurb: "Essential AV" },
+  { id: "av-lights-and-sound",  category: "av",        categoryLabel: "AV & Lighting", name: "Lights and Sound", price: 995, blurb: "Full light show and sound for one night" },
 ];
 
 export const getPackageById = (id: string) =>

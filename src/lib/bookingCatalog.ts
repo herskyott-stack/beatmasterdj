@@ -397,73 +397,295 @@ export const packageData: Record<string, Package[]> = {
       ],
     },
   ],
+  // Per-night production, no DJ set. Permanent installs are INSTALL_PACKAGES below.
   av: [
     {
-      name: "Basic AV",
-      price: "$4,096.25",
-      priceNum: 4096.25,
-      description: "Essential AV setup",
+      name: "Glow Night",
+      price: "$349",
+      priceNum: 349,
+      description: "Colour and movement for a small room",
       features: [
-        "Professional sound system",
-        "2 speaker stacks",
-        "Wireless microphones",
-        "Basic stage lighting",
-        "Setup & teardown",
-        "On-site AV run by Jake",
+        "4 LED pixel bars, wireless DMX",
+        "Fog machine",
+        "Set to your colours, reacts to the music",
+        "Delivered, set up and picked up",
+        "Runs on its own all night",
       ],
     },
     {
-      name: "Standard AV",
-      price: "$7,345",
-      priceNum: 7345,
-      description: "Enhanced production",
+      name: "Club Lights",
+      price: "$649",
+      priceNum: 649,
+      description: "Your DJ and sound, our light show",
       features: [
-        "Concert-grade sound",
-        "4 speaker stacks + subs",
-        "Multiple wireless mics",
-        "LED uplighting",
-        "Projector & screen",
+        "2 moving heads, 5 pixel bars and laser",
+        "Fog machine",
+        "Wireless DMX on every fixture",
+        "Jake runs the lights live, up to 5 hours",
         "Setup & teardown",
-        "On-site AV run by Jake",
-        "Backup equipment",
+      ],
+    },
+    {
+      name: "Lights and Sound",
+      price: "$995",
+      priceNum: 995,
+      description: "The full room, ready for your DJ or band",
+      features: [
+        "Everything in Club Lights",
+        "2 EV 1200W subs + Mackie tops",
+        "2 wireless microphones",
+        "Sound tuned to your room",
+        "Jake on site, up to 5 hours",
+        "Setup & teardown",
       ],
       featured: true,
     },
     {
-      name: "Premium AV",
-      price: "$12,147.50",
-      priceNum: 12147.5,
-      description: "Full production package",
+      name: "Full Takeover",
+      price: "$1,495",
+      priceNum: 1495,
+      description: "Big nights, launches and holidays",
       features: [
-        "Stadium sound system",
-        "Line array speakers",
-        "Multiple wireless systems",
-        "LED video wall",
-        "Intelligent lighting rig",
-        "Stage design",
-        "Production run by Jake",
-        "Backup systems",
-      ],
-    },
-    {
-      name: "Enterprise AV",
-      price: "$19,492.50",
-      priceNum: 19492.5,
-      description: "Large-scale production",
-      features: [
-        "Multi-zone audio system",
-        "Large LED video walls",
-        "Full lighting design",
-        "Custom staging",
-        "Live video production",
-        "Multiple camera setup",
-        "Production coordinated by Jake",
-        "24/7 support",
-        "Complete redundancy",
+        "Everything in Lights and Sound",
+        "All 3 EV 1200W subs",
+        "Dual fog machines",
+        "Your logo and live HERSKY VJ visuals on your screen",
+        "Walkthrough before the night",
+        "Jake on site, up to 7 hours",
       ],
     },
   ],
 };
+
+// Permanent installs: quoted after a walkthrough, never sold through the cart.
+// Starting prices only. Keep supplier costs out of this file: the repo is public.
+export type InstallPackage = {
+  name: string;
+  from: string;
+  room: string;
+  features: string[];
+  featured?: boolean;
+};
+
+export const INSTALL_PACKAGES: InstallPackage[] = [
+  {
+    name: "Small Room",
+    from: "$6,990",
+    room: "Cafés, lounges, salons and small bars",
+    features: [
+      "4 colour wash lights",
+      "Wireless DMX",
+      "Touch controller with your scenes saved",
+      "Mounting, programming and staff training",
+    ],
+  },
+  {
+    name: "Dance Floor",
+    from: "$16,900",
+    room: "Bars that already have good sound",
+    features: [
+      "2 moving heads, 4 pixel bars, 4 colour washes",
+      "Haze machine",
+      "Wireless DMX and touch controller",
+      "Scenes for early, peak and last call",
+      "Mounting, programming and staff training",
+    ],
+  },
+  {
+    name: "Dance Floor + Sound",
+    from: "$26,900",
+    room: "Bars and small clubs, about 120 people",
+    features: [
+      "Everything in Dance Floor",
+      "2 Mackie 2000W tops",
+      "2 EV 1200W subs",
+      "Speaker processor, tuned with a limiter",
+    ],
+    featured: true,
+  },
+  {
+    name: "Full Club",
+    from: "$50,500",
+    room: "Clubs and event centres, about 250 people",
+    features: [
+      "4 larger moving heads, 6 pixel bars, 6 colour washes",
+      "High-output haze machine",
+      "4 Mackie tops and 4 EV 18-inch subs",
+      "Wireless DMX, touch controller and speaker processor",
+      "Full light show programmed for your room",
+    ],
+  },
+];
+
+// Build-your-own install. Each price is per unit, mounted, wireless and programmed.
+// `level` ties an option to the whole-build quality picker; the first match wins.
+export type BuildLevel = "budget" | "club" | "pro";
+export type BuildOption = { id: string; level: BuildLevel; name: string; note: string; price: number };
+export type BuildItem = { id: string; name: string; what: string; max: number; options: BuildOption[] };
+
+/** Controller, wireless transmitter, layout, show programming, lessons and opening night. */
+export const BUILD_BASE = 3799;
+/** One-time safety kit, added whenever there is a CO₂ jet. */
+export const CO2_KIT = 1749;
+
+export const BUILD_ITEMS: BuildItem[] = [
+  {
+    id: "movers",
+    name: "Moving heads",
+    what: "Beams and patterns that sweep the room",
+    max: 24,
+    options: [
+      { id: "bd35", level: "budget", name: "Big Dipper 35W spot", note: "Small rooms, low ceilings", price: 389 },
+      { id: "bd150", level: "budget", name: "Big Dipper 150W beam", note: "Bright beams on a budget", price: 849 },
+      { id: "ch260", level: "club", name: "Chauvet Spot 260X, 75W", note: "Sharper patterns, smoother moves", price: 2249 },
+      { id: "ch360", level: "pro", name: "Chauvet Spot 360X, 100W", note: "Brightest, with zoom and two prisms", price: 2949 },
+    ],
+  },
+  {
+    id: "pars",
+    name: "Par lights",
+    what: "Colour on walls, bar and dance floor",
+    max: 40,
+    options: [
+      { id: "bd54", level: "budget", name: "Big Dipper 54W RGB", note: "Basic colours", price: 249 },
+      { id: "ch64", level: "club", name: "Chauvet SlimPAR 64 RGBA", note: "Warmer tones, slim body", price: 619 },
+      { id: "chq12", level: "pro", name: "Chauvet SlimPAR Q12", note: "Brightest, flicker-free on camera", price: 789 },
+    ],
+  },
+  {
+    id: "bars",
+    name: "Pixel bars",
+    what: "Chases behind the DJ or along a wall",
+    max: 24,
+    options: [
+      { id: "bdbar", level: "budget", name: "Big Dipper 10x15W bar", note: "Big colour for the money", price: 799 },
+      { id: "chpix", level: "club", name: "Chauvet COLORband PiX", note: "Every section controlled on its own", price: 1149 },
+      { id: "chpixm", level: "pro", name: "Chauvet COLORband PiX-M", note: "Same look, and the bar tilts", price: 1549 },
+    ],
+  },
+  {
+    id: "tubes",
+    name: "Light tubes",
+    what: "Glowing lines on the ceiling or booth",
+    max: 40,
+    options: [
+      { id: "adj360", level: "budget", name: "ADJ Pixel Tube 360", note: "Wired, so no charging", price: 519 },
+      { id: "chstick", level: "club", name: "Chauvet Freedom Stick", note: "Wireless. Staff recharge it", price: 579 },
+      { id: "chflex", level: "pro", name: "Chauvet Freedom Flex Stick", note: "More pixels, true white. Staff recharge it", price: 1099 },
+    ],
+  },
+  {
+    id: "lasers",
+    name: "Lasers",
+    what: "Aimed above head height",
+    max: 8,
+    options: [
+      { id: "chgreen", level: "budget", name: "Chauvet Scorpion Dual, green", note: "Classic club green", price: 749 },
+      { id: "chrgb", level: "club", name: "Chauvet Scorpion Dual, full colour", note: "Matches the rest of the show", price: 1049 },
+    ],
+  },
+  {
+    id: "strobes",
+    name: "Strobes",
+    what: "The hit when the drop lands",
+    max: 12,
+    options: [
+      { id: "chfx", level: "budget", name: "Chauvet Shocker FX", note: "Compact", price: 499 },
+      { id: "ch480", level: "club", name: "Chauvet Shocker Panel 480", note: "Fills a dance floor", price: 899 },
+      { id: "chpfx", level: "pro", name: "Chauvet Shocker Panel FX", note: "Colour and white in 16 sections", price: 1299 },
+    ],
+  },
+  {
+    id: "co2",
+    name: "CO₂ cannons",
+    what: "Cold white blasts at the push of a button",
+    max: 8,
+    options: [
+      { id: "cfx", level: "budget", name: "CryoFX basic jet", note: "Fixed position", price: 1549 },
+      { id: "micro", level: "club", name: "Club Cannon Micro Jet", note: "Small body, made for installs", price: 2399 },
+      { id: "projet", level: "pro", name: "Club Cannon Pro Jet", note: "Easy to re-aim and link together", price: 3399 },
+    ],
+  },
+  {
+    id: "haze",
+    name: "Haze machine",
+    what: "Makes beams and lasers show up",
+    max: 4,
+    options: [
+      { id: "h1", level: "budget", name: "Chauvet Hurricane Haze 1DX", note: "Rooms up to about 120 people", price: 799 },
+      { id: "h4", level: "pro", name: "Chauvet Hurricane Haze 4D", note: "Bigger rooms", price: 1249 },
+    ],
+  },
+  {
+    id: "sound",
+    name: "Sound system",
+    what: "Tuned to the room, with a limiter",
+    max: 1,
+    options: [
+      { id: "s2", level: "budget", name: "2 Mackie tops, 2 EV 12-inch subs", note: "About 120 people", price: 9949 },
+      { id: "s4", level: "pro", name: "4 Mackie tops, 4 EV 18-inch subs", note: "About 250 people", price: 21900 },
+    ],
+  },
+];
+
+/** Extras that come free as the build grows. */
+export const BUILD_PERKS = [
+  { at: 10000, perk: "A free visit after 3 months to add new looks" },
+  { at: 20000, perk: "2 free visits in the first year to add new looks" },
+  { at: 35000, perk: "3 months of Fresh Show care, and Jake runs a second night live" },
+];
+
+export type Build = Record<string, { count: number; option: string }>;
+
+const LEVELS: BuildLevel[] = ["budget", "club", "pro"];
+
+/** The option for a quality level, or the nearest one below it, or else the cheapest. */
+export function optionForLevel(item: BuildItem, level: BuildLevel): BuildOption {
+  for (let i = LEVELS.indexOf(level); i >= 0; i--) {
+    const hit = item.options.find((o) => o.level === LEVELS[i]);
+    if (hit) return hit;
+  }
+  return item.options[0]!;
+}
+
+export function makeBuild(counts: Record<string, number>, level: BuildLevel): Build {
+  return Object.fromEntries(
+    BUILD_ITEMS.map((i) => [i.id, { count: counts[i.id] ?? 0, option: optionForLevel(i, level).id }]),
+  );
+}
+
+export function priceBuild(build: Build) {
+  const lines = BUILD_ITEMS.flatMap((item) => {
+    const pick = build[item.id];
+    const option = item.options.find((o) => o.id === pick?.option);
+    if (!pick || !option || pick.count < 1) return [];
+    const count = Math.min(Math.floor(pick.count), item.max);
+    return [{ id: item.id, name: item.name, option: option.name, count, total: count * option.price }];
+  });
+  const co2Kit = lines.some((l) => l.id === "co2") ? CO2_KIT : 0;
+  const total = BUILD_BASE + co2Kit + lines.reduce((sum, l) => sum + l.total, 0);
+  return { lines, co2Kit, total };
+}
+
+export type CarePlan = { name: string; price: string; features: string[] };
+
+export const CARE_PLANS: CarePlan[] = [
+  {
+    name: "Check-up",
+    price: "$149",
+    features: ["A visit every 3 months", "Cleaning, testing and re-aiming", "Phone and video help"],
+  },
+  {
+    name: "Fresh Show",
+    price: "$349",
+    features: ["A visit every month", "New looks and holiday scenes", "First in line when something breaks"],
+  },
+  {
+    name: "Resident",
+    price: "$1,195",
+    features: ["Everything in Fresh Show", "Jake runs your lights live 2 nights a month"],
+  },
+];
 
 export type BookingAddon = {
   id: string;
