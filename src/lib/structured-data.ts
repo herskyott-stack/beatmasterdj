@@ -1,3 +1,5 @@
+import { REVIEW_COUNT } from "@/lib/reviews";
+
 // Beatmaster DJ local business + wedding packages (for search & AI).
 // Rendered as JSON-LD in the head() of src/routes/__root.tsx.
 export const businessStructuredData = {
@@ -13,7 +15,7 @@ export const businessStructuredData = {
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
-    "reviewCount": "18"
+    "reviewCount": String(REVIEW_COUNT)
   },
   "currenciesAccepted": "CAD",
   "address": {
@@ -40,7 +42,7 @@ export const businessStructuredData = {
   },
   "sameAs": [
     "https://hersky.info/dj",
-    "https://instagram.com/hersky.ott",
+    "https://www.instagram.com/beatmasterdj.ca/",
     "https://soundcloud.com/djhersky"
   ],
   "potentialAction": {

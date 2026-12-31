@@ -6,6 +6,7 @@ import SectionHeader from "@/components/SectionHeader";
 import { packageData } from "@/pages/BookingPage";
 import { addons } from "@/data/addons";
 import { sydneyReview } from "@/components/TestimonialsSection";
+import { REVIEW_COUNT } from "@/lib/reviews";
 
 import heroImg from "@/assets/real/weddings/sydney-blake-grand-entrance.jpg";
 import jakeImg from "@/assets/real/weddings/wedding-clara-shane.jpg";
@@ -76,7 +77,7 @@ export const Hero = () => (
 
 /* 2 · Proof strip (live-site claims only) */
 const PROOF = [
-  { big: "5.0 ★", small: "on Google · 18 five-star reviews" },
+  { big: "5.0 ★", small: `on Google · ${REVIEW_COUNT} five-star reviews` },
   { big: "500+", small: "events" },
   { big: "15+", small: "years behind the decks" },
   { big: "24 hr", small: "response to every inquiry" },
@@ -94,11 +95,34 @@ export const ProofStrip = () => (
   </section>
 );
 
+/* 2b · Rooms and events Jake has really played. Add a name only after the gig. */
+const PLAYED = [
+  "Le Belvédère",
+  "Domaine Perrault",
+  "Ottawa River Barn",
+  "Lago",
+  "Canadian Museum of Nature",
+  "Calypso",
+  "Escapade after-parties",
+];
+export const PlayedAt = () => (
+  <section aria-label="Where Jake has played" className="border-b border-border bg-card">
+    <div className="container mx-auto px-5 max-w-5xl py-6 md:flex md:items-baseline md:gap-8">
+      <p className="eyebrow shrink-0">Where Jake has played</p>
+      <ul className="mt-3 md:mt-0 flex flex-wrap gap-x-5 gap-y-1.5 text-foreground">
+        {PLAYED.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
 /* 3 · You book Jake */
 const REASSURE = [
   ["We plan it together", "Consultations plus the Vibe Planner app: your must-plays, do-not-plays, timeline and vibe, settled before the day."],
   ["He reads the room — and MCs it", "Entrances, speeches and toasts in English and French, and live-mixed sets that keep grandparents and friends on the same floor."],
-  ["Reliable, owned setup", "Pro sound and lighting Jake owns, set up and tested before guests arrive — insured, with backup equipment and an emergency plan in Premium and Ultimate."],
+  ["Reliable, owned setup", "Pro sound and lighting Jake owns, set up and tested before guests arrive, with backup equipment and an emergency plan in Premium and Ultimate."],
 ];
 export const BookJake = () => (
   <Section id="jake">

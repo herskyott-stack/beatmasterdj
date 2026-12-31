@@ -25,6 +25,7 @@ const saveLeadToAdmin = (form: HTMLFormElement) => {
       field("event_type") && `Event: ${field("event_type")}`,
       field("event_date") && `Date: ${field("event_date")}`,
       promo && `Promo code: ${promo}`,
+      field("heard_from") && `Heard about Jake from: ${field("heard_from")}`,
       field("message"),
     ],
   });
@@ -40,6 +41,7 @@ const saveLeadToAdmin = (form: HTMLFormElement) => {
       event_type: String(data.get("event_type") ?? ""),
       event_date: String(data.get("event_date") ?? ""),
       promo_code: promo || null,
+      heard_from: field("heard_from") || null,
       status: "New",
     },
   });
@@ -61,6 +63,9 @@ const handleInquirySubmit = async (event: FormEvent<HTMLFormElement>) => {
   }
   form.submit();
 };
+
+// Optional. Shows which outreach brings real inquiries.
+const HEARD_FROM = ["Google", "Instagram", "A venue, planner or photographer", "A friend or family", "I saw Jake play", "A wedding show", "Somewhere else"];
 
 const inputClasses =
   "w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary transition-all";
@@ -199,6 +204,15 @@ const ContactSection = () => {
                   {promosActive() && <p className="text-xs text-muted-foreground mt-1">FIRST15 = 15% off your first booking · RETURN20 = 20% off a return booking. Off the package price, on deposits made by Dec 31, 2026.</p>}
                 </div>
                 <div>
+                  <label htmlFor="heard_from" className="block text-sm font-medium mb-2">How did you hear about Jake? (optional)</label>
+                  <select id="heard_from" name="heard_from" defaultValue="" className={inputClasses}>
+                    <option value="">Pick one</option>
+                    {HEARD_FROM.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
                   <label className="block text-sm font-medium mb-2">Message</label>
                   <textarea
                     name="message"
@@ -255,7 +269,7 @@ const ContactSection = () => {
               <h3 className="font-display text-xl font-bold text-foreground mb-4">Follow Us</h3>
               <div className="flex gap-4">
                 {[
-                  { icon: Instagram, href: "https://instagram.com/hersky.ott", label: "Instagram" },
+                  { icon: Instagram, href: "https://www.instagram.com/beatmasterdj.ca/", label: "Instagram" },
                 ].map((social) => (
                   <a
                     key={social.label}

@@ -1,10 +1,10 @@
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
-import { allReviews, GOOGLE_REVIEWS_URL, sydneyReview, type Review } from "@/lib/reviews";
+import { allReviews, EXTRA_RATINGS_NOTE, GOOGLE_REVIEWS_URL, REVIEW_COUNT, sydneyReview, type Review } from "@/lib/reviews";
 
 // Real reviews from the HERSKY - DJ & AV Google Business Profile.
-// 5.0 average, 18 reviews, every single one 5 stars. Wording is verbatim.
+// 5.0 average, every single one 5 stars. The texts and the count live in src/lib/reviews.ts.
 
 const GoogleG = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-label="Google">
@@ -68,8 +68,8 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-5 max-w-5xl">
         <SectionHeader
           eyebrow="Google reviews"
-          title="18 five-star reviews. Every single one."
-          sub="5.0 on Google from 18 reviews — newest first. Word for word, nothing trimmed."
+          title={`${REVIEW_COUNT} five-star reviews. Every single one.`}
+          sub="5.0 average on Google, from couples, party hosts and fellow DJs."
         />
         <div className="grid gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
@@ -89,12 +89,12 @@ const TestimonialsSection = () => {
           </div>
         </details>
         <p className="mt-6 text-center">
-          Plus 3 more 5-star ratings on Google (Roxanne Chatelain, Matfroninja, TJ Taggart).
+          {EXTRA_RATINGS_NOTE}
         </p>
         <div className="mt-6 text-center">
           <Button variant="outline" size="lg" asChild>
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-              See all 18 reviews on Google
+              See all {REVIEW_COUNT} reviews on Google
             </a>
           </Button>
         </div>

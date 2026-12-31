@@ -6,7 +6,7 @@ import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { copyLeadToHub } from "@/lib/hubCopy";
 import { packageData } from "@/lib/bookingCatalog";
-import { GOOGLE_REVIEWS_URL, sergiuReview, sydneyReview, testimonials } from "@/lib/reviews";
+import { GOOGLE_REVIEWS_URL, REVIEW_COUNT, sergiuReview, sydneyReview, testimonials } from "@/lib/reviews";
 import heroImage from "@/assets/real/weddings/sydney-blake-dance-floor.jpg";
 
 type Lang = "en" | "fr";
@@ -27,11 +27,12 @@ const copy = {
   en: {
     call: "Call (613) 837-4488",
     h1: "Wedding DJ in Ottawa",
-    sub: "Owner-operator: you get Jake Hersky (DJ Hersky) at your wedding, never a substitute. Bilingual EN/FR MC, live mixing, 500+ events, and 5.0 stars from 18 Google reviews.",
+    sub: `Owner-operator: you get Jake Hersky (DJ Hersky) at your wedding, never a substitute. Bilingual EN/FR MC, live mixing, 500+ events, and 5.0 stars from ${REVIEW_COUNT} Google reviews.`,
     heroAlt: "Guests dancing under warm lights in a wedding tent while DJ Hersky plays the reception in Ottawa",
     formTitle: "Is your date still open?",
     fields: { event_date: "Wedding date", venue: "Venue", name: "Your name", phone: "Phone", email: "Email" },
     placeholders: { venue: "e.g. Le Belvédère, Gatineau", name: "Jane Smith", phone: "(613) 555-0100", email: "jane@example.com" },
+    heard: { label: "How did you hear about Jake? (optional)", pick: "Pick one", options: ["Google", "Instagram", "A venue, planner or photographer", "A friend or family", "I saw Jake play", "A wedding show", "Somewhere else"] },
     submit: "Check my date",
     subject: "New DJ Booking Inquiry — Wedding Date Check",
     autoresponse: "Thanks for reaching out to Beatmaster DJ! I got your inquiry and will get back to you within 24 hours. — Jake",
@@ -51,7 +52,7 @@ const copy = {
     ],
     reviewsTitle: "What couples say",
     stars: "5 out of 5 stars",
-    googleLink: "Read all 18 reviews on Google",
+    googleLink: `Read all ${REVIEW_COUNT} reviews on Google`,
     faqTitle: "Questions couples ask",
     faq: [
       ["Is the price I see the final price?", "Yes. Every package is a flat fee — the price you see is the price you pay, with no taxes or surprise fees added on top."],
@@ -68,11 +69,12 @@ const copy = {
   fr: {
     call: "Appeler le (613) 837-4488",
     h1: "DJ de mariage à Ottawa",
-    sub: "Propriétaire-exploitant : c'est Jake Hersky (DJ Hersky) qui anime votre mariage, jamais un remplaçant. Animation bilingue FR/EN, mixage en direct, plus de 500 événements et 5,0 étoiles sur 18 avis Google.",
+    sub: `Propriétaire-exploitant : c'est Jake Hersky (DJ Hersky) qui anime votre mariage, jamais un remplaçant. Animation bilingue FR/EN, mixage en direct, plus de 500 événements et 5,0 étoiles sur ${REVIEW_COUNT} avis Google.`,
     heroAlt: "Invités qui dansent sous un éclairage chaleureux dans une tente de mariage pendant que DJ Hersky anime la réception à Ottawa",
     formTitle: "Votre date est-elle encore libre?",
     fields: { event_date: "Date du mariage", venue: "Lieu de réception", name: "Votre nom", phone: "Téléphone", email: "Courriel" },
     placeholders: { venue: "ex. Le Belvédère, Gatineau", name: "Marie Tremblay", phone: "(613) 555-0100", email: "marie@exemple.com" },
+    heard: { label: "Comment avez-vous entendu parler de Jake? (facultatif)", pick: "Choisissez", options: ["Google", "Instagram", "Une salle, un planificateur ou un photographe", "Un ami ou la famille", "J'ai vu Jake jouer", "Un salon du mariage", "Ailleurs"] },
     submit: "Vérifier ma date",
     subject: "Nouvelle demande DJ mariage — vérification de date",
     autoresponse: "Merci d'avoir contacté Beatmaster DJ! J'ai bien reçu votre demande et je vous réponds d'ici 24 heures. — Jake",
@@ -97,7 +99,7 @@ const copy = {
     ],
     reviewsTitle: "Ce que disent les couples",
     stars: "5 étoiles sur 5",
-    googleLink: "Lire les 18 avis sur Google",
+    googleLink: `Lire les ${REVIEW_COUNT} avis sur Google`,
     faqTitle: "Questions fréquentes",
     faq: [
       ["Le prix affiché est-il le prix final?", "Oui. Chaque forfait est à prix fixe — le prix affiché est le prix que vous payez, sans taxe ni frais surprise ajouté."],
@@ -119,11 +121,12 @@ const saveLeadToAdmin = (form: HTMLFormElement) => {
   const data = new FormData(form);
   const venue = String(data.get("venue") ?? "").trim();
   const eventDate = String(data.get("event_date") ?? "").trim();
+  const heardFrom = String(data.get("heard_from") ?? "").trim();
   copyLeadToHub({
     name: String(data.get("name") ?? "").trim() || "Website inquiry",
     email: String(data.get("email") ?? "").trim(),
     phone: String(data.get("phone") ?? "").trim(),
-    details: ["Wedding date check", eventDate && `Date: ${eventDate}`, venue && `Venue: ${venue}`],
+    details: ["Wedding date check", eventDate && `Date: ${eventDate}`, venue && `Venue: ${venue}`, heardFrom && `Heard about Jake from: ${heardFrom}`],
   });
   const insertPromise = supabase.from("leads").insert({
     name: String(data.get("name") ?? "").trim() || "Website inquiry",
@@ -136,6 +139,7 @@ const saveLeadToAdmin = (form: HTMLFormElement) => {
       page: window.location.pathname,
       event_date: String(data.get("event_date") ?? ""),
       venue,
+      heard_from: heardFrom || null,
       status: "New",
     },
   });
@@ -226,6 +230,15 @@ const WeddingLanding = ({ lang }: { lang: Lang }) => {
                 <div>
                   <label htmlFor={fieldIds("email")} className="block text-sm font-medium mb-2">{t.fields.email}</label>
                   <input id={fieldIds("email")} type="email" name="email" autoComplete="email" className={inputClasses} placeholder={t.placeholders.email} required />
+                </div>
+                <div>
+                  <label htmlFor={fieldIds("heard_from")} className="block text-sm font-medium mb-2">{t.heard.label}</label>
+                  <select id={fieldIds("heard_from")} name="heard_from" defaultValue="" className={inputClasses}>
+                    <option value="">{t.heard.pick}</option>
+                    {t.heard.options.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
                 </div>
                 <Button type="submit" variant="hero" className="w-full h-12">{t.submit}</Button>
               </form>

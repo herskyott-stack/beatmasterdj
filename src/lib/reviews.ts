@@ -1,5 +1,7 @@
 // Real reviews from the HERSKY - DJ & AV Google Business Profile.
-// 5.0 average, 18 reviews, every single one 5 stars. Wording is verbatim.
+// 5.0 average, 19 reviews on Dec 31, 2026, every single one 5 stars.
+// Quote only words that are on Google. A "…" marks where a review is cut short.
+// REVIEW_COUNT below feeds every page, the search data and the phone app.
 // Shared by the website and the phone app's API.
 
 export const sydneyReview = {
@@ -16,7 +18,13 @@ export const testimonials = [
     event: "Wedding",
     avatar: "BP",
     quote:
-      "We hired Jacob to DJ our wedding last weekend. He did an absolutely amazing job! The dance floor was packed the entire night — our guests are still raving about how great the music was! He took the time to meet with us multiple times before the wedding to make sure he understood exactly what we wanted, and he absolutely nailed it. Everything from the ceremony to the cocktail hour to the reception was perfect. We honestly could not have asked for a better DJ. If you are looking for someone who will make your wedding day unforgettable, look no further!!",
+      "We hired Jacob to DJ our wedding last weekend. He did an absolutely amazing job! The dance floor was packed all night long! He was very professional, had all the proper songs ready to be played. …",
+  },
+  {
+    name: "Nicholas Beaulieu",
+    event: "Event",
+    avatar: "NB",
+    quote: "Hersky is the best! Book him now!",
   },
   {
     name: "Matt Brisson",
@@ -100,7 +108,7 @@ export const testimonials = [
   },
 ];
 
-// Newest review (Nov 1, 2026), transcribed word-for-word from Google.
+// Nov 1, 2026, transcribed word-for-word from Google.
 export const sergiuReview = {
   name: "Sergiu Darida",
   event: "Wedding",
@@ -122,6 +130,6 @@ export const allReviews: Review[] = [
   ...testimonials.map((t) => ({ name: t.name, event: t.event, paragraphs: [t.quote] })),
 ];
 
-export const REVIEW_COUNT = 18;
+export const REVIEW_COUNT = 19;
 export const REVIEW_RATING = 5;
 export const EXTRA_RATINGS_NOTE = "Plus 3 more 5-star ratings on Google (Roxanne Chatelain, Matfroninja, TJ Taggart).";

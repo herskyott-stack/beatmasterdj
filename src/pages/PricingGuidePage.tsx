@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, Check, CheckCircle2, Send } from "lucide-react";
+import { REVIEW_COUNT } from "@/lib/reviews";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -188,7 +189,7 @@ const PricingGuidePage = () => {
             <h2 className="text-3xl font-bold md:text-4xl text-foreground tracking-tight">Want straight answers to all ten?</h2>
             <p className="mt-4 text-lg text-muted-foreground">Check your date and grab a free 15-minute consult.</p>
             <Button variant="hero" size="lg" asChild className="mt-8"><Link to="/book">Check your date</Link></Button>
-            <p className="mt-6 text-sm text-muted-foreground">500+ events · 15+ years · 5.0 on Google from 18 reviews</p>
+            <p className="mt-6 text-sm text-muted-foreground">500+ events · 15+ years · 5.0 on Google from {REVIEW_COUNT} reviews</p>
           </div>
         </section>
       </main>

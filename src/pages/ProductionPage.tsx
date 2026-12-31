@@ -177,7 +177,7 @@ const ProductionPage = () => {
                 <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
                 <span>
                   Outdoor laser shows are coordinated with Transport Canada / NAV CANADA,
-                  terminated beams only, fully insured.
+                  terminated beams only.
                 </span>
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">

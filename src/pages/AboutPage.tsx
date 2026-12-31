@@ -6,13 +6,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionHeader from "@/components/SectionHeader";
 
+import { REVIEW_COUNT } from "@/lib/reviews";
+
 // Real photos of DJ Hersky performing
 import aboutJakeImg from "@/assets/real/about-jake.jpg";
 
 const stats = [
   { number: "15+", label: "Years Experience", icon: Calendar },
   { number: "500+", label: "Events Completed", icon: Music },
-  { number: "5.0", label: "18 Google Reviews", icon: Heart },
+  { number: "5.0", label: `${REVIEW_COUNT} Google Reviews`, icon: Heart },
   { number: "EN/FR", label: "Bilingual MC", icon: Users },
 ];
 

@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import {
   Hero,
   ProofStrip,
+  PlayedAt,
   BookJake,
   PeakMoment,
   DayFlow,
@@ -44,6 +45,7 @@ const Index = () => {
         <PromoBanner />
         <Hero />
         <ProofStrip />
+        <PlayedAt />
         <BookJake />
         <PeakMoment />
         <VideoReels />

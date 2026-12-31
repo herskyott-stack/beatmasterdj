@@ -38,10 +38,10 @@ const Footer = ({ djOnly = false }: { djOnly?: boolean }) => (
             Jake Hersky — the same DJ at every event, never a substitute. Wedding DJ for Ottawa &amp; Gatineau, bilingual EN/FR.
           </p>
           <a
-            href="https://instagram.com/hersky.ott"
+            href="https://www.instagram.com/beatmasterdj.ca/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram @hersky.ott"
+            aria-label="Instagram @beatmasterdj.ca"
             className="mt-4 inline-flex w-12 h-12 rounded-full border border-border items-center justify-center text-foreground hover:border-foreground"
           >
             <Instagram className="w-5 h-5" />
