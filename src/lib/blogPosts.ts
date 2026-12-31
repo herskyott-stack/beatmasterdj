@@ -5,11 +5,13 @@
 // House rules (Jake, Dec 31, 2026), enforced by that test:
 // - Prices only from src/lib/bookingCatalog.ts. Flat fee. Never "plus tax", never HST, no promo codes.
 // - No years-of-experience, event-count or insurance claims until Jake confirms them.
-// - 5.0 stars from 18 Google reviews is the only review claim.
+// - 5.0 stars and the review count from src/lib/reviews.ts are the only review claim.
 // - Backup gear comes with Premium and Ultimate only.
 // - Plain words, no em dashes, no marketing filler. Real photos only.
 //
 // Text supports **bold** and [links](/path).
+
+import { REVIEW_COUNT } from "@/lib/reviews";
 
 export type Lang = "en" | "fr";
 
@@ -423,7 +425,7 @@ export const blogPosts: BlogPost[] = [
             "Price",
             "$2,034 to $5,650, flat fee. A 50% deposit locks your date.",
           ],
-          ["Reviews", "5.0 stars from 18 Google reviews."],
+          ["Reviews", `5.0 stars from ${REVIEW_COUNT} Google reviews.`],
         ],
       },
       {

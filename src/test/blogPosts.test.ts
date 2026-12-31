@@ -9,6 +9,7 @@ import {
   postUrl,
 } from "@/lib/blogPosts";
 import { packageData } from "@/lib/bookingCatalog";
+import { REVIEW_COUNT } from "@/lib/reviews";
 
 const weddings = packageData["weddings"] ?? [];
 const catalogPrices = new Set(weddings.map((p) => p.priceNum));
@@ -46,7 +47,7 @@ describe.each(blogPosts.map((p) => [p.slug, p] as const))(
       for (const [, count] of text.matchAll(
         /(\d+) (?:Google reviews|avis Google)/g,
       ))
-        expect(count).toBe("18");
+        expect(count).toBe(String(REVIEW_COUNT));
     });
 
     it("sounds like Jake: no dashes, no filler", () => {
