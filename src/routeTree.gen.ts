@@ -32,6 +32,8 @@ import { Route as AddonsAddonIdRouteImport } from './routes/addons/$addonId'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminEmailStatusRouteImport } from './routes/admin/email-status'
 import { Route as AdminPaymentsRouteImport } from './routes/admin/payments'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as LessonsIndexRouteImport } from './routes/lessons/index'
 import { Route as PackagesCategoryRouteImport } from './routes/packages/$category'
 import { Route as AdminLessonsIndexRouteImport } from './routes/admin/lessons/index'
@@ -160,6 +162,16 @@ const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
   path: '/admin/payments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsIndexRoute = LessonsIndexRouteImport.update({
   id: '/lessons/',
   path: '/lessons/',
@@ -246,8 +258,10 @@ export interface FileRoutesByFullPath {
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/lessons/': typeof LessonsIndexRoute
   '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
   '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
@@ -283,8 +297,10 @@ export interface FileRoutesByTo {
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/lessons': typeof LessonsIndexRoute
   '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
   '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
@@ -321,8 +337,10 @@ export interface FileRoutesById {
   '/addons/$addonId': typeof AddonsAddonIdRoute
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/lessons/': typeof LessonsIndexRoute
   '/api/public/booking-checkout': typeof ApiPublicBookingCheckoutRoute
   '/api/public/booking-status': typeof ApiPublicBookingStatusRoute
@@ -360,8 +378,10 @@ export interface FileRouteTypes {
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
+    | '/blog/$slug'
     | '/packages/$category'
     | '/admin/'
+    | '/blog/'
     | '/lessons/'
     | '/api/public/booking-checkout'
     | '/api/public/booking-status'
@@ -397,8 +417,10 @@ export interface FileRouteTypes {
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
+    | '/blog/$slug'
     | '/packages/$category'
     | '/admin'
+    | '/blog'
     | '/lessons'
     | '/api/public/booking-checkout'
     | '/api/public/booking-status'
@@ -434,8 +456,10 @@ export interface FileRouteTypes {
     | '/addons/$addonId'
     | '/admin/email-status'
     | '/admin/payments'
+    | '/blog/$slug'
     | '/packages/$category'
     | '/admin/'
+    | '/blog/'
     | '/lessons/'
     | '/api/public/booking-checkout'
     | '/api/public/booking-status'
@@ -472,8 +496,10 @@ export interface RootRouteChildren {
   AddonsAddonIdRoute: typeof AddonsAddonIdRoute
   AdminEmailStatusRoute: typeof AdminEmailStatusRoute
   AdminPaymentsRoute: typeof AdminPaymentsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   PackagesCategoryRoute: typeof PackagesCategoryRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   LessonsIndexRoute: typeof LessonsIndexRoute
   ApiPublicBookingCheckoutRoute: typeof ApiPublicBookingCheckoutRoute
   ApiPublicBookingStatusRoute: typeof ApiPublicBookingStatusRoute
@@ -650,6 +676,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPaymentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons/': {
       id: '/lessons/'
       path: '/lessons'
@@ -760,8 +800,10 @@ const rootRouteChildren: RootRouteChildren = {
   AddonsAddonIdRoute: AddonsAddonIdRoute,
   AdminEmailStatusRoute: AdminEmailStatusRoute,
   AdminPaymentsRoute: AdminPaymentsRoute,
+  BlogSlugRoute: BlogSlugRoute,
   PackagesCategoryRoute: PackagesCategoryRoute,
   AdminIndexRoute: AdminIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
   LessonsIndexRoute: LessonsIndexRoute,
   ApiPublicBookingCheckoutRoute: ApiPublicBookingCheckoutRoute,
   ApiPublicBookingStatusRoute: ApiPublicBookingStatusRoute,

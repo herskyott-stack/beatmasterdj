@@ -22,6 +22,7 @@ const COLUMNS = [
       { label: "About Jake", href: "/about" },
       { label: "DJ mentorship", href: "/mentorship" },
       { label: "Contact", href: "/contact" },
+      { label: "Blog", href: "/blog" },
     ],
   },
 ];
