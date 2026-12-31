@@ -64,6 +64,7 @@ const tracks: { haveGear: Pathway[]; needGear: Pathway[] } = {
       goal: "Master the Gear & Technical Basics",
       focus: "Song structure, phrasing, and smooth transitions",
       outcome: "Record a clean 30-minute mix for family and friends",
+      highlight: "$1,200 total · about 12 hours · $100/hour · Academy course included",
       icon: GraduationCap,
     },
     {
@@ -71,12 +72,12 @@ const tracks: { haveGear: Pathway[]; needGear: Pathway[] } = {
       name: "Performer Program",
       tagline: "Club-ready skills & self-promotion",
       duration: "6 Months",
-      price: 375,
+      price: 300,
       goal: "Club-Ready Skills & Self-Promotion",
       focus: "Loops, samples, creative FX, and building a Digital Press Kit",
       outcome: "A signature style and a digital presence on SoundCloud / YouTube",
       featured: true,
-      highlight: "Multi-month commitment discount included",
+      highlight: "$1,800 total · about 24 hours · $75/hour · Academy course included",
       icon: Trophy,
     },
     {
@@ -84,11 +85,11 @@ const tracks: { haveGear: Pathway[]; needGear: Pathway[] } = {
       name: "Pro Entrepreneur Mentorship",
       tagline: "Professional launch & business ownership",
       duration: "1 Year",
-      price: 350,
+      price: 200,
       goal: "Professional Launch & Business Ownership",
       focus: "Full technical mastery, gig marketing, contracts, and invoicing",
       outcome: "Graduate as a business owner ready for weddings and corporate events",
-      highlight: "Our most comprehensive long-term rate",
+      highlight: "$2,400 total · about 48 hours · $50/hour — half the hourly rate of the 3-month plan",
       icon: Rocket,
     },
   ],
@@ -352,7 +353,9 @@ const MentorshipPage = () => {
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-8">
             Turn your passion into a craft — and your craft into a career. Weekly 1-on-1
             sessions with a working professional DJ, built around your goals, your gear,
-            and your timeline.
+            and your timeline. Every pathway includes the full Beatmaster DJ Academy
+            online course at no extra cost, plus mix reviews and check-ins between
+            sessions. The longer you commit, the cheaper every hour gets.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button variant="hero" size="lg" asChild>
@@ -642,6 +645,14 @@ const MentorshipPage = () => {
                 <AccordionContent>
                   Yes — we welcome students 8 and up. A parent or guardian must be on the
                   application for anyone under 18.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q6" className="border border-white/10 rounded-lg px-4 bg-card/40">
+                <AccordionTrigger>Can I spread out the payments?</AccordionTrigger>
+                <AccordionContent>
+                  Yes. Weekly or bi-weekly payments can be arranged by agreement, and most
+                  programs also have a layaway option that spreads the cost over up to
+                  24 months.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
