@@ -1,30 +1,131 @@
-// Blog posts for Beatmaster DJ — crawlable SEO content, Dec 31, 2026.
-// Facts are limited to the verified proof bar: 500+ events, 15+ years,
-// 5.0 Google rating from 18 reviews, insured, backup equipment,
-// 24-hour response, owner-operator (Jake Hersky, never a substitute),
-// fully bilingual EN/FR, flat-fee packages from src/lib/bookingCatalog.ts.
+// Blog posts for Beatmaster DJ. One entry here = one page at /blog/<slug>, one line in the
+// index, the RSS feed and the head tags. Add the URL to public/sitemap.xml and
+// public/llms.txt too: src/test/blogPosts.test.ts fails until you do.
+//
+// House rules (Jake, Dec 31, 2026), enforced by that test:
+// - Prices only from src/lib/bookingCatalog.ts. Flat fee. Never "plus tax", never HST, no promo codes.
+// - No years-of-experience, event-count or insurance claims until Jake confirms them.
+// - 5.0 stars from 18 Google reviews is the only review claim.
+// - Backup gear comes with Premium and Ultimate only.
+// - Plain words, no em dashes, no marketing filler. Real photos only.
+//
+// Text supports **bold** and [links](/path).
 
-export type BlogSection = {
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
+export type Lang = "en" | "fr";
+
+export type Photo = {
+  /** Base name in public/blog. `${file}-lg.jpg` and `${file}-sm.jpg` (640 px wide) must both exist. */
+  file: string;
+  alt: string;
+  /** Size of the -lg file, so the page doesn't jump while it loads. */
+  width: number;
+  height: number;
+  caption?: string;
+  /** Different crop for the small cards, when the -sm file would cut something in half. */
+  card?: string;
 };
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "packages" }
+  | { type: "photo"; photo: Photo }
+  /** The same line in English and French. */
+  | { type: "lines"; rows: { moment: string; en: string; fr: string }[] }
+  | { type: "question"; q: string; why: string; good: string; watch: string }
+  | { type: "facts"; rows: [string, string][] }
+  | { type: "copy"; text: string };
 
 export type BlogPost = {
   slug: string;
-  lang: "en" | "fr";
+  lang: Lang;
   title: string;
+  /** Meta description: 160 characters or fewer. */
   description: string;
   datePublished: string;
-  readingTime: string;
-  intro: string[];
-  sections: BlogSection[];
-  landingPath: string;
-  landingLabel: string;
-  alternate?: { lang: "en" | "fr"; slug: string; label: string };
+  dateModified: string;
+  answer: string;
+  hero: Photo;
+  blocks: Block[];
+  alternate?: { lang: Lang; slug: string };
 };
 
-export const BLOG_DATE = "2026-12-31";
+const photos = {
+  table: { file: "wedding-table", width: 1080, height: 720 },
+  forest: { file: "forest-ceremony", width: 1080, height: 720 },
+  sign: {
+    file: "bienvenue-wakefield",
+    card: "bienvenue-wakefield-card",
+    width: 1200,
+    height: 1200,
+  },
+  jake: { file: "jake-hersky", width: 1200, height: 960 },
+  song: { file: "tent-song", width: 720, height: 540 },
+};
+
+const TEN_QUESTIONS = [
+  {
+    q: "Who exactly will DJ our wedding?",
+    why: "Some companies book first and assign a DJ later. You meet one person, then someone else walks in with the speakers.",
+    good: "A name, and that name is in the contract.",
+    watch: "“One of our DJs. We'll confirm closer to the date.”",
+  },
+  {
+    q: "Can we talk to that person before we sign?",
+    why: "They'll be holding the mic in front of your whole family. You should know what they sound like first.",
+    good: "Yes, and it's the DJ on the call, not a salesperson.",
+    watch: "You only ever deal with the office.",
+  },
+  {
+    q: "What happens if you can't make it?",
+    why: "People get sick. A plan made now beats a phone call that morning.",
+    good: "A plan in writing: who would step in, whether you'd meet them first, and what you get back if nobody can.",
+    watch: "“That's never happened.”",
+  },
+  {
+    q: "What if a speaker or a laptop dies?",
+    why: "Gear fails. What matters is how long the room stays quiet.",
+    good: "What they'd switch to, how fast, and which packages include backup gear.",
+    watch: "A long pause.",
+  },
+  {
+    q: "Do you cover the ceremony?",
+    why: "A ceremony needs its own speaker, a mic for the officiant, and someone cueing the music by hand.",
+    good: "It's listed in the package, with its own setup and its own mic.",
+    watch: "“We'll just turn the reception speakers around.”",
+  },
+  {
+    q: "How do we plan the music with you?",
+    why: "You want a must play list, a do not play list and a timeline, and you want them used.",
+    good: "A real conversation before the wedding, and a straight yes to your do not play list.",
+    watch: "“Just send me a playlist.”",
+  },
+  {
+    q: "Do you mix live?",
+    why: "A playlist can't see that your aunts just sat down. A DJ can.",
+    good: "They can tell you what they do when the floor starts to empty.",
+    watch: "The whole set is locked before the day.",
+  },
+  {
+    q: "Are you the MC too, in English and French?",
+    why: "Someone has to call the entrance, the toasts and dinner. Around here that often means both languages.",
+    good: "Same person, both languages. Ask them to switch to French on the call.",
+    watch: "“A cousin could do the French part.”",
+  },
+  {
+    q: "When do you set up, and what do you need from our venue?",
+    why: "Sound and lights should be up and tested before the first guest walks in. Some venues also have noise rules, access times, or ask vendors for proof of insurance.",
+    good: "They ask for your venue contact and sort it out directly.",
+    watch: "They plan to show up when the guests do.",
+  },
+  {
+    q: "What's the final price, and is all of this in writing?",
+    why: "Compare one final number, not a starting price.",
+    good: "One number with tax in it, plus the deposit, the hours, what's included and what an extra hour costs.",
+    watch: "“We'll sort out the details later.”",
+  },
+];
 
 export const blogPosts: BlogPost[] = [
   {
@@ -32,119 +133,245 @@ export const blogPosts: BlogPost[] = [
     lang: "en",
     title: "How Much Does a Wedding DJ Cost in Ottawa in 2027?",
     description:
-      "Real Ottawa wedding DJ prices for 2027: Beatmaster DJ flat-fee packages from $2,034 to $5,650, what each package covers, what drives the cost, and the questions that reveal hidden fees.",
-    datePublished: BLOG_DATE,
-    readingTime: "6 min read",
-    landingPath: "/wedding-dj-ottawa",
-    landingLabel: "See the Ottawa wedding DJ landing page",
-    alternate: {
-      lang: "fr",
-      slug: "prix-dj-mariage-ottawa-gatineau-2027",
-      label: "Lire cet article en français : Combien coûte un DJ de mariage à Ottawa-Gatineau en 2027?",
+      "Real 2027 wedding DJ prices in Ottawa: four flat-fee packages from $2,034 to $5,650, what drives the cost, and 8 questions to ask any DJ about price.",
+    datePublished: "2026-12-31",
+    dateModified: "2026-12-31",
+    alternate: { lang: "fr", slug: "prix-dj-mariage-ottawa-gatineau-2027" },
+    answer:
+      "My 2027 wedding packages run from $2,034 to $5,650, flat fee. Classic at $2,825 is the most popular. It covers the ceremony and the reception.",
+    hero: {
+      ...photos.table,
+      alt: "Red flowers and set tables in the reception hall before guests arrive at a wedding",
     },
-    intro: [
-      "If you are planning a wedding in Ottawa or Gatineau for 2027, the DJ is one of the first vendors where prices seem to be all over the map. One quote looks like a bargain, the next looks like a typo, and it is hard to tell what you are actually paying for. This guide uses real, published package prices so you can compare properly: every Beatmaster DJ wedding package below is a flat fee, and the price you see is the price you pay, with nothing added on top later.",
-      "Beatmaster DJ is run by Jake Hersky (DJ Hersky), an owner-operator with 500+ events and 15+ years of experience, a 5.0 Google rating from 18 reviews, full insurance, backup equipment, and a 24-hour response time on inquiries. You get Jake himself at your wedding, never a substitute sent in his place.",
-    ],
-    sections: [
+    blocks: [
       {
-        heading: "The four wedding packages, with real prices",
-        paragraphs: [
-          "Every package includes professional sound, microphones, lighting, live mixing (never a playlist on autopilot), and bilingual EN/FR MC announcements. The difference between packages is how much of your day is covered and which extras are included.",
+        type: "p",
+        text: "I'm Jake. I run Beatmaster DJ, and I'm the one who shows up and plays your wedding. A lot of DJ sites make you fill out a form before you see a number. Here are mine, and how to compare them with anyone else's.",
+      },
+      { type: "h2", text: "My four wedding packages" },
+      { type: "packages" },
+      {
+        type: "p",
+        text: "Every package comes with me as your DJ and MC in English and French, live mixing, sound, lighting and at least one wireless mic. A 50% deposit locks your date. The full list is on the [wedding packages page](/packages/weddings).",
+      },
+      { type: "h2", text: "Which one fits your day" },
+      {
+        type: "list",
+        items: [
+          "**Essential** if your ceremony is at a church or city hall and you only need music for the reception.",
+          "**Classic** if you want the ceremony and the reception covered. This is the most popular one.",
+          "**Premium** if your guests have a cocktail hour while you take photos. That hour needs music too, often in a different spot.",
+          "**Ultimate** if you want the longest day covered, with your names and visuals on screen while I mix.",
         ],
-        bullets: [
-          "Essential — $2,034: reception only. This package does not include ceremony coverage. It is the right fit when your ceremony is at a church or another location with its own music, and you only need the party covered.",
-          "Classic — $2,825: ceremony coverage starts here. Your ceremony music, processional and recessional cues, and a microphone for your officiant are covered, then the reception follows with the same system and the same DJ.",
-          "Premium — $3,955: ceremony plus cocktail hour coverage, and Logo Pulse visuals included, so your names or monogram are projected as part of the room design during the reception.",
-          "Ultimate — $5,650: the fullest coverage — ceremony, cocktail hour, and reception, with Logo Pulse visuals included and the longest playing time for couples who want one person handling the entire day.",
+      },
+      { type: "h2", text: "What actually drives the price" },
+      {
+        type: "p",
+        text: "**Hours.** The music is the part you see. Loading, driving, setting up, testing everything and packing out at the end of the night are part of the same booking.",
+      },
+      {
+        type: "p",
+        text: "**Setups.** A ceremony outside and a reception inside is two sound systems to place and test, not one. Add a cocktail hour in another room and it can be three.",
+      },
+      {
+        type: "photo",
+        photo: {
+          ...photos.forest,
+          alt: "Guests seated at a wedding ceremony in the middle of the woods",
+          caption:
+            "A ceremony in the woods needs its own speaker and its own mic.",
+        },
+      },
+      {
+        type: "p",
+        text: "**The room.** A tent with 60 people and a hall with 200 don't need the same speakers or the same lights.",
+      },
+      {
+        type: "p",
+        text: "**Who shows up.** With an agency, part of what you pay runs the office and part goes to the DJ they send. With an owner-operator, the person you pay is the person at your wedding.",
+      },
+      {
+        type: "p",
+        text: "**Backup gear.** A second set of equipment costs money to own and to bring. Ask which packages include it. With mine, backup equipment and an emergency plan come with Premium and Ultimate.",
+      },
+      {
+        type: "p",
+        text: "**Language.** A lot of couples here need announcements in English and French. If your DJ can't do both, you have to find someone else to hold the mic. I do both, at every price. Here's [how a bilingual reception works](/blog/bilingual-wedding-dj-ottawa-gatineau).",
+      },
+      { type: "h2", text: "What flat fee means" },
+      {
+        type: "p",
+        text: "The number on the page is the number on your contract. No taxes or fees get added on top.",
+      },
+      {
+        type: "p",
+        text: "That matters when you compare. A low quote can climb once you add the ceremony, a second mic, lights, travel and tax. Get every quote down to one final number, then compare.",
+      },
+      {
+        type: "p",
+        text: "Your price is locked once you sign. If my prices change later, yours doesn't.",
+      },
+      { type: "h2", text: "8 questions to ask any DJ about price" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Is tax included in that number?",
+          "Is the ceremony included, or is it extra?",
+          "Is lighting included, and what lights are they?",
+          "How many wireless mics do we get, and is one for the officiant?",
+          "Do you charge for travel to our venue?",
+          "Do our hours start when you arrive or when the music starts?",
+          "What does an extra hour cost if the party is still going?",
+          "How much holds the date, and what happens if we have to move it?",
         ],
       },
       {
-        heading: "What actually drives the cost of a wedding DJ",
-        paragraphs: [
-          "Hours of coverage is the biggest factor. A reception-only booking is a shorter day than a full ceremony-to-last-dance booking, and the pricing above reflects that honestly instead of hiding it in add-ons. Ceremony and cocktail coverage add setup locations, extra speakers and microphones, and more planning, which is why Classic and above cost more than Essential.",
-          "Lighting and visuals matter too. Basic dance-floor lighting is included across the packages, while projected visuals like Logo Pulse are bundled into Premium and Ultimate rather than sold as a surprise upgrade at the contract stage. Travel within Ottawa and Gatineau is part of the normal service area; venues well outside the region can change a quote, and that should always be stated up front, before you sign anything.",
-          "Experience is the quiet line item. A DJ who has played 500+ events has already solved the problems you have not thought of yet: the venue with one awkward power outlet, the timeline that slips by 40 minutes, the microphone that misbehaves during speeches. That experience is a large part of what a professional rate buys.",
-        ],
+        type: "p",
+        text: "A good DJ can answer all eight in one email. For everything that isn't about money, use these [10 questions to ask before you book](/blog/questions-to-ask-wedding-dj-ottawa).",
       },
+      { type: "h2", text: "Can you pay less?" },
       {
-        heading: "Flat-fee pricing: no surprises after you book",
-        paragraphs: [
-          "All four packages are flat fees. The number on the package is the full price for that package — there is no second invoice later for setup, teardown, standard lighting, or MC services that were implied in the first conversation. A 50% deposit holds your date, and the date is not held without it, which protects you as much as anyone: once your deposit is in, your date is yours and it is not offered to another couple.",
-          "Signed bookings keep their contracted prices. If package prices change for a future season, the price in your signed agreement is the price you pay.",
-        ],
-      },
-      {
-        heading: "Questions that reveal hidden fees from other quotes",
-        paragraphs: [
-          "When you compare quotes, these questions separate a complete price from a starter price. Ask them of every DJ you talk to, including Beatmaster DJ:",
-        ],
-        bullets: [
-          "Is ceremony coverage included, or is it an add-on? (With Beatmaster DJ, ceremony starts at Classic; Essential is reception only, stated plainly.)",
-          "Are setup and teardown time billed, and how early do you arrive?",
-          "Are microphones for speeches and the officiant included?",
-          "Is lighting included, and what does it actually consist of?",
-          "What is the travel charge for my venue, exactly?",
-          "What deposit holds my date, and is my price locked in the contract?",
-          "Who exactly will be my DJ on the day? (Here, the answer is Jake Hersky, every time.)",
-        ],
-      },
-      {
-        heading: "So what should you budget for 2027?",
-        paragraphs: [
-          "For a professional, insured, owner-operated wedding DJ in Ottawa in 2027, budget in the $2,034 to $5,650 range depending on how much of the day you want covered. Reception only: Essential at $2,034. Ceremony included: Classic at $2,825. Ceremony, cocktail hour, and visuals: Premium at $3,955 or Ultimate at $5,650 for the longest coverage. Pick based on the shape of your day, not on pressure to buy the biggest package — the right package is the one that covers your timeline with nothing missing and nothing wasted.",
-        ],
+        type: "p",
+        text: "Yes. There are cheaper DJs in Ottawa and some of them are good. Before you book one, find out who's coming, what gear they bring and what's in writing. If those three answers are clear, you're comparing fairly.",
       },
     ],
   },
   {
     slug: "bilingual-wedding-dj-ottawa-gatineau",
     lang: "en",
-    title: "Wedding DJ Ottawa: English, French, or Both? Planning a Bilingual Reception in Ottawa-Gatineau",
+    title:
+      "Wedding DJ in Ottawa: English, French, or Both? Planning a Bilingual Reception",
     description:
-      "Planning a bilingual wedding reception in Ottawa-Gatineau: how a fully bilingual EN/FR DJ and MC handles announcements, requests, ceremony wording, and timeline cues so both families feel at home.",
-    datePublished: BLOG_DATE,
-    readingTime: "5 min read",
-    landingPath: "/wedding-dj-ottawa",
-    landingLabel: "See the Ottawa wedding DJ landing page",
-    intro: [
-      "Ottawa-Gatineau is one of the most naturally bilingual wedding markets in Canada. One family speaks mostly English, the other mostly French, and half the guest list switches mid-sentence. Your DJ and MC is the voice of the whole evening, so the language question is not a detail — it shapes whether both sides of the room feel like insiders or like guests at someone else's party.",
-      "Beatmaster DJ is fully bilingual. Jake Hersky runs ceremonies and receptions in English, in French, or in a planned mix of both, with MC announcements, song requests, and timeline cues handled in the languages your families actually speak.",
-    ],
-    sections: [
+      "How a bilingual wedding reception works in Ottawa-Gatineau: what to announce in both languages, how to handle toasts, and MC lines in English and French.",
+    datePublished: "2026-12-31",
+    dateModified: "2026-12-31",
+    answer:
+      "Do both, but not for everything. The big moments get both languages, one short line each. Toasts stay in the language the speaker is comfortable in. Once the dance floor is full, nobody needs a translation.",
+    hero: {
+      ...photos.sign,
+      alt: "French welcome sign at a wedding in Wakefield, Quebec, that reads Bienvenue au mariage de Charlène et Vincent",
+    },
+    blocks: [
       {
-        heading: "MC announcements in both languages",
-        paragraphs: [
-          "The moments that need announcing are the moments nobody should miss: the grand entrance, dinner service, speeches, the first dance, parent dances, the bouquet toss, and last call. In a bilingual reception, each key announcement is made in both languages, briefly and in the same energy, so nobody has to lean over and ask a tablemate what just happened. The order can alternate through the night so neither language always feels like the translation.",
-          "This is planned in advance, not improvised. Before the wedding, you and Jake map out which moments get both languages, which get one, and who is being introduced — with names pronounced correctly in the language that family uses.",
+        type: "p",
+        text: "Ottawa is on one side of the river and Gatineau is on the other, so plenty of couples here have family on both. I'm Jake, and I MC in English and French myself. Here's how to plan it so nobody spends dinner asking their cousin what was just said.",
+      },
+      { type: "h2", text: "Pick one of three setups" },
+      {
+        type: "list",
+        items: [
+          "**One main language, key moments in both.** Works when most guests follow one language and a few don't.",
+          "**Both all night.** Works when the room is close to half and half.",
+          "**Split by moment.** Ceremony in French and reception in English, or the other way around. Works when each family has a part of the day that matters most to them.",
         ],
       },
       {
-        heading: "Bilingual song requests and reading a mixed room",
-        paragraphs: [
-          "A bilingual guest list brings a bilingual request list: French-language favourites that fill one side of the floor, English classics that fill the other, and plenty of overlap in between. Taking requests in both languages at the booth sounds simple, but it changes the night — guests ask for the songs they actually grew up with instead of settling for what they can name in their second language.",
-          "Reading the room matters as much as the request list. A good bilingual DJ watches which language groups are on the floor for which songs and sequences the night so both families get their moments without the energy dipping in between.",
+        type: "p",
+        text: "Not sure? Go through your guest list and count who would be lost in the main language. If it's more than one table, do the key moments in both.",
+      },
+      { type: "h2", text: "What to say in both languages" },
+      {
+        type: "list",
+        items: [
+          "The welcome, and where to find the bar and the washrooms",
+          "The grand entrance",
+          "Dinner, and which table goes first",
+          "The first dance and the parent dances",
+          "The cake and the late night food",
+          "The last song, and when the shuttle leaves",
         ],
       },
       {
-        heading: "Mixed families: making both sides feel at home",
-        paragraphs: [
-          "Speeches are where mixed-language weddings most often lose half the room. A bilingual MC can introduce each speaker, set expectations in both languages, and keep the transitions warm so a French speech lands with the English side of the family too, even if they only catch the laughter. Small courtesies carry weight here: thanking both families in both languages, and making sure traditions from each side are announced with the same respect.",
-          "With 500+ events across Ottawa and Gatineau over 15+ years, these mixed receptions are the local normal for Beatmaster DJ, not an exception that needs special pleading.",
+        type: "p",
+        text: "Say the two lines back to back and keep both short. Switch which language goes first through the night, so neither family always gets the translation.",
+      },
+      {
+        type: "p",
+        text: "Skip it for everything else. When the floor is full, the best thing an MC can do is stay off the mic.",
+      },
+      { type: "h2", text: "Lines you can use" },
+      {
+        type: "lines",
+        rows: [
+          {
+            moment: "Grand entrance",
+            en: "Everyone on your feet. Here are your newlyweds!",
+            fr: "Tout le monde debout. Voici les nouveaux mariés!",
+          },
+          {
+            moment: "Dinner",
+            en: "Dinner is served. We'll call you up table by table.",
+            fr: "Le souper est servi. On vous appelle table par table.",
+          },
+          {
+            moment: "First dance",
+            en: "Come in close. It's time for the first dance.",
+            fr: "Approchez-vous. C'est l'heure de la première danse.",
+          },
+          {
+            moment: "Toasts",
+            en: "Next up, the maid of honour.",
+            fr: "On laisse la parole à la demoiselle d'honneur.",
+          },
+          {
+            moment: "Last song",
+            en: "Last song of the night. Everyone on the floor.",
+            fr: "Dernière chanson de la soirée. Tout le monde sur la piste.",
+          },
+        ],
+      },
+      { type: "h2", text: "Toasts" },
+      {
+        type: "p",
+        text: "Let people speak the language they're funny in. A dad who stops to translate himself loses both sides of the room.",
+      },
+      {
+        type: "p",
+        text: "What works better is one line from the MC before each toast, in the other language: who's speaking, how they know you, and that glasses go up at the end. If a toast matters to someone who won't follow it, ask the speaker for three sentences ahead of time and print them in the other language.",
+      },
+      {
+        type: "photo",
+        photo: {
+          ...photos.song,
+          alt: "Two people perform with a guitar and a microphone under string lights in a wedding tent",
+          caption: "Speaking or singing, everyone gets a working mic.",
+        },
+      },
+      { type: "h2", text: "Names" },
+      {
+        type: "p",
+        text: "Before the wedding, send your DJ every name that will be said out loud, spelled the way it sounds. A name said wrong in front of the family is the mistake people remember.",
+      },
+      { type: "h2", text: "Music for both sides of the family" },
+      {
+        type: "p",
+        text: "Don't play a French block and then an English block. Half the floor sits down each time. Put a French song everyone knows between two English ones and watch who stays.",
+      },
+      {
+        type: "p",
+        text: "Ask each family for five songs they would get up for. Those ten songs will do more than any list you find online.",
+      },
+      { type: "h2", text: "If the ceremony is bilingual" },
+      {
+        type: "p",
+        text: "Send your DJ the officiant's script. The music is timed to words, and if the last line is in French, the person running the music has to catch it. Ceremony coverage starts with my Classic package, $2,825 flat. The [full price breakdown is here](/blog/wedding-dj-cost-ottawa-2027).",
+      },
+      { type: "h2", text: "Five things to decide" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Who would be lost in English, and who would be lost in French?",
+          "What language is the ceremony in?",
+          "Who is giving a toast, and in which language?",
+          "Which names need a pronunciation note?",
+          "Which five songs would get each family up?",
         ],
       },
       {
-        heading: "Ceremony wording and timeline cues",
-        paragraphs: [
-          "If your ceremony is bilingual, the music cues have to match the wording your officiant is using in each language: processional timing, the signing of the register, and the recessional all land on spoken cues that may switch languages mid-ceremony. Ceremony coverage starts with the Classic package at $2,825; Essential at $2,034 is reception only. Premium ($3,955) and Ultimate ($5,650) add cocktail hour coverage and Logo Pulse visuals. Every package is a flat fee, and a 50% deposit holds your date.",
-          "Timeline cues run the same way all night. Your MC keeps vendors, the venue, and both sides of the family synced in the languages each of them works in, so the evening moves without a confused pause at every transition.",
-        ],
-      },
-      {
-        heading: "How to plan your language mix",
-        paragraphs: [
-          "Start with three decisions: the language of the ceremony, the language balance for announcements, and whether speeches will be interpreted, summarized, or left as spoken. Bring those to your DJ consultation and build the run sheet around them. If you are still deciding, that is exactly the kind of planning conversation Beatmaster DJ has with every couple, in whichever language you are more comfortable using for it.",
-        ],
+        type: "p",
+        text: "Send me those answers when you check your date and we'll start from there.",
       },
     ],
   },
@@ -153,74 +380,55 @@ export const blogPosts: BlogPost[] = [
     lang: "en",
     title: "10 Questions to Ask Before You Book a Wedding DJ in Ottawa",
     description:
-      "The 10 questions that actually matter before booking a wedding DJ in Ottawa, with honest answers from Beatmaster DJ: who DJs your wedding, backup gear, insurance, bilingual MC, deposits, and what happens if your DJ is sick.",
-    datePublished: BLOG_DATE,
-    readingTime: "6 min read",
-    landingPath: "/wedding-dj-ottawa",
-    landingLabel: "See the Ottawa wedding DJ landing page",
-    intro: [
-      "Most wedding DJ checklists are padded with questions that sound thorough and reveal nothing. These ten are different: each one protects you from a specific, real way a wedding night can go wrong. The answers below are Beatmaster DJ's own, stated the way they would be in a consultation — including the question at the end that a lot of DJs would rather not be asked.",
-    ],
-    sections: [
+      "Ten questions to ask a wedding DJ before you pay a deposit: who shows up, what happens if gear fails, what the ceremony needs and what goes in writing.",
+    datePublished: "2026-12-31",
+    dateModified: "2026-12-31",
+    answer:
+      "If you only ask one, make it this: who exactly will be at our wedding, and is their name in the contract?",
+    hero: {
+      ...photos.jake,
+      alt: "Jake Hersky of Beatmaster DJ tipping a black cowboy hat in the photo booth at a wedding",
+    },
+    blocks: [
       {
-        heading: "1. Who exactly will be my DJ?",
-        paragraphs: [
-          "This is the most important question on the list. Some companies book you with one person and send whoever is available. Beatmaster DJ is owner-operated: Jake Hersky (DJ Hersky) DJs every wedding himself, never a substitute. The person you plan with is the person who shows up, knows your names, your songs, and your timeline.",
+        type: "p",
+        text: "That's me in the hat. I DJ weddings in Ottawa and Gatineau, so yes, I'd like you to book me. These questions work on me too. Ask every DJ on your list the same ten and the differences show up fast.",
+      },
+      ...TEN_QUESTIONS.map((q): Block => ({ type: "question", ...q })),
+      { type: "h2", text: "Copy all ten" },
+      {
+        type: "copy",
+        text: TEN_QUESTIONS.map((q, i) => `${i + 1}. ${q.q}`).join("\n"),
+      },
+      { type: "h2", text: "My answers" },
+      {
+        type: "facts",
+        rows: [
+          ["Who shows up", "Me, Jake. Every wedding I book."],
+          ["MC", "Me, in English and French."],
+          ["Mixing", "Live, in every package."],
+          [
+            "Music",
+            "Your must plays, your do not plays and your timeline, planned together before the day.",
+          ],
+          [
+            "Ceremony",
+            "Included in Classic, Premium and Ultimate. Essential is reception only.",
+          ],
+          [
+            "Backup gear",
+            "Included in Premium and Ultimate, with an emergency plan.",
+          ],
+          [
+            "Price",
+            "$2,034 to $5,650, flat fee. A 50% deposit locks your date.",
+          ],
+          ["Reviews", "5.0 stars from 18 Google reviews."],
         ],
       },
       {
-        heading: "2. What backup equipment do you bring?",
-        paragraphs: [
-          "Speakers fail, laptops freeze, cables die. Beatmaster DJ brings backup equipment so a single failure does not become the story of your wedding. Ask any DJ what their backup plan is for the main playback device and the main speaker specifically — vague answers here are a warning sign.",
-        ],
-      },
-      {
-        heading: "3. Are you insured?",
-        paragraphs: [
-          "Yes. Beatmaster DJ is insured, and many Ottawa and Gatineau venues require vendor insurance before they will let a DJ set up. Ask for proof if your venue wants it; a professional should treat that request as routine.",
-        ],
-      },
-      {
-        heading: "4. Can you MC in English and French?",
-        paragraphs: [
-          "In Ottawa-Gatineau, this is a practical question, not a bonus feature. Jake is a fully bilingual EN/FR MC and can run your announcements in English, French, or a planned mix of both, so both families follow every moment of the night.",
-        ],
-      },
-      {
-        heading: "5. How do we plan the music together?",
-        paragraphs: [
-          "You should get a real planning process: your must-play songs, your do-not-play list, the vibe for dinner versus dancing, and the key moments of the timeline. With 500+ events and 15+ years of experience, Jake builds the night around your list and reads the room live from there — live mixing, not a fixed playlist.",
-        ],
-      },
-      {
-        heading: "6. Do you take requests, and how do you handle our do-not-play list?",
-        paragraphs: [
-          "Requests are welcome — they are how the room tells the DJ what it wants — and your do-not-play list is law. If a guest requests a song on that list, it does not get played, politely and without a scene. Agree on this before the wedding, not during it.",
-        ],
-      },
-      {
-        heading: "7. How much setup time do you need?",
-        paragraphs: [
-          "Ask when the DJ arrives relative to guest arrival, and confirm the venue allows that access window. Professional sound and lighting need real setup and a sound check before the first guest walks in; a DJ who plans to arrive as doors open is planning to test the system on your guests.",
-        ],
-      },
-      {
-        heading: "8. How do the deposit and contract work?",
-        paragraphs: [
-          "At Beatmaster DJ, a 50% deposit holds your date, the agreement is in writing, and signed bookings keep their contracted prices. Packages are flat fees: Essential $2,034 (reception only, no ceremony), Classic $2,825 (ceremony coverage starts here), Premium $3,955 and Ultimate $5,650 (ceremony plus cocktail hour, Logo Pulse visuals included). The price in your contract is the price you pay.",
-        ],
-      },
-      {
-        heading: "9. What do your reviews actually say?",
-        paragraphs: [
-          "Beatmaster DJ holds a 5.0 Google rating from 18 reviews. Read reviews for specifics — dance floors that stayed full, smooth timelines, calm handling of surprises — rather than star counts alone, and weigh recent reviews from weddings like yours.",
-        ],
-      },
-      {
-        heading: "10. What happens if you are sick on our wedding day?",
-        paragraphs: [
-          "The honest answer: Jake is an owner-operator, and he does not pretend a substitute DJ would be the same thing — that is the whole point of booking him. He takes on bookings he can personally fulfil, looks after his health around event dates, brings backup equipment and an emergency plan for gear problems, and would tell you immediately and help you find a solution rather than sending a stranger without your knowledge. Any DJ who guarantees you will never notice a swap is selling you the swap. One more honest note, since couples ask: a drone is sometimes offered as a weather-dependent free bonus only — it is never paid for and never guaranteed, because weather and venue rules decide on the day.",
-        ],
+        type: "p",
+        text: "The numbers are explained in [how much a wedding DJ costs in Ottawa in 2027](/blog/wedding-dj-cost-ottawa-2027).",
       },
     ],
   },
@@ -229,71 +437,191 @@ export const blogPosts: BlogPost[] = [
     lang: "fr",
     title: "Combien coûte un DJ de mariage à Ottawa-Gatineau en 2027?",
     description:
-      "Les vrais prix d'un DJ de mariage à Ottawa-Gatineau en 2027 : les forfaits à prix fixe de Beatmaster DJ, de 2 034 $ à 5 650 $, ce que chaque forfait couvre et les questions qui révèlent les frais cachés.",
-    datePublished: BLOG_DATE,
-    readingTime: "6 min de lecture",
-    landingPath: "/dj-mariage-ottawa",
-    landingLabel: "Voir la page DJ de mariage à Ottawa",
-    alternate: {
-      lang: "en",
-      slug: "wedding-dj-cost-ottawa-2027",
-      label: "Read this article in English: How Much Does a Wedding DJ Cost in Ottawa in 2027?",
+      "Les vrais prix d'un DJ de mariage à Ottawa-Gatineau en 2027 : quatre forfaits à prix fixe, de 2 034 $ à 5 650 $, et 8 questions à poser avant de signer.",
+    datePublished: "2026-12-31",
+    dateModified: "2026-12-31",
+    alternate: { lang: "en", slug: "wedding-dj-cost-ottawa-2027" },
+    answer:
+      "Mes forfaits mariage 2027 vont de 2 034 $ à 5 650 $, à prix fixe. Le plus populaire est Classic, à 2 825 $. Il couvre la cérémonie et la réception.",
+    hero: {
+      ...photos.forest,
+      alt: "Invités assis pendant une cérémonie de mariage en pleine forêt",
     },
-    intro: [
-      "Si vous planifiez un mariage à Ottawa ou à Gatineau pour 2027, le DJ est l'un des premiers fournisseurs dont les prix semblent varier du simple au double. Un devis paraît une aubaine, le suivant paraît exorbitant, et il est difficile de savoir ce que vous payez vraiment. Ce guide utilise de vrais prix publiés : chaque forfait mariage de Beatmaster DJ ci-dessous est à prix fixe, et le prix affiché est le prix que vous payez, sans rien d'ajouté par la suite.",
-      "Beatmaster DJ est dirigé par Jake Hersky (DJ Hersky), propriétaire-exploitant comptant plus de 500 événements et plus de 15 ans d'expérience, une note Google de 5,0 sur 18 avis, une assurance complète, de l'équipement de secours et un délai de réponse de 24 heures. C'est Jake lui-même qui anime votre mariage, jamais un remplaçant envoyé à sa place.",
-    ],
-    sections: [
+    blocks: [
       {
-        heading: "Les quatre forfaits mariage, avec les vrais prix",
-        paragraphs: [
-          "Chaque forfait comprend le son professionnel, les micros, l'éclairage, le mixage en direct (jamais une simple liste de lecture en pilote automatique) et l'animation bilingue FR/EN. La différence entre les forfaits, c'est la portion de votre journée qui est couverte et les extras inclus.",
+        type: "p",
+        text: "Moi, c'est Jake. Beatmaster DJ, c'est moi, et c'est moi qui serai aux platines à votre mariage, pas un DJ envoyé par une agence. Je travaille des deux côtés de la rivière, en français et en anglais. Voici mes prix, et comment les comparer à ceux des autres.",
+      },
+      { type: "h2", text: "Mes quatre forfaits mariage" },
+      { type: "packages" },
+      {
+        type: "p",
+        text: "Dans chaque forfait, c'est moi qui mixe et qui anime, en français et en anglais. Le mixage en direct, le son, l'éclairage et au moins un micro sans fil sont inclus. Un acompte de 50 % réserve votre date. Le détail complet est sur la [page des forfaits](/packages/weddings), en anglais.",
+      },
+      { type: "h2", text: "Lequel vous convient?" },
+      {
+        type: "list",
+        items: [
+          "**Essential** si vous vous mariez à l'église ou au palais de justice et que vous avez seulement besoin de musique pour la réception.",
+          "**Classic** si vous voulez la cérémonie et la réception. C'est le plus populaire.",
+          "**Premium** si vos invités prennent un verre pendant vos photos. Il faut de la musique là aussi, souvent dans un autre coin de la salle ou dehors.",
+          "**Ultimate** si vous voulez couvrir la plus longue journée, avec vos noms et des visuels à l'écran pendant que je mixe.",
         ],
-        bullets: [
-          "Essentiel — 2 034 $ : réception seulement. Ce forfait ne comprend pas la cérémonie. C'est le bon choix si votre cérémonie a lieu à l'église ou dans un lieu qui a sa propre musique et que vous avez seulement besoin de la soirée.",
-          "Classique — 2 825 $ : la couverture de la cérémonie commence ici. La musique de votre cérémonie, les repères d'entrée et de sortie et un micro pour votre célébrant sont couverts, puis la réception suit avec le même système et le même DJ.",
-          "Premium — 3 955 $ : cérémonie et heure du cocktail, avec les visuels Logo Pulse inclus, pour projeter vos noms ou votre monogramme dans le décor de la salle pendant la réception.",
-          "Ultime — 5 650 $ : la couverture la plus complète — cérémonie, cocktail et réception, visuels Logo Pulse inclus et le temps de jeu le plus long pour les couples qui veulent une seule personne pour toute la journée.",
+      },
+      { type: "h2", text: "Ce qui fait vraiment bouger le prix" },
+      {
+        type: "p",
+        text: "**Les heures.** La musique, c'est la partie que vous voyez. Le chargement, la route, l'installation, le test de son et le démontage en fin de soirée font partie du même contrat.",
+      },
+      {
+        type: "p",
+        text: "**Le nombre d'installations.** Une cérémonie dehors et une réception à l'intérieur, ça fait deux systèmes de son à placer et à tester. Ajoutez un cocktail dans une autre pièce et on peut monter à trois.",
+      },
+      {
+        type: "p",
+        text: "**La salle.** Une tente de 60 personnes et une salle de 200 ne demandent ni les mêmes haut-parleurs ni le même éclairage.",
+      },
+      {
+        type: "p",
+        text: "**La personne qui se présente.** Avec une agence, une partie de votre argent paie le bureau et une autre paie le DJ qu'on vous envoie. Avec moi, vous payez la personne qui est là.",
+      },
+      {
+        type: "p",
+        text: "**L'équipement de secours.** Un deuxième ensemble d'équipement, ça coûte de l'argent. Demandez quels forfaits l'incluent. Chez moi, l'équipement de secours et un plan d'urgence viennent avec Premium et Ultimate.",
+      },
+      { type: "h2", text: "Un mariage des deux côtés de la rivière" },
+      {
+        type: "p",
+        text: "Une famille à Gatineau, l'autre à Ottawa : ici, c'est courant. Si votre DJ anime seulement en anglais, une partie de la salle manque la moitié de la soirée, ou bien c'est un cousin qui se retrouve au micro pour faire le français. J'anime moi-même dans les deux langues, peu importe le forfait.",
+      },
+      {
+        type: "photo",
+        photo: {
+          ...photos.sign,
+          alt: "Affiche Bienvenue au mariage de Charlène et Vincent, à Wakefield au Québec",
+          caption: "À l'entrée d'un mariage à Wakefield, au Québec.",
+        },
+      },
+      {
+        type: "p",
+        text: "Pour le déplacement, je couvre Ottawa, Gatineau et un rayon d'environ 50 km. Votre salle est plus loin? Dites-moi où et on s'entend avant de signer.",
+      },
+      { type: "h2", text: "Prix fixe, ça veut dire quoi?" },
+      {
+        type: "p",
+        text: "Le chiffre affiché est celui de votre contrat. Aucune taxe et aucuns frais ne s'ajoutent.",
+      },
+      {
+        type: "p",
+        text: "Ça compte quand vous comparez. Une soumission basse grimpe vite quand on ajoute la cérémonie, un deuxième micro, l'éclairage, le déplacement et les taxes. Ramenez chaque soumission à un seul montant final, puis comparez.",
+      },
+      {
+        type: "p",
+        text: "Votre prix est protégé une fois le contrat signé. Si mes tarifs changent plus tard, le vôtre ne bouge pas.",
+      },
+      { type: "h2", text: "8 questions sur le prix à poser à tous les DJ" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Les taxes sont-elles comprises dans ce montant?",
+          "La cérémonie est-elle incluse ou en supplément?",
+          "L'éclairage est-il inclus, et lequel?",
+          "Combien de micros sans fil, et y en a-t-il un pour le célébrant?",
+          "Y a-t-il des frais de déplacement pour notre salle?",
+          "Nos heures commencent-elles à votre arrivée ou au début de la musique?",
+          "Combien coûte une heure de plus si la fête continue?",
+          "Combien faut-il verser pour réserver, et qu'arrive-t-il si on change de date?",
         ],
       },
       {
-        heading: "Ce qui fait vraiment varier le prix d'un DJ de mariage",
-        paragraphs: [
-          "Les heures de couverture sont le facteur le plus important. Une réservation pour la réception seulement représente une journée plus courte qu'une couverture de la cérémonie à la dernière danse, et les prix ci-dessus le reflètent honnêtement au lieu de le cacher dans des options. La cérémonie et le cocktail ajoutent des lieux d'installation, des haut-parleurs et des micros supplémentaires et plus de planification, ce qui explique pourquoi le forfait Classique et les suivants coûtent plus cher que l'Essentiel.",
-          "L'éclairage et les visuels comptent aussi. L'éclairage de piste de danse de base est inclus dans tous les forfaits, tandis que les visuels projetés comme Logo Pulse sont intégrés aux forfaits Premium et Ultime plutôt que vendus comme une surprise au moment du contrat. Les déplacements dans Ottawa et Gatineau font partie de la zone de service normale; un lieu bien à l'extérieur de la région peut modifier un devis, et cela doit toujours être annoncé à l'avance, avant toute signature.",
-          "L'expérience est le poste invisible. Un DJ qui a animé plus de 500 événements a déjà réglé les problèmes auxquels vous n'avez pas encore pensé : la salle avec une seule prise de courant mal placée, l'horaire qui glisse de 40 minutes, le micro qui fait des siennes pendant les discours. Cette expérience représente une grande partie de ce qu'un tarif professionnel achète.",
-        ],
+        type: "p",
+        text: "Un bon DJ peut répondre à tout ça dans un seul courriel.",
       },
+      { type: "h2", text: "Peut-on payer moins cher?" },
       {
-        heading: "Des prix fixes : aucune surprise après la réservation",
-        paragraphs: [
-          "Les quatre forfaits sont à prix fixe. Le montant du forfait est le prix complet de ce forfait — il n'y a pas de deuxième facture plus tard pour l'installation, le démontage, l'éclairage standard ou l'animation qui semblaient inclus dans la première conversation. Un acompte de 50 % réserve votre date, et la date n'est pas réservée sans lui, ce qui vous protège autant que quiconque : une fois votre acompte versé, votre date est à vous et n'est pas offerte à un autre couple.",
-          "Les réservations signées conservent leurs prix contractuels. Si les prix des forfaits changent pour une saison future, le prix dans votre entente signée est celui que vous payez.",
-        ],
-      },
-      {
-        heading: "Les questions qui révèlent les frais cachés des autres devis",
-        paragraphs: [
-          "Quand vous comparez des devis, ces questions séparent un prix complet d'un prix de départ. Posez-les à chaque DJ, y compris à Beatmaster DJ :",
-        ],
-        bullets: [
-          "La cérémonie est-elle incluse ou en option? (Chez Beatmaster DJ, elle commence au forfait Classique; l'Essentiel couvre la réception seulement, et c'est écrit noir sur blanc.)",
-          "L'installation et le démontage sont-ils facturés, et à quelle heure arrivez-vous?",
-          "Les micros pour les discours et le célébrant sont-ils inclus?",
-          "L'éclairage est-il inclus, et en quoi consiste-t-il exactement?",
-          "Quels sont les frais de déplacement exacts pour mon lieu de réception?",
-          "Quel acompte réserve ma date, et mon prix est-il garanti dans le contrat?",
-          "Qui sera exactement mon DJ le jour venu? (Ici, la réponse est Jake Hersky, chaque fois.)",
-        ],
-      },
-      {
-        heading: "Alors, quel budget prévoir pour 2027?",
-        paragraphs: [
-          "Pour un DJ de mariage professionnel, assuré et propriétaire-exploitant à Ottawa en 2027, prévoyez entre 2 034 $ et 5 650 $ selon la portion de la journée à couvrir. Réception seulement : Essentiel à 2 034 $. Cérémonie incluse : Classique à 2 825 $. Cérémonie, cocktail et visuels : Premium à 3 955 $ ou Ultime à 5 650 $ pour la couverture la plus longue. Choisissez selon la forme de votre journée, pas sous pression d'acheter le plus gros forfait — le bon forfait est celui qui couvre votre horaire sans rien oublier et sans rien gaspiller.",
-        ],
+        type: "p",
+        text: "Oui. Il y a des DJ moins chers dans la région et certains sont bons. Avant de signer, demandez qui se présente, quel équipement est fourni et ce qui est écrit au contrat. Si ces trois réponses sont claires, vous comparez des pommes avec des pommes.",
       },
     ],
   },
 ];
 
-export const getBlogPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
+export const getBlogPost = (slug: string) =>
+  blogPosts.find((p) => p.slug === slug);
+
+/** Every reader-facing string in a post, for word counts and the house-rules test. */
+export const postText = (post: BlogPost): string[] => [
+  post.title,
+  post.description,
+  post.answer,
+  post.hero.alt,
+  ...post.blocks.flatMap((b): string[] => {
+    switch (b.type) {
+      case "p":
+      case "h2":
+      case "copy":
+        return [b.text];
+      case "list":
+        return b.items;
+      case "photo":
+        return [b.photo.alt, b.photo.caption ?? ""];
+      case "lines":
+        return b.rows.flatMap((r) => [r.moment, r.en, r.fr]);
+      case "question":
+        return [b.q, b.why, b.good, b.watch];
+      case "facts":
+        return b.rows.flat();
+      case "packages":
+        return [];
+    }
+  }),
+];
+
+export const readingMinutes = (post: BlogPost) =>
+  Math.max(2, Math.round(postText(post).join(" ").split(/\s+/).length / 220));
+
+/** French spacing: keep numbers, $, % and colons from wrapping onto their own line. */
+export const typeset = (text: string, lang: Lang) =>
+  lang === "fr"
+    ? text
+        .replace(/(\d) (?=\d{3})/g, "$1\u00a0")
+        .replace(/ (?=[$%:])/g, "\u00a0")
+    : text;
+
+export const dateLabel = (iso: string, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+
+export const postUrl = (slug: string) => `https://beatmasterdj.ca/blog/${slug}`;
+export const ogImage = (slug: string) =>
+  `https://beatmasterdj.ca/blog/og-${slug}.jpg`;
+
+/** Hours and coverage per wedding package. Names and prices come from bookingCatalog. */
+export const packageCoverage: Record<
+  string,
+  { hours: number; en: string; fr: string }
+> = {
+  Essential: {
+    hours: 4,
+    en: "Reception only, no ceremony",
+    fr: "Réception seulement, sans cérémonie",
+  },
+  Classic: {
+    hours: 6,
+    en: "Ceremony and reception",
+    fr: "Cérémonie et réception",
+  },
+  Premium: {
+    hours: 8,
+    en: "Ceremony, cocktail hour and reception",
+    fr: "Cérémonie, cocktail et réception",
+  },
+  Ultimate: {
+    hours: 10,
+    en: "Ceremony, cocktail hour and reception, with Logo Pulse visuals",
+    fr: "Cérémonie, cocktail et réception, avec les visuels Logo Pulse",
+  },
+};

@@ -27,7 +27,8 @@ const COLUMNS = [
   },
 ];
 
-const Footer = () => (
+/** djOnly leaves out Jake's other businesses and DJ mentorship: this site sells DJ bookings. */
+const Footer = ({ djOnly = false }: { djOnly?: boolean }) => (
   <footer id="site-footer" className="band-dark">
     <div className="container mx-auto px-5 py-14 md:py-20 max-w-6xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -51,7 +52,7 @@ const Footer = () => (
           <div key={col.title}>
             <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-foreground mb-3">{col.title}</h2>
             <ul>
-              {col.links.map((l) => (
+              {col.links.filter((l) => !djOnly || l.href !== "/mentorship").map((l) => (
                 <li key={l.href}>
                   <Link to={l.href} className={linkCls}>{l.label}</Link>
                 </li>
@@ -76,7 +77,7 @@ const Footer = () => (
         </div>
       </div>
 
-      <HerskyFamily />
+      {djOnly ? null : <HerskyFamily />}
 
       <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-3">
         <p className="text-sm">© {new Date().getFullYear()} Beatmaster DJ. All rights reserved.</p>

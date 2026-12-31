@@ -34,6 +34,7 @@ import { Route as AdminEmailStatusRouteImport } from './routes/admin/email-statu
 import { Route as AdminPaymentsRouteImport } from './routes/admin/payments'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
 import { Route as LessonsIndexRouteImport } from './routes/lessons/index'
 import { Route as PackagesCategoryRouteImport } from './routes/packages/$category'
 import { Route as AdminLessonsIndexRouteImport } from './routes/admin/lessons/index'
@@ -172,6 +173,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRssDotxmlRoute = BlogRssDotxmlRouteImport.update({
+  id: '/blog/rss.xml',
+  path: '/blog/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsIndexRoute = LessonsIndexRouteImport.update({
   id: '/lessons/',
   path: '/lessons/',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
@@ -338,6 +346,7 @@ export interface FileRoutesById {
   '/admin/email-status': typeof AdminEmailStatusRoute
   '/admin/payments': typeof AdminPaymentsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/packages/$category': typeof PackagesCategoryRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
@@ -379,6 +388,7 @@ export interface FileRouteTypes {
     | '/admin/email-status'
     | '/admin/payments'
     | '/blog/$slug'
+    | '/blog/rss.xml'
     | '/packages/$category'
     | '/admin/'
     | '/blog/'
@@ -418,6 +428,7 @@ export interface FileRouteTypes {
     | '/admin/email-status'
     | '/admin/payments'
     | '/blog/$slug'
+    | '/blog/rss.xml'
     | '/packages/$category'
     | '/admin'
     | '/blog'
@@ -457,6 +468,7 @@ export interface FileRouteTypes {
     | '/admin/email-status'
     | '/admin/payments'
     | '/blog/$slug'
+    | '/blog/rss.xml'
     | '/packages/$category'
     | '/admin/'
     | '/blog/'
@@ -497,6 +509,7 @@ export interface RootRouteChildren {
   AdminEmailStatusRoute: typeof AdminEmailStatusRoute
   AdminPaymentsRoute: typeof AdminPaymentsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogRssDotxmlRoute: typeof BlogRssDotxmlRoute
   PackagesCategoryRoute: typeof PackagesCategoryRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -690,6 +703,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/rss.xml': {
+      id: '/blog/rss.xml'
+      path: '/blog/rss.xml'
+      fullPath: '/blog/rss.xml'
+      preLoaderRoute: typeof BlogRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons/': {
       id: '/lessons/'
       path: '/lessons'
@@ -801,6 +821,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminEmailStatusRoute: AdminEmailStatusRoute,
   AdminPaymentsRoute: AdminPaymentsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  BlogRssDotxmlRoute: BlogRssDotxmlRoute,
   PackagesCategoryRoute: PackagesCategoryRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,

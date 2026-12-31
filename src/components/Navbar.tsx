@@ -14,6 +14,7 @@ const navLinks = [
 
 const moreLinks = [
   { href: "/about", label: "About Jake" },
+  { href: "/blog", label: "Blog" },
   { href: "/packages/private", label: "Private parties" },
   { href: "/mentorship", label: "DJ mentorship" },
   { href: "/contact", label: "Contact" },
