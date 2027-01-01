@@ -31,7 +31,7 @@ import clubLive3 from "@/assets/real/club-3.jpg";
 import heroLive from "@/assets/real/hero.jpg";
 // Real product photo: ADJ WMX1 — DJ Hersky's own lighting controller
 import wmx1Live from "@/assets/gear/wmx1.webp";
-import avLive from "@/assets/real/av.jpg";
+import avLive from "@/assets/real/mentorship.jpg";
 import crowdLive from "@/assets/real/gallery-crowd.jpg";
 import clubLive4 from "@/assets/real/club-4.jpg";
 import clubLive5 from "@/assets/real/club-5.jpg";
