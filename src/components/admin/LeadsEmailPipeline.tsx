@@ -20,6 +20,7 @@ import {
   discountForPromo,
   money,
   buildEmailDraft,
+  followupBlocked,
   EMAIL_DRAFT_LABELS,
   type EmailDraftKey,
   type LeadPricing,
@@ -159,6 +160,12 @@ const LeadsEmailPipeline = () => {
         : null,
     [selected, draftKey, pkg, pricing],
   );
+  const blocked = selected
+    ? followupBlocked(draftKey, {
+        created_at: selected.created_at,
+        metadata: { ...((selected.metadata ?? {}) as Meta), status },
+      })
+    : null;
   const sentMap = (selected?.metadata as Meta | null)?.["emails_sent"] as
     | Record<string, string>
     | undefined;
@@ -353,7 +360,12 @@ const LeadsEmailPipeline = () => {
                   </Button>
                 ))}
               </div>
-              {draft && (
+              {blocked && (
+                <p role="status" className="rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm text-foreground">
+                  {blocked}
+                </p>
+              )}
+              {draft && !blocked && (
                 <>
                   <p className="text-sm"><span className="text-muted-foreground">Subject:</span> <span className="text-foreground font-medium">{draft.subject}</span></p>
                   <Textarea value={draft.body} readOnly rows={16} className="font-mono text-xs leading-relaxed" />
